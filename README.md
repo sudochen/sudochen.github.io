@@ -1,85 +1,61 @@
 # sudochen.github.io
 
-基于 Jekyll 的个人博客，通过 GitHub Actions 自动构建并发布到 GitHub Pages。
+基于 **Hugo + PaperMod** 的个人博客，通过 GitHub Actions 自动发布到 GitHub Pages。
 
 线上地址：<https://sudochen.github.io>
 
-## 你需要完成的步骤
+## 本地预览
 
-### 1. 提交并推送代码
+需已安装 [Hugo Extended](https://gohugo.io/installation/)。
 
-在本仓库根目录执行：
+```bash
+git submodule update --init --recursive
+hugo server -D
+```
+
+打开 <http://127.0.0.1:1313>。
+
+## 写新文章
+
+```bash
+hugo new content/posts/my-post.md
+```
+
+编辑 front matter 与正文后：
 
 ```bash
 git add .
-git commit -m "Add Jekyll personal blog"
+git commit -m "Add new post"
 git push origin main
 ```
 
-### 2. 开启 GitHub Pages（用 Actions 部署）
+## GitHub Pages 设置
 
-1. 打开仓库：<https://github.com/sudochen/sudochen.github.io>
-2. 进入 **Settings → Pages**
-3. **Source** 选择 **GitHub Actions**（不要选 “Deploy from a branch”）
-4. 保存后，到 **Actions** 标签页确认 `Deploy Jekyll site to Pages` 工作流已成功
-
-首次启用后，通常 1–3 分钟即可访问：
-
-- <https://sudochen.github.io>
-
-### 3. 个性化站点
-
-编辑 `_config.yml`：
-
-- `title`：站点名称
-- `description`：一句话简介
-- `author.name`：你的名字
-- `url`：确认是 `https://sudochen.github.io`
-
-编辑 `about.md` 写自我介绍；替换或删除 `_posts/` 里的示例文章。
-
-### 4. 发布新文章
-
-在 `_posts/` 新建文件，命名规则：
-
-```text
-YYYY-MM-DD-slug.md
-```
-
-示例：
-
-```markdown
----
-layout: post
-title: "文章标题"
-categories: [技术]
----
-
-正文从这里开始……
-```
-
-提交并 `git push` 后，Actions 会自动更新网站。
-
-## 本地预览（可选）
-
-需要先安装 [Ruby](https://rubyinstaller.org/)（Windows 推荐 RubyInstaller，勾选 MSYS2）。
-
-```bash
-bundle install
-bundle exec jekyll serve
-```
-
-浏览器打开 <http://127.0.0.1:4000>。
+1. 仓库 **Settings → Pages**
+2. **Source** 选 **GitHub Actions**
+3. 推送后在 **Actions** 查看 `Deploy Hugo site to Pages`
 
 ## 目录说明
 
 ```text
-_config.yml          站点配置
-index.md             首页
-about.md             关于页
-_posts/              博客文章
-_layouts/            页面模板
-_includes/           页头/页脚等片段
-assets/css/          样式
+hugo.toml            站点配置
+content/posts/       博客文章
+content/about.md     关于页
+themes/PaperMod/     主题（submodule）
+static/              静态资源（图片等）
 .github/workflows/   自动部署
+```
+
+## 批量迁入旧文章
+
+把 Markdown 放到 `content/posts/`，去掉 Jekyll 的 `layout:`，补上 `date`，例如：
+
+```yaml
+---
+title: "标题"
+date: 2024-01-01T12:00:00+08:00
+draft: false
+categories: ["技术"]
+tags: ["笔记"]
+---
 ```
