@@ -21,7 +21,7 @@ summary: "简要说明 Hugo、GitHub Actions 与 GitHub Pages 三者如何协作
 | `hugo.toml` | 站点标题、主题、菜单等全局配置 |
 | `content/posts/` | 博客文章 |
 | `content/about.md` | 关于页 |
-| `themes/hugo-book/` | 主题（git submodule） |
+| `themes/cnblogs-lite/` | 本地主题（博客园风格） |
 | `static/` | 图片等静态资源（可放到 `static/images/`） |
 | `.github/workflows/` | 自动构建与部署工作流 |
 

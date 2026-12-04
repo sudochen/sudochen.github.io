@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}zh-CN{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ with resources.Get "css/main.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{ end }}
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+  {{ end }}
+</head>
+<body>
+  <div id="home">
+    <div id="header">
+      <h1><a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a></h1>
+    </div>
+
+    <div id="main">
+      <div id="mainContent">
+        {{ block "main" . }}{{ end }}
+      </div>
+      {{ partial "sidebar.html" . }}
+    </div>
+
+    <div id="footer">
+      <p>
+        © {{ now.Format "2006" }}
+        <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
+        · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

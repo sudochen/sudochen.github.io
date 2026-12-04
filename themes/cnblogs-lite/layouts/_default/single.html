@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div class="post">
+  <div class="postTitle">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </div>
+  <div class="postDesc">
+    posted @ {{ .Date.Format "2006-01-02 15:04" }}
+    {{ with .Site.Params.author }}{{ . }}{{ end }}
+    {{ with .Params.categories }}
+    ·
+    {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $c | urlize }}/">{{ $c }}</a>{{ end }}
+    {{ end }}
+    {{ with .Params.tags }}
+    ·
+    {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}
+    {{ end }}
+  </div>
+  <div class="postBody">
+    {{ .Content }}
+  </div>
+
+  <div class="postNav">
+    {{ with .PrevInSection }}
+    <a class="prev" href="{{ .RelPermalink }}">« {{ .Title }}</a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}">{{ .Title }} »</a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,9 @@
+name = "cnblogs-lite"
+license = "MIT"
+licenselink = "https://opensource.org/licenses/MIT"
+description = "Minimal dark cnblogs-like theme: black background, blue links, right sidebar"
+homepage = "https://github.com/sudochen/sudochen.github.io"
+min_version = "0.120.0"
+
+[author]
+  name = "sudochen"
