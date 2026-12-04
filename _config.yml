@@ -35,4 +35,5 @@ paginate: false
 
 # 站点导航
 header_pages:
+  - categories.md
   - about.md

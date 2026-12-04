@@ -9,7 +9,11 @@ layout: default
       </time>
       {% if page.categories.size > 0 %}
       <span class="meta-sep">·</span>
-      <span class="post-cats">{{ page.categories | join: " / " }}</span>
+      <span class="post-cats">
+        {% for cat in page.categories %}
+        <a class="category-link" href="{{ '/categories/' | relative_url }}#{{ cat | uri_escape }}">{{ cat }}</a>{% unless forloop.last %} · {% endunless %}
+        {% endfor %}
+      </span>
       {% endif %}
     </p>
     <h1 class="post-heading" itemprop="headline">{{ page.title }}</h1>

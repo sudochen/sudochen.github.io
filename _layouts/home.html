@@ -19,6 +19,13 @@ layout: default
       <h2 class="post-title">
         <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
       </h2>
+      {% if post.categories.size > 0 %}
+      <p class="post-cats-inline">
+        {% for cat in post.categories %}
+        <a class="category-link" href="{{ '/categories/' | relative_url }}#{{ cat | uri_escape }}">{{ cat }}</a>{% unless forloop.last %} · {% endunless %}
+        {% endfor %}
+      </p>
+      {% endif %}
       {% if post.excerpt %}
       <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 120 }}</p>
       {% endif %}
