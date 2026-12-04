@@ -2,6 +2,7 @@
 layout: default
 ---
 <section class="hero">
+  <p class="hero-kicker">Personal notes</p>
   <p class="hero-brand">{{ site.title }}</p>
   <h1 class="hero-title">{{ page.title | default: site.description }}</h1>
   {% if page.subtitle %}
@@ -11,6 +12,7 @@ layout: default
   {% endif %}
 </section>
 
+<p class="section-label">Latest writing</p>
 <section class="post-list" aria-label="文章列表">
   {% for post in site.posts %}
   <article class="post-row">
