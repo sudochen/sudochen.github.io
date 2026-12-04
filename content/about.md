@@ -8,7 +8,7 @@ hidemeta: true
 
 你好，我是 **sudochen**。
 
-这是一个用 [Hugo](https://gohugo.io/) 搭建、主题为 [PaperMod](https://github.com/adityatelange/hugo-PaperMod)、托管在 [GitHub Pages](https://pages.github.com/) 上的个人博客。
+这是一个用 [Hugo](https://gohugo.io/) 搭建、主题为 [hugo-book](https://github.com/alex-shpak/hugo-book)、托管在 [GitHub Pages](https://pages.github.com/) 上的个人博客。
 
 ## 我会写些什么
 

@@ -1,6 +1,6 @@
 # sudochen.github.io
 
-基于 **Hugo + PaperMod** 的个人博客，通过 GitHub Actions 自动发布到 GitHub Pages。
+基于 **Hugo + [hugo-book](https://github.com/alex-shpak/hugo-book)** 的个人博客，通过 GitHub Actions 自动发布到 GitHub Pages。
 
 线上地址：<https://sudochen.github.io>
 
@@ -41,7 +41,7 @@ git push origin main
 hugo.toml            站点配置
 content/posts/       博客文章
 content/about.md     关于页
-themes/PaperMod/     主题（submodule）
+themes/hugo-book/    主题（submodule）
 static/              静态资源（图片等）
 .github/workflows/   自动部署
 ```
