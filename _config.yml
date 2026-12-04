@@ -1,0 +1,38 @@
+title: sudochen
+description: 记录学习、思考与实践
+lang: zh-CN
+timezone: Asia/Shanghai
+
+# 改成你的 GitHub 用户名与仓库名（用户站通常是 username.github.io）
+url: "https://sudochen.github.io"
+baseurl: ""
+
+author:
+  name: sudochen
+  email: "" # 可选
+
+# 构建
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+# 插件（GitHub Actions 构建可用；若改用 GitHub 原生 Jekyll，请只用白名单插件）
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# 排除本地开发无关文件
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - README.md
+  - .gitignore
+
+# 首页展示的文章数
+paginate: false
+
+# 站点导航
+header_pages:
+  - about.md
