@@ -1,27 +1,10 @@
 {{ define "main" }}
-{{ $pages := where .Site.RegularPages "Type" "in" (.Site.Params.mainSections | default (slice "posts")) }}
-{{ $paginator := .Paginate $pages }}
-
-<div class="Box">
-  <div class="Box-header">
-    <h2 class="Box-title">全部文章 <span class="Counter">{{ len $pages }}</span></h2>
-  </div>
-  <ul class="title-list">
-  {{ range $paginator.Pages }}
-    <li>
-      <svg class="octicon octicon-file" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"></path></svg>
-      <a class="title-list-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      <time class="title-list-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-    </li>
+<article class="post{{ if .Params.hidemeta }} post-plain{{ end }}">
+  {{ if not .Params.hidemeta }}
+  <h1 class="post-title">{{ .Title | default "首页" }}</h1>
   {{ end }}
-  </ul>
-</div>
-
-{{ if gt $paginator.TotalPages 1 }}
-<nav class="pager">
-  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">上一页</a>{{ end }}
-  <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页</a>{{ end }}
-</nav>
-{{ end }}
+  <div class="post-body markdown-body">
+    {{ .Content }}
+  </div>
+</article>
 {{ end }}

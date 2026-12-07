@@ -44,7 +44,7 @@ int div(int a, int b)
 ```
 编译如下： **gcc -fPIC -shared caculate.c -o libcaculate.so **
 
-![](/images/cnblogs/230024317939129-be4fddd1f2.png)
+![](/images/linking-dlopen-dlsym-dlclose-buildru-xia-gcc-fpic-shared-caculate-c-o-libcac-01.png)
 
 **3、dlopen、dlsym函数介绍**
 
@@ -117,7 +117,7 @@ int main()
 
 测试结果如下所示：
 
- ![](/images/cnblogs/230024471528503-ce94b8470a.png)
+ ![](/images/linking-dlopen-dlsym-dlclose-ce-shi-jie-guo-ru-xia-suo-shi-02.png)
 
 **参考资料：**
 

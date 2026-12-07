@@ -36,7 +36,7 @@ hades@hades:~/repo/qsdk$
 
 [openwrt](https://segmentfault.com/t/openwrt)[linux](https://segmentfault.com/t/linux)[高通](https://segmentfault.com/t/%E9%AB%98%E9%80%9A)
 
-[![](/images/cnblogs/2365965135-590a935f393f1_big64-45e3b0de15.img)**hades**](https://segmentfault.com/u/hades_5907f30ef07ed)
+[![](/images/openwrt-qsdk-menuconfig-issue-01.img)**hades**](https://segmentfault.com/u/hades_5907f30ef07ed)
 
 - 57
 
@@ -51,7 +51,7 @@ zconf.hash.c_shipped
 
 #ifdef __GNUC_STDC_INLINE__ __attribute__ ((__gnu_inline__)) #endif
 
-![](/images/cnblogs/625882-20220516093744283-1527335650-9de46d9f42.png)
+![](/images/openwrt-qsdk-menuconfig-issue-02.png)
 
 [回复](https://segmentfault.com/q/1010000014899536###)
 

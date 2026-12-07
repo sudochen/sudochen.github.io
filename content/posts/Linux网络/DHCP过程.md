@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15930195.html"
 cnblogsMarkdown: true
 ---
 
-\![image](/images/cnblogs/625882-20220224091601913-467503130-9ede7dd87f.png)
+\![image](/images/linux-net-dhcp-process-img-02.png)
 
 附录.DHCP OPTION
 以下是部分DHCP OPTION参照表

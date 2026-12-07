@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 DTIM（Delivery Traffic Indication MAP）是一个给STA发送广播或者组播的机制，因为STA不发送组播因此DTIM只在AP中有用，DTIM仅在AP的Beacon中出现，Probe Presonse没有DTIM字段
 
-![](/images/cnblogs/625882-20220520105212232-652924982-b8d6feca94.png)
+![](/images/wlan-wlan-dtim-01.png)
 
 DTIM字段的意义
 
@@ -27,7 +27,7 @@ DTIM字段的意义
 
 # DTIM例子
 
-![](/images/cnblogs/625882-20220520110554604-515886641-9da5e8f883.png)
+![](/images/wlan-wlan-dtim-dtimli-zi-02.png)
 
 如上图，从192.168.1.10 ping 192.168.1.2
 
@@ -35,7 +35,7 @@ DTIM字段的意义
 
 此时，AP会广播ARP request给已连接的STA，但是STA处于PowerSave，AP不能立即发送这个ARP request，因此当DTIM count为0时AP需要设置TIM的multicastbit为1，AP发送缓存的ARP request，当多播或者广播数据被发送后，AP在下一个beacon中设置TIM的multicastbit为0
 
-![](/images/cnblogs/625882-20220520111124468-1363714291-2ba99b9af2.png)
+![](/images/wlan-wlan-dtim-dtimli-zi-03.png)
 
 需要注意的是广播和多播没有ACK，并使用最低基本速率进行发送。因此速率越低发送的越可靠数据传送的越远
 

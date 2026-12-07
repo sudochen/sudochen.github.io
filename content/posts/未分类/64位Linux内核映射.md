@@ -15,9 +15,9 @@ Linux64位操作系统仅使用低47位，高17位做扩展（只能是全0或�
 
 user space 也就是用户区由以下几部分组成：代码段，数据段，BSS段，heap，stack
 
-![](/images/cnblogs/625882-20220511140455806-1006010879-a0f5191c95.png)
+![](/images/misc-linux64-kernel-map-user-space-ye-jiu-shi-yong-hu-qu-you-yi-xia-ji-bu-fen-zu-cheng-dai-ma-duan-shu-ju-duan-bssduan-h-01.png)
 
- ![](/images/cnblogs/625882-20220511140601760-1101909035-93c8e302b8.png)
+ ![](/images/misc-linux64-kernel-map-user-space-ye-jiu-shi-yong-hu-qu-you-yi-xia-ji-bu-fen-zu-cheng-dai-ma-duan-shu-ju-duan-bssduan-h-02.png)
 
 ————————————————
 版权声明：本文为CSDN博主「rayylee」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。

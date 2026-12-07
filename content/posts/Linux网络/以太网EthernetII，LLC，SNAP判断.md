@@ -20,9 +20,9 @@ cnblogsMarkdown: true
 | 总头部长度 | 14B                  | 14+8 = **22B**                          |
 | 常见场景   | 以太网、PC 正常发包  | 802.11 无线转有线、旧桥接、某些 AP 转发 |
 
-![image](/images/cnblogs/625882-20260417114947699-376994799-f1b33944dd.png)
+![image](/images/linux-net-ethernet-llc-snap-ethernet-llc-snap-01.png)
 
-![image](/images/cnblogs/625882-20260417115002271-984213635-fa9c60d3f9.png)
+![image](/images/linux-net-ethernet-llc-snap-ethernet-llc-snap-02.png)
 
 ```c
 #include

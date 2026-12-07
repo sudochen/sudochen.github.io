@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 帧间间隔是从前一帧的最后一个符号结束到下一帧第一个符号开始的时间间隔。IFS的单位是微秒（us）
 
-![](/images/cnblogs/625882-20220520090155891-402695525-b93b20093e.png)
+![](/images/wlan-wlan-ifs-01.png)
 
 1\. RIFS: Reduced Interframe space. 缩减帧间间隔
 
@@ -38,7 +38,7 @@ SIFS用于高优先级的场合，例如RTS/CTS，SIFS实际上就是PHY CCA+ PH
 SIFS(802.11b/g/n (2.4 GHz)) = 10μs
 SIFS(802.11a/n/ac (5 GHz)) = 16μs
 
- ![](/images/cnblogs/625882-20220520091325316-599705772-b21fbff43e.png)
+ ![](/images/wlan-wlan-ifs-sifs-02.png)
 
 # PIFS
 
@@ -52,7 +52,7 @@ PIFS点协调功能（PCF）的无竞争周期中使用，这个是不用竞争�
 
 在802.11中DCF时，数据报文发送是通过CSMA/CA来竞争获取资源转发的，Sta在检测到链路空闲状态>= DFIS+BackoffTime时才有机会发送报文，各种数据之间没有优先级区分，然后现实中不同的数据如视频语音等需要进行区分，不用优先级的数据队列使用不同的AIFS，AISF只在QoS中使用，IEEE80211e将数据报文分成不同类型的AC(access categories 0-4), 分为BestEffort，Background，Video，Voice四部分，每个AC（Access Categories ）有一个AIFSN（AISF Number）值，这些值通常是可配置的，默认的AIFSN在AP的beacon帧中提供
 
-![](/images/cnblogs/625882-20220520100510005-1394604003-2f492eae23.png)
+![](/images/wlan-wlan-ifs-aifs-03.png)
 
 # EIFS
 
@@ -60,6 +60,6 @@ PIFS点协调功能（PCF）的无竞争周期中使用，这个是不用竞争�
 
 # 总结
 
-![](/images/cnblogs/625882-20220520101317150-1437062667-8c1f828936.png)![](/images/cnblogs/625882-20220520101346329-1667622054-236465b983.png)
+![](/images/wlan-wlan-ifs-zong-jie-04.png)![](/images/wlan-wlan-ifs-zong-jie-05.png)
 
-![](/images/cnblogs/625882-20220520101403231-340009695-997278e82e.png)
+![](/images/wlan-wlan-ifs-zong-jie-06.png)

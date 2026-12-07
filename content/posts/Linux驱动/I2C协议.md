@@ -11,7 +11,7 @@ cnblogsMarkdown: true
 
 I2C的时序如下图
 
-![](/images/cnblogs/625882-20240506100049596-361307850-3555ee73d7.png)
+![](/images/linux-drivers-i2c-protocol-i2c-protocol-01.png)
 
 I2C总线进行数据传送时，时钟信号SCL为高电平期间，数据线SDA上的数据必须稳定；只有在SCL上的信号为低电平时，SDA上的高电平或低电平状态才允许变化。
 

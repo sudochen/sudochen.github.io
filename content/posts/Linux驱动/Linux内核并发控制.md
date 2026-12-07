@@ -78,7 +78,7 @@ cnblogsMarkdown: true
 
 如下图执行单元A，B为进程上下文，执行单元C为中断上下文
 
-![](/images/cnblogs/625882-20220726163241055-1534754170-07086c9dfd.png)
+![](/images/linux-drivers-kernel-concurrency-3-spinlock-mutex-01.png)
 
 **案例** **1** **：非抢占内核，单CPU，进程上下文**
 

@@ -11,11 +11,11 @@ cnblogsMarkdown: true
 
 在网上流传的方法如下
 
-<img src="/images/cnblogs/625882-20220901133157822-375010569-379709259a.png" loading="lazy" />
+<img src="/images/linux0.11-linux0.11-kernel-stack-switch-linux0.11-kernel-stack-switch-01.png" loading="lazy" />
 
 以及如下
 
-<img src="/images/cnblogs/625882-20220901133234139-1896185420-919d34c67e.png" loading="lazy" />
+<img src="/images/linux0.11-linux0.11-kernel-stack-switch-linux0.11-kernel-stack-switch-02.png" loading="lazy" />
 
 以上两个代码段，当进行第一次fork时，看似没有问题，但是如果在Linux0.11上的根文件系统里编译Linux0.11源码时，可能会出现一些程序错误，我们深入分析会发现，在后续的任务调度中，当程序执行到switch_to时，理论上来说是需要保护所有的寄存器现场，但如上的代码有好几个寄存器在任务切换时没有保存，经过分析修改代码如下：
 

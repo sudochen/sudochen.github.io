@@ -54,7 +54,7 @@ TABLE_ID := [ local | main | default | NUMBER ]
 
 在命令行下输入ip rule，如下：
 
-<img src="/images/cnblogs/625882-20230203102204347-2130757101-621ba03450.png" loading="lazy" />
+<img src="/images/misc-ip-rulecommand-01.png" loading="lazy" />
 
 最左边的数字是系统内策略数据库的三个表，数字最小优先级最高，在进行路由决策时，如果策略数据库匹配则会根据最右端的路由表进行路由查找
 
@@ -64,7 +64,7 @@ ip rule add
 
 如下图是创建一个策略表的例子
 
-<img src="/images/cnblogs/625882-20230203102359650-1044678083-aca263f185.png" loading="lazy" />
+<img src="/images/misc-ip-rulecommand-addyi-ge-ce-lve-02.png" loading="lazy" />
 
 如图所述命令的意思是，创建一个策略表，规则是源地址为192.168.88/24网，如果一个数据包匹配这个策略表则查找路由表23进行路由处理，可以看到220的优先级大于main（在/etc/iproute2/rt_tables定义）路由表所在的优先级，如果路由表23里面有符合的路由规则可直接进行路由，
 
@@ -86,6 +86,6 @@ ip rule del proi
 
 ip route用于替换route命令，参考ip rule我们知道，系统可以维护1-252个路由表，而**route命令只能操作main路由表**，如下图
 
-<img src="/images/cnblogs/625882-20230203102452434-1373953691-891f0c7321.png" loading="lazy" />
+<img src="/images/misc-ip-rulecommand-ip-routecommand-03.png" loading="lazy" />
 
 </div>

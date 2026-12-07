@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15930253.html"
 cnblogsMarkdown: true
 ---
 
-![](/images/cnblogs/625882-20220224092919171-1530117626-74ae67d279.png)
+![](/images/linux-net-linux-iptables-img-03.png)
 
 一：前言
 
@@ -23,7 +23,7 @@ cnblogsMarkdown: true
 
 iptables的结构：iptables -> Tables -> Chains -> Rules. 简单地讲，tables由chains组成，而chains又由rules组成。如下图所示。
 
- ![](/images/cnblogs/625882-20220224093037648-1627790766-7d6cb8f98b.png)
+ ![](/images/linux-net-linux-iptables-2-iptables-how-it-works-02.png)
 五个规则链。
 
 　　1.PREROUTING (路由前)

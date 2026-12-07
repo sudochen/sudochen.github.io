@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 如下图是Linux内核完全注释的一副图，表示各个模式在系统的运行大概情况，我们首先分析bootsect.s程序
 
-<img src="/images/cnblogs/625882-20220720160645489-1915412919-f3c39efde7.png" loading="lazy" />
+<img src="/images/linux0.11-linux0.11-bootsect-overview-01.png" loading="lazy" />
 
 ```asm
 #

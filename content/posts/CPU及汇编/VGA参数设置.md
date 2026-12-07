@@ -9,4 +9,4 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15931514.html"
 cnblogsMarkdown: true
 ---
 
-![](/images/cnblogs/625882-20220224141320769-1101905196-03d2753469.jpg)
+![](/images/cpu-asm-vga-timing-img-02.jpg)

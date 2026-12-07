@@ -28,7 +28,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/ed2e0d4d2791107140999bb15f800e63_720w-f2edda27c3.webp)
+![](/images/wlan-dcf-csma-ca-csma-caji-zhi-01.webp)
 
 </figure>
 
@@ -45,7 +45,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/16def232e6120952e14b1047592dead3_720w-eee5dc52f4.webp)
+![](/images/wlan-dcf-csma-ca-csma-caji-zhi-02.webp)
 
 </figure>
 
@@ -58,7 +58,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/953a4645152850bc7fa9e05e5bacfec4_720w-471bc0fc33.webp)
+![](/images/wlan-dcf-csma-ca-csma-caji-zhi-03.webp)
 
 </figure>
 
@@ -78,7 +78,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/57df82710936c7c3e11ca293a085fecc_720w-5e0cd56803.webp)
+![](/images/wlan-dcf-csma-ca-bebji-zhi-04.webp)
 
 </figure>
 
@@ -90,7 +90,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/310a8cb36adfa7a32b5e65ac723e8a1f_720w-59ef253c73.webp)
+![](/images/wlan-dcf-csma-ca-bebji-zhi-05.webp)
 
 </figure>
 
@@ -102,7 +102,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/963bf6b1ac0d5501cf81f0918a113d67_720w-288b90f0bd.webp)
+![](/images/wlan-dcf-csma-ca-rts-ctsmo-shi-06.webp)
 
 </figure>
 
@@ -112,7 +112,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/ec3c65081032553d2c6bc724a9ff8fa6_720w-c2a0508ccb.webp)
+![](/images/wlan-dcf-csma-ca-rts-ctsmo-shi-07.webp)
 
 </figure>
 
@@ -127,7 +127,7 @@ cnblogsMarkdown: true
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/a66c3f592a3bc2f7d73da17a70001d76_720w-f688682969.webp)
+![](/images/wlan-dcf-csma-ca-rts-ctsmo-shi-08.webp)
 
 </figure>
 
@@ -140,7 +140,7 @@ RTS/CTS工作机制对应的时序图如下：
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/af08da7eb6245fb0ca718462525f2f7c_720w-bf7c447cb6.webp)
+![](/images/wlan-dcf-csma-ca-rts-ctsmo-shi-09.webp)
 
 </figure>
 
@@ -158,7 +158,7 @@ RTS/CTS工作机制对应的时序图如下：
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/1f3c731c2ce798d8f5e82c86c494629d_720w-e9517cfb42.webp)
+![](/images/wlan-dcf-csma-ca-wu-li-zai-bo-jian-ting-hevirtual-carrier-sense-10.webp)
 
 </figure>
 
@@ -177,7 +177,7 @@ RTS/CTS工作机制对应的时序图如下：
 
 <figure data-size="normal" style="margin: 1.4em 0px;">
 
-![](/images/cnblogs/28c4c27c1e56b139ff31f6a33ed60366_720w-35c20b6430.webp)
+![](/images/wlan-dcf-csma-ca-difs-sifsyuslot-time-11.webp)
 
 </figure>
 

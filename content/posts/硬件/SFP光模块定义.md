@@ -11,17 +11,17 @@ cnblogsMarkdown: true
 
 无论是 SFP 光模块还是 SFP 电模块，其接口定义是完全相同的，有统一的标准规范。如下图所示。
 
-![](/images/cnblogs/625882-20240522155529671-1233626439-27c571bf62.png)
+![](/images/hardware-sfp-optical-module-wu-lun-shi-sfp-optical-modulehai-shi-sfp-dian-mo-kuai-qi-jie-koudefinitionshi-wan-quan-xiang-tong-de-you-tong-yi-de-biao-zhun-01.png)
 
-![](/images/cnblogs/625882-20240522155541022-457706320-90a4e2dee8.png)
+![](/images/hardware-sfp-optical-module-wu-lun-shi-sfp-optical-modulehai-shi-sfp-dian-mo-kuai-qi-jie-koudefinitionshi-wan-quan-xiang-tong-de-you-tong-yi-de-biao-zhun-02.png)
 
-![](/images/cnblogs/625882-20240522155826847-894832519-1c4964a32b.png)
+![](/images/hardware-sfp-optical-module-wu-lun-shi-sfp-optical-modulehai-shi-sfp-dian-mo-kuai-qi-jie-koudefinitionshi-wan-quan-xiang-tong-de-you-tong-yi-de-biao-zhun-03.png)
 
 引脚定义
 
-![](/images/cnblogs/625882-20240522155848859-1198118864-305a60203d.png)
+![](/images/hardware-sfp-optical-module-yin-jiaodefinition-04.png)
 
-![](/images/cnblogs/625882-20240522155858214-1888477335-e9e99cc352.png)
+![](/images/hardware-sfp-optical-module-yin-jiaodefinition-05.png)
 
 **电源：**
 

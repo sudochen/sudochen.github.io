@@ -53,7 +53,7 @@ CWmin and CWmax意思是竞争窗口的最大值和最小值，在80211标准中
 
 在Beacon和Probe Response的WMM字段中我们可以观察如下：
 
-![](/images/cnblogs/1-2-1024x432-9c4a4953ae.png)
+![](/images/wlan-wlan-qos-cw-zaipcapzhong-guan-chacwmin-cwmaxzhi-01.png)
 
 如下表
 
@@ -67,6 +67,6 @@ CWmin and CWmax意思是竞争窗口的最大值和最小值，在80211标准中
 
 下图是一个beacon的抓包，从里面可以看到CWmin，CWmax，ECWmin，ECWmax
 
-![](/images/cnblogs/2-2-1024x432-1f32d34c37.png)
+![](/images/wlan-wlan-qos-cw-zaipcapzhong-guan-chacwmin-cwmaxzhi-02.png)
 
 我们根据退避的选择值和AISF的机制就很容易明白VI，VO通道的数据传输优先级比较高

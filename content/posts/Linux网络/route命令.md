@@ -30,7 +30,7 @@ route命令详解
 
 ## route命令输出
 
-<img src="/images/cnblogs/625882-20230203103628341-397071415-6be181b178.png" loading="lazy" />
+<img src="/images/linux-net-routecommand-01.png" loading="lazy" />
 
 - Destination：目标网络或目标主机
 - Gateway：网关地址或 '*' （如未设置）

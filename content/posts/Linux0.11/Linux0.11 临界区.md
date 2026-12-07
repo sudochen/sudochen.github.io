@@ -21,7 +21,7 @@ cnblogsMarkdown: true
 
 如上函数，一个全局变量i自加，假设有两个内核控制路径（进程上下文，中断，软中断）掉用了add函数，等执行完成后i的值是多少，我们首先分析当两个进程上下文中分析，在arm平台中，i++需要三步完成，mem表示i所在的地址
 
-[![image](/images/cnblogs/625882-20221121111910510-1722527138-4b22601e4b.png)](/images/cnblogs/625882-20221121111909277-289871669-901e759690.png)
+[![image](/images/linux0.11-linux0.11-critical-section-img-03.png)](/images/linux0.11-linux0.11-critical-section-img-04.png)
 
 通过分析我们可以知道进程一中最后的i的值并不像预期的那样为2，而是为1，仅仅一个变量都会产生临界区的问题，何况比如链表等操作，因此，在Linux内核编程中需仔细分析临界区的问题，
 

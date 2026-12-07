@@ -21,7 +21,7 @@ IP层的ToS和80211有响应的映射关系，这个我们后面在讲。
 
 早期RFC791定义，IP数据包是依赖ToS字段来标识数据优先级， ToS字段由8个比特组成， 其中BIT0~2的Precedence字段标识了IP报文的优先级。
 
-![](/images/cnblogs/625882-20231117163513899-21882074-20c04e098d.png)
+![](/images/linux-net-ip-tos-dscp-2-tos-format-01.png)
 
 我们可以定义ToS 为如下的数据结构
 

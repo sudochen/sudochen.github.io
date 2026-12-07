@@ -11,7 +11,7 @@ cnblogsMarkdown: true
 
 # 帧格式
 
-![](/images/cnblogs/625882-20221025135151320-978913762-fa7dec3dc0.png)
+![](/images/wlan-wlan-frame-zhenformat-01.png)
 
 如上是一个80211的帧格式，传输顺序是从左向右发送，也就是是说最高bit将会最后出现
 
@@ -19,7 +19,7 @@ cnblogsMarkdown: true
 
 FrameControl如下图所示
 
-![](/images/cnblogs/625882-20221025135203298-2049943871-4c78e47321.png)
+![](/images/wlan-wlan-frame-framecontrol-02.png)
 
 FrameControl的第一个字段是Protocal目前为0，其次是Type【bit3，bit2】与Subtype位【bit7，bit6，bit5，bit4】，在射频发送的时候的先发送bit0后发送bit7，发送时最高bit最后出现，在下面的描述中为了方便阅读，我们将最高位放在左边。
 
@@ -41,7 +41,7 @@ Subtype
 - 1011 Authentication（身份验证）
 - 1100 Deauthentication（解除认证）
 
-![](/images/cnblogs/625882-20221025135211905-94989882-efba2de4db.png)
+![](/images/wlan-wlan-frame-framecontrol-03.png)
 
 FrameControl一共包含两个字节，在Linux中一般表示为 __le16 fc，__le表示小端模式，也就是说低字节保存在低地址，这样做的原因是在硬件发送时一般只给寄存器写一个开始地址由硬件自动发送，接收也是一样总是先接收到低地址的数据然后将数据保存在一段内存当中，程序在处理的时候直接将这段内存在进行拷贝和强制转换，如在Linux中的如下定义
 

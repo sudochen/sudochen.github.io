@@ -27,7 +27,7 @@ CPU 地址跟总线地址是相互独立的。因此，要让 CPU 能够访问�
 
 　　MIPS有如下几种运行模式
 
-![](/images/cnblogs/625882-20220511142727450-16340164-783fa07e31.png)
+![](/images/cpu-asm-mips-24kc-34kc-74kc-basics-2-mips-run-modes-01.png)
 
 以上图片来自于24Kc手册90页
 
@@ -45,11 +45,11 @@ kseg0 512M(From 0xA000 0000 to 0xBFFF FFFF)直接映射到物理地址的（0x00
 
 如下图为QCA951数据手册是MMAP部分
 
-![](/images/cnblogs/625882-20220511143413963-2119029261-b57e288a1a.png)
+![](/images/cpu-asm-mips-24kc-34kc-74kc-basics-3-mips24kc-qca9531address-map-02.png)
 
 由第一段落的分析可以知道，这个地址空间落入Kseg0和Kseg1的地址空间内，如下图所示
 
-![](/images/cnblogs/625882-20220511143604871-855922266-144bdc7701.png)
+![](/images/cpu-asm-mips-24kc-34kc-74kc-basics-3-mips24kc-qca9531address-map-03.png)
 
 从这里可以看到，kseg0 的范围是 0x80000000 ~0x9fffffff，kseg1 的范围是 0xa0000000 ~ 0xbfffffff，总线地址空间范围是 0x00000000 ~ 0x1fffffff，那么：
 

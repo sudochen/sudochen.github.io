@@ -66,7 +66,7 @@ D类IP地址第一个字节以“1110”开始，它是一个专 门 保留的�
 
 凡是从其他网络发过来的IP数据，仍然是根据IP数据的目的网络号找到连接在本网络的路由器，但此路由器收到IP数据报后，再按目的的网络号和子网号交付IP数据，如下图：
 
-[![无标题](/images/cnblogs/625882-20221026113427603-1930937559-4f00fb1311.png)](/images/cnblogs/625882-20221026113423877-1594121502-adc9b50e8a.png)
+[![无标题](/images/linux-net-ip-history-subnetting-01.png)](/images/linux-net-ip-history-subnetting-02.png)
 
 子网掩码有一串1和一串0组成，子网掩码中的1对应IP地址中原来的net-id和subnet-id，而子网掩码的0对应与现在的host-id，使用子网掩码的好处是，只要把子网掩码和IP地址进行逻辑与运算就可以得到网络地址
 

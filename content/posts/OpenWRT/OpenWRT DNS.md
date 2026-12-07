@@ -87,34 +87,34 @@ Options:
 | Name | Type | Default | Option | Description |
 |----|----|----|----|----|
 | add_local_domain | boolean | 1 |  | Add the local domain as search directive in resolv.conf. |
-| add_local_hostname | boolean | 1 |  | Add A, AAAA, and PTR records for this router only on DHCP served LAN. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) enhanced function available on Trunk with option add_local_fqdn |
-| add_local_fqdn | integer | 1 |  | Add A, AAAA, and PTR records for this router only on DHCP served LAN. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) add_local_fqdn on Trunk but not 17.01.0 0**:** Disable. 1**:** Hostname on Primary Address. 2**:** Hostname on All Addresses. 3**:** FDQN on All Addresses. 4**:** iface.host.domain on All Addresses. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) add_local_fqdn on Trunk but not 17.01.0 |
-| add_wan_fqdn | integer | 0 |  | Labels WAN interfaces like add_local_fqdn instead of your ISP assigned default which may be obscure. WAN is inferred from config dhcp sections with option ignore 1 set, so they do not need to be named *WAN* \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) add_wan_fqdn on Trunk but not 17.01.0 |
+| add_local_hostname | boolean | 1 |  | Add A, AAAA, and PTR records for this router only on DHCP served LAN. \![:!:](/images/icon_exclaim-b5a9d66470.gif) enhanced function available on Trunk with option add_local_fqdn |
+| add_local_fqdn | integer | 1 |  | Add A, AAAA, and PTR records for this router only on DHCP served LAN. \![:!:](/images/icon_exclaim-b5a9d66470.gif) add_local_fqdn on Trunk but not 17.01.0 0**:** Disable. 1**:** Hostname on Primary Address. 2**:** Hostname on All Addresses. 3**:** FDQN on All Addresses. 4**:** iface.host.domain on All Addresses. \![:!:](/images/icon_exclaim-b5a9d66470.gif) add_local_fqdn on Trunk but not 17.01.0 |
+| add_wan_fqdn | integer | 0 |  | Labels WAN interfaces like add_local_fqdn instead of your ISP assigned default which may be obscure. WAN is inferred from config dhcp sections with option ignore 1 set, so they do not need to be named *WAN* \![:!:](/images/icon_exclaim-b5a9d66470.gif) add_wan_fqdn on Trunk but not 17.01.0 |
 | addnhosts | list of file paths | *(none)* | -H | Additional host files to read for serving DNS responses. Syntax in each file is the same as /etc/hosts |
 | authoritative | boolean | 1 | -K | Force *dnsmasq* into authoritative mode. This speeds up DHCP leasing. Used if this is the only server on the network |
 | bogusnxdomain | list of IP addresses | *(none)* | -B | IP addresses to convert into NXDOMAIN responses (to counteract “helpful” upstream DNS servers that never return NXDOMAIN). |
 | boguspriv | boolean | 1 | -b | Reject reverse lookups to private IP ranges where no corresponding entry exists in /etc/hosts |
 | cachelocal | boolean | 1 |  | When set to 0, use each network interface's dns address in the local /etc/resolv.conf. Normally, only the loopback address is used, and all queries go through *dnsmasq*. |
 | cachesize | integer | 150 | -c | Size of *dnsmasq* query cache. |
-| dbus | boolean | 0 | -1 | Enable DBus messaging for *dnsmasq*. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Standard builds of *dnsmasq* on OpenWrt do not include DBus support. |
+| dbus | boolean | 0 | -1 | Enable DBus messaging for *dnsmasq*. \![:!:](/images/icon_exclaim-b5a9d66470.gif) Standard builds of *dnsmasq* on OpenWrt do not include DBus support. |
 | dhcp_boot | string | *(none)* | --dhcp-boot | Specifies BOOTP options, in most cases just the file name. You can also use: “file name, tftp server name, tftp ip address“ |
 | dhcphostsfile | file path | *(none)* | --dhcp-hostsfile | Specify an external file with per host DHCP options |
 | dhcpleasemax | integer | 150 | -X | Maximum number of DHCP leases |
 | dnsforwardmax | integer | 150 | -0 (zero) | Maximum number of concurrent connections |
 | domain | domain name | *(none)* | -s | DNS domain handed out to DHCP clients |
 | domainneeded | boolean | 1 | -D | Tells *dnsmasq* never to forward queries for plain names, without dots or domain parts, to upstream nameservers. If the name is not known from /etc/hosts or DHCP then a “not found” answer is returned |
-| dnssec | boolean | 0 | --dnssec | Validate DNS replies and cache DNSSEC data. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. |
-| dnsseccheckunsigned | boolean | 0 | --dnssec-check-unsigned | Check the zones of unsigned replies to ensure that unsigned replies are allowed in those zones. This protects against an attacker forging unsigned replies for signed DNS zones, but is slower and requires that the nameservers upstream of *dnsmasq* are DNSSEC-capable. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Caution: If you use this option on a device that doesn't have a hardware clock, dns resolution may break after a reboot of the device due to an incorrect system time. |
+| dnssec | boolean | 0 | --dnssec | Validate DNS replies and cache DNSSEC data. \![:!:](/images/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. |
+| dnsseccheckunsigned | boolean | 0 | --dnssec-check-unsigned | Check the zones of unsigned replies to ensure that unsigned replies are allowed in those zones. This protects against an attacker forging unsigned replies for signed DNS zones, but is slower and requires that the nameservers upstream of *dnsmasq* are DNSSEC-capable. \![:!:](/images/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. \![:!:](/images/icon_exclaim-b5a9d66470.gif) Caution: If you use this option on a device that doesn't have a hardware clock, dns resolution may break after a reboot of the device due to an incorrect system time. |
 | ednspacket_max | integer | 1280 | -P | Specify the largest EDNS.0 UDP packet which is supported by the DNS forwarder |
 | enable_tftp | boolean | 0 | --enable-tftp | Enable the builtin TFTP server |
 | expandhosts | boolean | 1 | -E | Add the local domain part to names found in /etc/hosts |
 | filterwin2k | boolean | 0 | -f | Do not forward requests that cannot be answered by public name servers. Make sure it is disabled if you need to resolve SRV records or use SIP phones. |
 | fqdn | boolean | 0 | --dhcp-fqdn | Do not resolve unqualifed local hostnames. Needs domain to be set. |
 | interface | list of interface names | *(all interfaces)* | -i | List of interfaces to listen on. If unspecified, *dnsmasq* will listen to all interfaces except those listed in notinterface. Note that *dnsmasq* listens on loopback by default. |
-| ipset | list of strings | *(none)* | --ipset | The syntax is: *list 'ipset' '/example.com/example.org/example_ipv4,example_ipv6'* \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. |
+| ipset | list of strings | *(none)* | --ipset | The syntax is: *list 'ipset' '/example.com/example.org/example_ipv4,example_ipv6'* \![:!:](/images/icon_exclaim-b5a9d66470.gif) Requires the *dnsmasq-full* package. |
 | leasefile | file path | *(none)* | -l (lowercase “L”) | Store DHCP leases in this file |
 | local | string | *(none)* | -S | Look up DNS entries for this domain from /etc/hosts. This follows the same syntax as server entries, see the man page. |
-| localise_queries | boolean | 0 | -y | Choose IP address to match the incoming interface if multiple addresses are assigned to a host name in /etc/hosts. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Note well the spelling of this option. |
+| localise_queries | boolean | 0 | -y | Choose IP address to match the incoming interface if multiple addresses are assigned to a host name in /etc/hosts. \![:!:](/images/icon_exclaim-b5a9d66470.gif) Note well the spelling of this option. |
 | localservice | boolean | 1 | --local-service | Accept DNS queries only from hosts whose address is on a local subnet, ie a subnet for which an interface exists on the server. |
 | localuse | boolean | 1 |  | Use *dnsmasq* as a local system resolver. Although localuse is initially [disabled](https://github.com/openwrt/openwrt/blob/master/package/network/services/dnsmasq/files/dnsmasq.init#L771), it is still [enabled](https://github.com/openwrt/openwrt/blob/master/package/network/services/dnsmasq/files/dnsmasq.init#L924-L931) via the default noresolv and resolvfile options. |
 | logqueries | boolean | 0 | -q | Log the results of DNS queries, dump cache on SIGUSR1 |
@@ -175,7 +175,7 @@ Below is a listing of legal options for `dhcp` sections.
 | Name | Type | Required | Default | Description |
 |----|----|----|----|----|
 | dhcp_option | list of strings | no | *(none)* | The ID dhcp_option here must be with written with an underscore. OpenWrt will translate this to --dhcp-option, with a hyphen, as ultimately used by dnsmasq. Multiple option values can be given for this *network-id*, with a a space between them and the total string between ””. E.g. '26,1470' or 'option:mtu, 1470' that can assign an MTU per DHCP. Your client must accept MTU by DHCP for this to work. Or “3,192.168.1.1 6,192.168.1.1” to give out gateway and dns server addresses. A list of options can be found here [here](http://www.networksorcery.com/enp/protocol/bootp/options.htm). |
-| dhcp_option_force | list of strings | no | *(none)* | Exactly the same as dhcp_option (note the underscores), but it will be translated to --dhcp-option-force, meaning that the DHCP option will be sent regardless on whether the client requested it. \![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) dhcp_option_force on Trunk but not 17.01.0 |
+| dhcp_option_force | list of strings | no | *(none)* | Exactly the same as dhcp_option (note the underscores), but it will be translated to --dhcp-option-force, meaning that the DHCP option will be sent regardless on whether the client requested it. \![:!:](/images/icon_exclaim-b5a9d66470.gif) dhcp_option_force on Trunk but not 17.01.0 |
 | dynamicdhcp | boolean | no | 1 | Dynamically allocate client addresses, if set to 0 only clients present in the ethers files are served |
 | force | boolean | no | 0 | Forces DHCP serving on the specified interface even if another DHCP server is detected on the same network segment |
 | ignore | boolean | no | 0 | Specifies whether *dnsmasq* should ignore this pool if set to 1 |
@@ -245,7 +245,7 @@ The configuration options in this section are used to construct a `-M` option fo
 
 | Name  | Type  | Required  | Default  | Description  |
 |----|----|----|----|----|
-| `dhcp_option` | list of strings | no | *(none)* | Additional options to be added for this network-id. ![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) If you specify this, you also need to specify the network-id. |
+| `dhcp_option` | list of strings | no | *(none)* | Additional options to be added for this network-id. ![:!:](/images/icon_exclaim-b5a9d66470.gif) If you specify this, you also need to specify the network-id. |
 | `filename` | string | yes | *(none)* | The filename the host should request from the boot server. |
 | `networkid` | string | no | *(none)* | The network-id these boot options should apply to. Applies to all clients if left unspecified. |
 | `serveraddress` | string | yes | *(none)* | The IP address of the boot server. |
@@ -276,7 +276,7 @@ Each classifying section has two configuration options: the value of the DHCP op
 | Name  | Type  | Required  | Default  | Description  |
 |----|----|----|----|----|
 | *`classifier`* | string | yes | *(none)* | Use section type as option name and classifying filter as option value. |
-| `dhcp_option` | list of strings | no | *(none)* | Additional options to be added for this network-id. ![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) If you specify this, you also need to specify the network-id. |
+| `dhcp_option` | list of strings | no | *(none)* | Additional options to be added for this network-id. ![:!:](/images/icon_exclaim-b5a9d66470.gif) If you specify this, you also need to specify the network-id. |
 | `networkid` | string | no | *(none)* | The network-id the classifier should apply to. Applies to all clients if left unspecified. |
 
 Section `tag` must be named, doesn't require option *`classifier`* and can include a list of `dhcp_option` and option `force`.

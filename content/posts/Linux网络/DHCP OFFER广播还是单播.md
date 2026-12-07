@@ -13,13 +13,13 @@ DHCP OFFER单播还是广播取决于DISCOVER的bootp_flags字段，在windows�
 
 **如下图是在windows7下的一个DHCP过程抓包**
 
-![](/images/cnblogs/625882-20220511093104543-2030775922-04605d99bb.png)
+![](/images/linux-net-dhcp-offer-broadcast-unicast-dhcp-offer-broadcast-unicast-01.png)
 
 从图中可以看到，bootp flags为0x8000，因此OFFER是组播，
 
 **如下图是在Linux的一个DHCP过程**
 
-![](/images/cnblogs/625882-20220511093135180-367265881-fcf46192d4.png)
+![](/images/linux-net-dhcp-offer-broadcast-unicast-dhcp-offer-broadcast-unicast-02.png)
 
 从图中可以看到bootp flags为0x0000，此时OFFER是单播
 

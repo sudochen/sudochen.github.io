@@ -15,11 +15,11 @@ cnblogsMarkdown: true
 
 # Duraion/ID字段
 
-![](/images/cnblogs/625882-20220520103053071-170868731-33f1f2fc93.png)
+![](/images/wlan-wlan-virtual-carrier-sense-duraion-idzi-duan-01.png)
 
 **Duration的格式**
 
-![](/images/cnblogs/625882-20220520103641022-1171461224-e184423911.png)
+![](/images/wlan-wlan-virtual-carrier-sense-duraion-idzi-duan-02.png)
 
 Duration的值为两个字节，其值的范围为0-32767
 

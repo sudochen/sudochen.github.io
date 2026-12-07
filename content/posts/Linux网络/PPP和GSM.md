@@ -23,14 +23,14 @@ pch->chan->ops->start_xmit是具体的发送方式，必然串口发送，则是
 
 用户数据发送如下图所示：
 
-![](/images/cnblogs/625882-20220301150826585-239692597-5dc65a1d50.png)
+![](/images/linux-net-ppp-gsm-ppp-gsm-01.png)
 
  pppd的控制协议数据发送如下图：
 
-![](/images/cnblogs/625882-20220301150938970-373675303-c71d6dc052.png)
+![](/images/linux-net-ppp-gsm-ppp-gsm-02.png)
 
  ppp_async.c在初始化（ppp_async_init）调用tty_register_ldisc向tty注册了处理函数，时当串口收到数据时会调用ppp_ldisc的ppp_asynctty_receive函数接收数据，ppp_asynctty_receive->ppp_async_input把数据buff转换成sk_buf，最终调用ppp_input函数让PPP协议处理模块处理该数据包，
 
 在ppp_input函数中，数据被分成两路，一路是控制协议数据包交给pppd处理，另一类是用户数据包经过ppp_do_recv/ppp_receive_frame进行ppp处理之后再由netif_rx提交给上层协议处理，最后经socket传递到应用程序，
 
-![](/images/cnblogs/625882-20220301151653089-637287369-f0f83682cc.png)
+![](/images/linux-net-ppp-gsm-ppp-gsm-03.png)

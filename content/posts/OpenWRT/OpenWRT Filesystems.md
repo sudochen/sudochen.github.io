@@ -75,7 +75,7 @@ There is a generic problem when running SquashFS on NAND: The issue is that Squa
 
 ### UBIFS
 
-- [UBIFS](https://en.wikipedia.org/wiki/UBIFS) is a file system for [raw flash](https://openwrt.org/docs/techref/flash.layout). It is used in OpenWrt NAND targets since :![FIXME](/images/cnblogs/fixme-985dc73600.gif): around r40364
+- [UBIFS](https://en.wikipedia.org/wiki/UBIFS) is a file system for [raw flash](https://openwrt.org/docs/techref/flash.layout). It is used in OpenWrt NAND targets since :![FIXME](/images/fixme-985dc73600.gif): around r40364
 
 - [Kernel documentation on UBIFS](http://lxr.free-electrons.com/source/Documentation/filesystems/ubifs.txt)
 
@@ -141,7 +141,7 @@ System bootup is as follows: →[process.boot](https://openwrt.org/docs/techref/
 
 |  |
 |----|
-| ![FIXME](/images/cnblogs/fixme-985dc73600.gif): Please feel free to merge Explanation 1 with Explanation 2 |
+| ![FIXME](/images/fixme-985dc73600.gif): Please feel free to merge Explanation 1 with Explanation 2 |
 
 #### Explanations 1
 

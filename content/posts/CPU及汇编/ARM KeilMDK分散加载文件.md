@@ -29,7 +29,7 @@ All non-constant data
 }
 }
 ```
-<img src="/images/cnblogs/625882-20220312102330647-1649176893-2f5fb176c8.png" loading="lazy" />
+<img src="/images/cpu-asm-arm-keil-scatter-img-02.png" loading="lazy" />
 
  分散加载文件语法
 

@@ -21,10 +21,10 @@ qemu-img convert -f raw -O vmdk rootfs/hdc-0.11.img rootfs/hdc-0.11.vmdk
 
 虚拟配置如下：
 
-![](/images/cnblogs/625882-20230222101803294-1304735900-7903f36098.png)
+![](/images/linux0.11-vmware-linux0.11-vm-config-01.png)
 
 配置完成后启动如下，使用vmware15：
 
-![](/images/cnblogs/625882-20230222102530801-429548218-289cf60dcb.png)
+![](/images/linux0.11-vmware-linux0.11-vmware-linux0.11-02.png)
 
 以上例子使用硬盘作为根文件系统，也可以根据配置使用RAMDISK或者软盘。

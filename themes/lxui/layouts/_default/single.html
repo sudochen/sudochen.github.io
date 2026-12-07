@@ -1,5 +1,6 @@
 {{ define "main" }}
-<article class="post">
+<article class="post{{ if .Params.hidemeta }} post-plain{{ end }}">
+  {{ if not .Params.hidemeta }}
   <h1 class="post-title">{{ .Title }}</h1>
   <div class="post-meta">
     <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
@@ -10,9 +11,11 @@
     {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ "/categories/" | relURL }}{{ $c | urlize }}/">{{ $c }}</a>{{ end }}
     {{ end }}
   </div>
+  {{ end }}
   <div class="post-body markdown-body">
     {{ .Content }}
   </div>
+  {{ if not .Params.hidemeta }}
   <nav class="post-nav">
     {{ with .PrevInSection }}
     <a class="prev" href="{{ .RelPermalink }}">« {{ .Title }}</a>
@@ -21,5 +24,6 @@
     <a class="next" href="{{ .RelPermalink }}">{{ .Title }} »</a>
     {{ end }}
   </nav>
+  {{ end }}
 </article>
 {{ end }}

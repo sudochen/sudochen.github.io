@@ -45,18 +45,18 @@ test.x86:    ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamical
 
 **#readelf -l test.x86，输入如下**
 
-[![image](/images/cnblogs/625882-20220927150831020-916522936-1288835d80.png)](/images/cnblogs/625882-20220927150829769-614198851-645f36fe82.png)
+[![image](/images/linux-apps-lib-lib32-lib64-libx32-analysis-01.png)](/images/linux-apps-lib-lib32-lib64-libx32-analysis-02.png)
 
 **我们看到x86的解释器路径并且地址为32位**
 
 **#readelf -l test.x64 输出如下**
 
-[![image](/images/cnblogs/625882-20220927150833014-1974905093-2806867fef.png)](/images/cnblogs/625882-20220927150831934-1622546574-e0d3a8b005.png)
+[![image](/images/linux-apps-lib-lib32-lib64-libx32-analysis-03.png)](/images/linux-apps-lib-lib32-lib64-libx32-analysis-04.png)
 
 **我们看到x64的解释器路径并且地址为64位**
 
 **#readelf -l test.x32 输出如下**
 
-[![image](/images/cnblogs/625882-20220927150835072-163990533-1a6667bc32.png)](/images/cnblogs/625882-20220927150834347-1283043296-184a4edf53.png)
+[![image](/images/linux-apps-lib-lib32-lib64-libx32-analysis-05.png)](/images/linux-apps-lib-lib32-lib64-libx32-analysis-06.png)
 
 **我们看到x32的解释器路径但是地址为32位**

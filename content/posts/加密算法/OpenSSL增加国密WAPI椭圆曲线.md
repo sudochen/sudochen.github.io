@@ -15,18 +15,18 @@ cnblogsMarkdown: true
 
 2，vim objects.txt 增加如下图格式的参数
 
-![](/images/cnblogs/625882-20231010092748433-1369576932-d73cd02e60.png)
+![](/images/crypto-openssl-gm-wapi-ec-openssl-gm-wapi-ec-01.png)
 
 如上图所示，左半部分是OID，右半部分是名字
 
 3, make update
 
-![](/images/cnblogs/625882-20231010092822497-1355799469-3c3561d897.png)
+![](/images/crypto-openssl-gm-wapi-ec-3-make-update-02.png)
 
  忽略错误，我们主要目的是生成obj_mac.num obj_mac.h obj_data.h等文件
 
 4，grep 192v4 * -r -n
 
-![](/images/cnblogs/625882-20231010092840292-703415641-2db6d05dd7.png)
+![](/images/crypto-openssl-gm-wapi-ec-4-grep-192v4-r-n-03.png)
 
 5，到此WAPI曲线的OID已经加入代码了，再结合GmSSL的早期版本增加椭圆曲线即可

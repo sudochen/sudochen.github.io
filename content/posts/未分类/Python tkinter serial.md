@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/16544532.html"
 cnblogsMarkdown: true
 ---
 
-<img src="/images/cnblogs/625882-20220802172127826-780327105-1f585a6d73.png" loading="lazy" />
+<img src="/images/misc-python-tkinter-serial-img-02.png" loading="lazy" />
 
  源码是在https://blog.csdn.net/chencaw/article/details/105782159/链接的基础上改的，修改了一些bug，优化了串口接收数据
 

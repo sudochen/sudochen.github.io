@@ -31,14 +31,14 @@ At unlicensed 60 GHz band, each channel for WiGig is 2.16 GHz wide. The 802.11ad
 
 LDPC encoding with codeword size of 672 bits is applied to DMG SC mode. The table below displays the SC mode modulation and coding (MCS) schemes. MCS 0 is used to identify the DMG control mode.
 
-![](/images/cnblogs/802.11adConcepts1_860x804-b0226e1758.png)
+![](/images/wlan-11ad-dmg-802-11ad-01.png)
 
 The figure below shows the SC PPDU format. A SC frame is composed of the Short Training field (STF), the channel estimation field (CE), the Header, SC blocks (BLK) and optional training fields.
 
-![](/images/cnblogs/802.11adConcepts2_858x67-e10f806720.png)
+![](/images/wlan-11ad-dmg-802-11ad-02.png)
 
 以上原文地址为：https://rfmw.em.keysight.com/wireless/helpfiles/n7637/Content/Main/802.11ad%20Concepts.htm
 
 就MAC层而言，DMG和传统的80211 （DCF， PCF）是一个并列关系，它是一个新的东西，并不像11a，11n，11ax这种持续兼容的东西，如下图
 
-![](/images/cnblogs/625882-20231206144251690-978357378-7c40fba4d4.png)
+![](/images/wlan-11ad-dmg-802-11ad-03.png)

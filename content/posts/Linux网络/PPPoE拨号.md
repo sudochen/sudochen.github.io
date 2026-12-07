@@ -15,9 +15,9 @@ PPPoE（Point to Point Protocol over Ethernet，基于以太网的点对点协�
 
 整个阶段流程图如下，
 
-![](/images/cnblogs/625882-20230206142117956-322893844-2d9425138f.png)
+![](/images/linux-net-pppoe-dial-pppoe-dial-01.png)
 
-![](/images/cnblogs/625882-20230206142200910-1422020505-17dde7d140.png)
+![](/images/linux-net-pppoe-dial-pppoe-dial-02.png)
 
 参考
 

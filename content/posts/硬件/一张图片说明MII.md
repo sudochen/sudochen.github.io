@@ -9,4 +9,4 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/5945525.html"
 cnblogsMarkdown: true
 ---
 
-![](/images/cnblogs/625882-20161010134955711-1138799914-7e71b1194f.jpg)
+![](/images/hardware-mii-overview-img-02.jpg)

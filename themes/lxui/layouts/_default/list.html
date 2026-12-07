@@ -26,9 +26,17 @@
 
 {{ if gt $paginator.TotalPages 1 }}
 <nav class="pager">
-  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">上一页</a>{{ end }}
+  {{ if $paginator.HasPrev }}
+  <a href="{{ $paginator.Prev.URL }}">上一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">上一页</span>
+  {{ end }}
   <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页</a>{{ end }}
+  {{ if $paginator.HasNext }}
+  <a href="{{ $paginator.Next.URL }}">下一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">下一页</span>
+  {{ end }}
 </nav>
 {{ end }}
 {{ end }}

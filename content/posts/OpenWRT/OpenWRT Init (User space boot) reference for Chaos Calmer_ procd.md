@@ -33,8 +33,8 @@ at the commit used to build the procd package in Chaos Calmer release:
 
 This is the source code path followed in logical order of execution by the processor in user space while booting Chaos Calmer.
 
-![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) All links to source repositories should show the code at the commit used in Chaos Calmer release.
-![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) Pathnames evaluated at preinit time when / is read only have “(/rom)” prepended, to signify the path where the file is found on a fully booted system.
+![:!:](/images/icon_exclaim-b5a9d66470.gif) All links to source repositories should show the code at the commit used in Chaos Calmer release.
+![:!:](/images/icon_exclaim-b5a9d66470.gif) Pathnames evaluated at preinit time when / is read only have “(/rom)” prepended, to signify the path where the file is found on a fully booted system.
 
 1.  1.
 

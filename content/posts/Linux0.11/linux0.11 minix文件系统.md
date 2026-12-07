@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 minix文件系统布局
 
-![](/images/cnblogs/625882-20230217101525427-1365192720-ed7b05a7f1.png)
+![](/images/linux0.11-linux0.11-minix-fs-minix-fs-layout-01.png)
 
 -  BlankBlock，也称为BootBlock引导块，引导块是总是存储在第一个块。在系统启动时，它包含了引导加载程序的加载和运行一个操作系统。这个块通常和文件系统没有关系
 - SuperBlock，用来存放整个文件系统的元信息, 比如磁盘大小, i节点数目, 虚拟块数目, 数据块起始块，Magic nubmer 等

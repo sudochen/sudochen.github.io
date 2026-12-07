@@ -6,14 +6,34 @@ ShowToc: false
 hidemeta: true
 ---
 
-你好，我是 **sudochen**。
+**a Linux user**: daily driver and long-time tinkerer around the kernel and userspace.
 
-这是一个用 [Hugo](https://gohugo.io/) 搭建、风格参考 [博客园](https://www.cnblogs.com/sudochen) 暗色极简皮肤、托管在 [GitHub Pages](https://pages.github.com/) 上的个人博客。
+**a Linux driver developer**: writing and debugging drivers, board bring-up, and low-level system stuff — notes live in [posts](/posts/).
 
-## 我会写些什么
+**familiar with Qualcomm platforms**: SoC bring-up, BSP, and related tooling on Qualcomm chipsets.
 
-- 技术笔记与踩坑记录
-- 工具与工作流分享
-- 偶尔一点随想
+**familiar with Linux**: kernel, drivers, and system-level debugging day to day.
 
-本地预览：`hugo server -D`。推送到 `main` 后由 GitHub Actions 自动发布。
+**familiar with networking**: L2/L3 forwarding, routing, and common Linux network stacks.
+
+**familiar with WLAN**: 802.11 protocols, Wi-Fi drivers, and wireless system behavior.
+
+**sudochen on GitHub**: [github.com/sudochen](https://github.com/sudochen).
+
+**a road-trip lover**: love driving trips — see you on the road.
+
+**a movie fan**: enjoy watching films when time allows.
+
+**a music listener**: music is a daily habit.
+
+**an occasional gamer**: play games now and then.
+
+**a son, a husband, and a father**: family first.
+
+## Contact
+
+You can contact me in the following ways:
+
+**Email**: [sudochen@163.com](mailto:sudochen@163.com)
+
+**Email**: [sudochen@gmail.com](mailto:sudochen@gmail.com)

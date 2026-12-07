@@ -724,4 +724,4 @@ The bugreport should be sent to the [MTD mailing list](file:///E:/学习总结/L
 
 Note, sometimes UBIFS bugs may appear to be UBI bugs. If you suspect there are UBI problems, please, also enable UBI debugging. Please, refer to the [UBI debugging](file:///E:/学习总结/LINUX/MTD/ubi.html#L_how_debug) section for more information.
 
-[![Valid XHTML 1.0!](/images/cnblogs/valid-xhtml10-ab3b700ea5.img)](http://validator.w3.org/check?uri=referer) [![Valid CSS!](/images/cnblogs/vcss-fce224f026.img)](http://jigsaw.w3.org/css-validator/)
+[![Valid XHTML 1.0!](/images/valid-xhtml10-ab3b700ea5.img)](http://validator.w3.org/check?uri=referer) [![Valid CSS!](/images/vcss-fce224f026.img)](http://jigsaw.w3.org/css-validator/)

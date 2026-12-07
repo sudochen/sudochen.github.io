@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 setup程序利用BIOS终端读取硬件参数，并将这些数据保存到0x90000开始处，此处原本是bootsect的地址，bootsect跳转至setup模块后其所在的地址空间就没什么用了，主要读取的参数如下：
 
-<img src="/images/cnblogs/625882-20220314100840052-455182770-4819538925.png" loading="lazy" />
+<img src="/images/linux0.11-linux0.11-setup-summary-01.png" loading="lazy" />
 
  读取完参数后将system模块从0x10000整体向下移动到0x0000处，接下来加载中断描述符寄存器（IDTR）和全局描述符寄存器（GDTR），切换至保护模式，并跳转只system的head中运行
 

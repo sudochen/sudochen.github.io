@@ -234,7 +234,7 @@ The *interface protocol* may be one of the following:
 
 Depending on the used *interface protocol* several other options may be required for a complete interface declaration. The corresponding options for each protocol are listed below. Options marked as “yes” in the “Required” column *must* be defined in the interface section if the corresponding protocol is used, options marked as “no” *may* be defined but can be omitted as well.
 
-![:!:](/images/cnblogs/icon_exclaim-b5a9d66470.gif) If an interface section has no protocol defined (not even `none` ), the other settings are completely ignored. The result is that, if the interface section is mentioning a physical network interface (i.e. eth0), this will be down even if a cable is connected (with proto 'none' the interface is up).
+![:!:](/images/icon_exclaim-b5a9d66470.gif) If an interface section has no protocol defined (not even `none` ), the other settings are completely ignored. The result is that, if the interface section is mentioning a physical network interface (i.e. eth0), this will be down even if a cable is connected (with proto 'none' the interface is up).
 
 ### Options valid for all protocol types
 
@@ -295,7 +295,7 @@ There are three types of switch-related configuration stanzas, `switch`, `switch
 
 Not all options are available on all hardware. Some limitations may be found with `swconfig dev help`. After making changes, check the output of `swconfig` to determine if the configuration was accepted by the switch hardware.
 
-![FIXME](/images/cnblogs/fixme-985dc73600.gif): The list of options may be incomplete. The details of each option need additional discovery and documentation, including checking of the underlying code. The source of restrictions on value ranges has yet to be identified. Valid values should be confirmed in the code.
+![FIXME](/images/fixme-985dc73600.gif): The list of options may be incomplete. The details of each option need additional discovery and documentation, including checking of the underlying code. The source of restrictions on value ranges has yet to be identified. Valid values should be confirmed in the code.
 
 ### config switch
 

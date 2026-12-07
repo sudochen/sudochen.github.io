@@ -9,4 +9,4 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15930179.html"
 cnblogsMarkdown: true
 ---
 
-![image](/images/cnblogs/625882-20220224090957861-128579231-2e5523c406.jpg)
+![image](/images/linux-net-dns-query-diagram-img-02.jpg)

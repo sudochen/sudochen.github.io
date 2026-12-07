@@ -13,26 +13,26 @@ cnblogsMarkdown: true
 
 射频模板界面
 
-![](/images/cnblogs/625882-20220512182415481-351092375-0f7879525e.png)
+![](/images/openwrt-openwrt-minimal-firmware-she-pin-mu-ban-jie-mian-01.png)
 
 射频配置界面
 
-![](/images/cnblogs/625882-20220512182432863-265895567-2234cd48d8.png)
+![](/images/openwrt-openwrt-minimal-firmware-she-pin-pei-zhi-jie-mian-02.png)
 
 无线SSID列表界面
 
-![](/images/cnblogs/625882-20220512183526815-1228380444-3e56e27801.png)
+![](/images/openwrt-openwrt-minimal-firmware-wu-xianssidlie-biao-jie-mian-03.png)
 
  SSID配置界面
 
-![](/images/cnblogs/625882-20220512183512820-1175027567-7d8d0065f7.png)
+![](/images/openwrt-openwrt-minimal-firmware-ssidpei-zhi-jie-mian-04.png)
 
 配置 错误提示
 
- ![](/images/cnblogs/625882-20220512182552443-182143680-56b4771e39.png)
+ ![](/images/openwrt-openwrt-minimal-firmware-pei-zhi-cuo-wu-ti-shi-05.png)
 
  总览
 
-![](/images/cnblogs/625882-20220512183458770-166671238-ad5b04baaf.png)
+![](/images/openwrt-openwrt-minimal-firmware-zong-lan-06.png)
 
  可以看到使用了GL-inet的USB150小系统，系统已同时在小米wifi-mini，高通QCA95xx系列验证

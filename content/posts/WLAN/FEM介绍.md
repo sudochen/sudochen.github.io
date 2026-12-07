@@ -19,7 +19,7 @@ FEM，Front-end Modules，即就是前端模块。硬件电路中的前端模块
 
 下图是SKY85340的功能框图：
 
-![](/images/cnblogs/2656004-20211203155005862-1083823504-bf863b4335.png)
+![](/images/wlan-fem-intro-1-1-femintro-01.png)
 
 FEM内部一般集成了：
 
@@ -45,7 +45,7 @@ FEM内部一般集成了：
 
 ### 2.1 TX指标
 
-### ![](/images/cnblogs/2656004-20211203155005864-1065453597-7873b2953a.png)
+### ![](/images/wlan-fem-intro-2-1-txzhi-biao-02.png)
 
 上图是SKY85340规格书中关于TX的参数，此FEM是适配2.4G Wi-Fi频段。
 
@@ -75,11 +75,11 @@ FEM内部一般集成了：
 
 （3）FEM本身具有功耗，一般FEM的最大功耗是TX最大时，此FEM的最大电流消耗为375mA，供电电压为5V，计算功耗为1.865W。FEM的功耗也是重要参数，在选型和设计时需要特别注意。
 
-（4）还有一些其它参数，并非是器件选型是重点关注的，如二、三次谐波指标，表示此FEM的内部滤波能力：![](/images/cnblogs/2656004-20211203155005861-1983429375-40bf35e380.png)
+（4）还有一些其它参数，并非是器件选型是重点关注的，如二、三次谐波指标，表示此FEM的内部滤波能力：![](/images/wlan-fem-intro-2-1-txzhi-biao-03.png)
 
 ### 2.2 RX指标
 
-### ![](/images/cnblogs/2656004-20211203155005888-664692702-f748fe9cac.png)
+### ![](/images/wlan-fem-intro-2-2-rxzhi-biao-04.png)
 
 上图为SKY85340的RX指标。
 
@@ -91,7 +91,7 @@ FEM内部一般集成了：
 
 ### 2.3 真值表
 
-![](/images/cnblogs/2656004-20211203155005830-1518043568-18cc90985e.png)
+![](/images/wlan-fem-intro-2-3-zhen-zhi-biao-05.png)
 
 上图为SKY86340的真值表，也是控制逻辑表。
 
@@ -101,7 +101,7 @@ FEM内部一般集成了：
 
 ### 2.4 参考设计
 
-![](/images/cnblogs/2656004-20211203155005895-909423372-382ae7d3f2.png)
+![](/images/wlan-fem-intro-2-4-can-kao-she-ji-06.png)
 
 上图为SKY85340的原理图参考设计。关注ANT输出预留匹配L型电路，VCC1和VCC2的滤波电路。
 

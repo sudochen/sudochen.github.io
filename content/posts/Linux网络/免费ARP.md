@@ -19,7 +19,7 @@ cnblogsMarkdown: true
 
 2. 一个Gratutious ARP报文
 
-![](/images/cnblogs/893767-20180807152442006-830961272-057d66c41a.png)
+![](/images/linux-net-gratuitous-arp-2-gratuitous-arp-packet-01.png)
 
 　　从这个报文中可以看出，免费ARP是一个广播请求，且Serder IP和Target IP字段是相同的。
 

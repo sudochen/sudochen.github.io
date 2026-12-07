@@ -105,4 +105,15 @@
       input.blur();
     }
   });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) {
+      return;
+    }
+    e.preventDefault();
+    input.focus();
+    input.select();
+  });
 })();

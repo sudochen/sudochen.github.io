@@ -13,7 +13,7 @@ cnblogsMarkdown: true
 
 　　网络层（network layer ）：它位于OSI模型中的第三层，介于运输层与数据链路层之间，提供发信端到目标端之间的信息传输服务。网络层的数据以IP数据报的形式传输。
 
-![](/images/cnblogs/625882-20220224134126669-1055913845-22e1bf38a5.jpg)
+![](/images/linux-net-ip-l3-forwarding-1-network-layer-def-01.jpg)
 
 ## **2.IP协议**
 
@@ -29,7 +29,7 @@ IP地址由网络号和主机号两部分组成，网络号标识互联网中的
 
 　　在数据通信网络中，设备之间的通信基本上是根据TCP/IP协议，在IP网络中运行的特定功能的设备，都可以称之为端系统，PC是一种最常见的端系统，网络中路由器、交换机就是用来互联不同的端系统，让它们进行透明的通信。
 
-![](/images/cnblogs/625882-20220224134608204-26568206-a6510dc3ba.png)
+![](/images/linux-net-ip-l3-forwarding-4-basic-forwarding-02.png)
 
 三层转发基本原理
 　　二层转发是一种基于OSI中的数据链路层的数据帧的存储转发技术，二层交换是依靠MAC地址和VID号来确定转发方向的。那么，三层转发和二层转发有什么区别呢？
@@ -41,7 +41,7 @@ IP地址由网络号和主机号两部分组成，网络号标识互联网中的
 ## **5.IP路由表**
 
 路由是IP层转发的依据，如下图
-![](/images/cnblogs/625882-20230214112522066-1160080113-e89c0d7aa6.png)
+![](/images/linux-net-ip-l3-forwarding-5-ip-routing-table-03.png)
 
 1.  直连路由–本地接口IP网段对应的路由，优先级最高
 2.  静态路由-手工配置的路由，优先级较高
@@ -51,7 +51,7 @@ IP地址由网络号和主机号两部分组成，网络号标识互联网中的
 
 ## **6.三层转发举例**
 
-![](/images/cnblogs/625882-20220224134610454-1339790838-305f31deb4.png)
+![](/images/linux-net-ip-l3-forwarding-6-l3-forwarding-example-04.png)
 
 PC1准备向PC2发送数据包
 

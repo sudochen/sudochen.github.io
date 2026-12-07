@@ -21,7 +21,7 @@ cnblogsMarkdown: true
 
 　　除第一种模式外，其他三种模式都是节电模式，这篇文章我们主要讨论Legacy 80211 PS Mode和Fast-PS Mode（Non PS-POLL），这两中个模式都称为Legacy PS Mode，STA在同一个时刻只能支持一种Legacy PS Mode（*怎么区别不太清楚*），当STA不支持WMM时则一定会支持Legacy PS Mode，当STA支持WMM但是不支持WMM-PS时则会在设备的关联请求的WMM信息元素中会看到WME Qos对应的字段都为0，如下：
 
-![](/images/cnblogs/625882-20220520140638537-465602762-de070d4b6c.png)
+![](/images/wlan-wlan-legacy-powersave-jie-dian-mo-shi-01.png)
 
 # PS-POLL模式
 
@@ -46,19 +46,19 @@ cnblogsMarkdown: true
 
 如下图为整个PS-POLL机制的过程抓包分析：
 
-![](/images/cnblogs/625882-20220520142754873-1641142196-cf0a3da5fc.png)
+![](/images/wlan-wlan-legacy-powersave-ps-pollmo-shi-02.png)
 
-![](/images/cnblogs/625882-20220520142824117-1982069406-f8812a789b.png)
+![](/images/wlan-wlan-legacy-powersave-ps-pollmo-shi-03.png)
 
-![](/images/cnblogs/625882-20220520142929420-2125309422-4c33369fa0.png)
+![](/images/wlan-wlan-legacy-powersave-ps-pollmo-shi-04.png)
 
-![](/images/cnblogs/625882-20220520143016455-1046954516-1a51bfe502.png)
+![](/images/wlan-wlan-legacy-powersave-ps-pollmo-shi-05.png)
 
 ## PS-POLL帧格式
 
 PS-POLL是一种特殊的**控制帧**，它使用Duration表示AID，PM位永远为1
 
-![](/images/cnblogs/625882-20220520143937715-18476387-6127706c34.png)
+![](/images/wlan-wlan-legacy-powersave-ps-pollzhenformat-06.png)
 
 由于没有Duration字段，其他的STA在监听到PS-POLL后延迟等待多长时间访问信道呢，**答案是SIFS+ACK time**
 
@@ -66,7 +66,7 @@ PS-POLL是一种特殊的**控制帧**，它使用Duration表示AID，PM位永�
 
 通常情况下，在关联请求帧里可以看到STA的省电苏醒时间（Max Listen Interval Time）单位是ms
 
-![](/images/cnblogs/625882-20220520144323353-920348540-230da57d4d.png)
+![](/images/wlan-wlan-legacy-powersave-staduo-zhang-shi-jian-cong-sheng-dian-mo-shi-su-xing-07.png)
 
 抓包中我们可以看到此STA的苏醒时间为600豪秒
 
@@ -93,8 +93,8 @@ FAST-PS模式也称为Non PS-POLL模式
 
  抓包FAST-PS:
 
-![](/images/cnblogs/625882-20220520145058190-1164456918-c56843ff24.png)
+![](/images/wlan-wlan-legacy-powersave-staduo-zhang-shi-jian-cong-sheng-dian-mo-shi-su-xing-08.png)
 
-![](/images/cnblogs/625882-20220520145116678-1986565669-da170b83a4.png)
+![](/images/wlan-wlan-legacy-powersave-staduo-zhang-shi-jian-cong-sheng-dian-mo-shi-su-xing-09.png)
 
-![](/images/cnblogs/625882-20220520145139639-1561862993-9062580e48.png)
+![](/images/wlan-wlan-legacy-powersave-staduo-zhang-shi-jian-cong-sheng-dian-mo-shi-su-xing-10.png)

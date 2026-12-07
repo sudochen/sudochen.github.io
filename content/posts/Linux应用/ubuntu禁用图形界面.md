@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/17766750.html"
 cnblogsMarkdown: true
 ---
 
-![](/images/cnblogs/625882-20231016095522031-1492136917-9ea8473d7b.png)
+![](/images/linux-apps-ubuntu-disable-gui-img-02.png)
 
 1，查询默认的启动级别： systemctrl get-default
 
