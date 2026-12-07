@@ -18,7 +18,6 @@ cnblogsMarkdown: true
 # Copyright (C) 2006-2007 OpenWrt.org
 #
 ```
-
 # This is free software, licensed under the GNU General Public License v2.
 # See /LICENSE for more information.
 #
@@ -32,12 +31,59 @@ prereq clean download prepare compile install menuconfig nconfig oldconfig updat
 
 在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
 
+```bash
+#
+# Copyright (C) 2008-2011 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+```
+# See /LICENSE for more information.
+#
+```
+include $(TOPDIR)/rules.mk
+
+ARCH:=mips
+BOARD:=ar71xx
+BOARDNAME:=Atheros AR7xxx/AR9xxx
+FEATURES:=mips16
+CPU_TYPE=34kc
+SUBTARGETS:=generic nand mikrotik
+
+KERNEL_PATCHVER:=3.18
+
+include $(INCLUDE_DIR)/target.mk
+
+DEFAULT_PACKAGES += \
+    kmod-gpio-button-hotplug swconfig \
+    kmod-ath9k wpad-mini uboot-envtools
+
+$(eval $(call BuildTarget)
+BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
+```bash
+# Copyright (C) 2006-2007 OpenWrt.org
+#
+```
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/target.mk
+
+export TARGET_BUILD=1
+
+prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
+    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
+
+在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
+
+```bash
 #
 # Copyright (C) 2008-2011 OpenWrt.org
 #
 # This is free software, licensed under the GNU General Public License v2.
 # See /LICENSE for more information.
 #
+```
 include $(TOPDIR)/rules.mk
 
 ARCH:=mips
@@ -58,69 +104,31 @@ DEFAULT_PACKAGES += \
 $(eval $(call BuildTarget)
 BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
 ```
+
 # Copyright (C) 2006-2007 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/target.mk
+
+export TARGET_BUILD=1
+
+prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
+    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
+
+在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
+
+```bash
+#
+# Copyright (C) 2008-2011 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+```
+# See /LICENSE for more information.
 #
 ```
-
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
-include $(TOPDIR)/rules.mk
-include $(INCLUDE_DIR)/target.mk
-
-export TARGET_BUILD=1
-
-prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
-    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
-
-在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
-
-#
-# Copyright (C) 2008-2011 OpenWrt.org
-#
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
-include $(TOPDIR)/rules.mk
-
-ARCH:=mips
-BOARD:=ar71xx
-BOARDNAME:=Atheros AR7xxx/AR9xxx
-FEATURES:=mips16
-CPU_TYPE=34kc
-SUBTARGETS:=generic nand mikrotik
-
-KERNEL_PATCHVER:=3.18
-
-include $(INCLUDE_DIR)/target.mk
-
-DEFAULT_PACKAGES += \
-    kmod-gpio-button-hotplug swconfig \
-    kmod-ath9k wpad-mini uboot-envtools
-
-$(eval $(call BuildTarget)
-BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
-# Copyright (C) 2006-2007 OpenWrt.org
-#
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
-include $(TOPDIR)/rules.mk
-include $(INCLUDE_DIR)/target.mk
-
-export TARGET_BUILD=1
-
-prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
-    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
-
-在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
-
-#
-# Copyright (C) 2008-2011 OpenWrt.org
-#
-# This is free software, licensed under the GNU General Public License v2.
-# See /LICENSE for more information.
-#
 include $(TOPDIR)/rules.mk
 
 ARCH:=mips
@@ -152,7 +160,7 @@ TARGET_BULID在target/linux已经传递进来了，我们可以看到其调用�
 
 BuildTarget定义在TOPDIR/include/target.mk中
 
-``` makefile
+```makefile
 include $(INCLUDE_DIR)/kernel.mk
 ifeq ($(TARGET_BUILD),1)
   include $(INCLUDE_DIR)/kernel-build.mk
@@ -160,12 +168,11 @@ ifeq ($(TARGET_BUILD),1)
 endif
 TARGET_BULID在target/linux已经传递进来了，我们可以看到其调用的是BuildKernel,仅需跟踪
 ```
-
 # BuildKernel
 
 BuildKernel定义在TOPDIR/include/kernel-build.mk中
 
-``` makefile
+```makefile
 define BuildKernel
   $(if $(QUILT),$(Build/Quilt))
   $(if $(LINUX_SITE),$(call Download,kernel))
@@ -261,12 +268,11 @@ endif
 
 endef
 ```
-
 # BuildImage
 
 BuildImage定义在image.mk中
 
-``` makefile
+```makefile
 define BuildImage
 
   download:
@@ -338,8 +344,6 @@ endef
 如下：
 $(eval $(call SingleProfile,PB4X,64k,PB44,pb44,PB44,ttyS0,115200))
 通过一下方式展开，我们以PB44位例
-```
-
 # $(1)      : name of image build method to be used, e.g., TPLINK-LZMA, AthLzma.
 # $(2)      : name of the build template to be used, e.g. 64k, 64kraw, 128k, etc.
 # $(3)      : name of the profile to be defined.
@@ -347,6 +351,7 @@ $(eval $(call SingleProfile,PB4X,64k,PB44,pb44,PB44,ttyS0,115200))
 # $(5)~$(7) : arguments for $(mkcmdline)
 #       board=$(1) console=$(2),$(3)
 # $(8)~$(14): extra arguments.
+```
 define SingleProfile
   # $(1): action name, e.g. loader, buildkernel, squashfs, etc.
   define Image/Build/Profile/$(3)

@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/12009247.html"
 cnblogsMarkdown: true
 ---
 
-```
+```text
 添加USB相关支持Kernel modules —> USB Support —> <*> kmod-usb-core.  ##默认已经选了
 Kernel modules —> USB Support —> <*> kmod-usb-ohci.  ##默认已选 old usb1.0
 Kernel modules —> USB Support —> <*> kmod-usb-uhci.  ## usb1.1
@@ -25,7 +25,6 @@ Kernel modules —> Filesystems —> <*> kmod-fs-ntfs (NTFS 格式 选择)
 自动挂载U盘：
 编辑 /etc/hotplug.d/block/10-mount 写入以下内容#!/bin/ash
 ```
-
 ---
 ```bash
 #!/bin/ash dev=$DEVICENAME echo "$DEVICENAME" | grep -q 'sd[a-z][1-9]' if [ $? -ne 0 ];

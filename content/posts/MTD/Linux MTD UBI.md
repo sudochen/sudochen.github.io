@@ -410,19 +410,14 @@ Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:ubifs              117676      7052    105564   7% /mnt/ubifs
 ```
 If instead of synchronizing the file-system you just watch how the `df` report is changing, you will notice that the amount of free space continuously grows until reaches its final value. This happens because the kernel starts writing the dirty data back by time-out (5 sec by default) and the amount of dirty data goes down, making the `df` report more precise.
-
 If you want to have as precise free space prediction as possible - synchronize the file-system. This not only flushes dirty data to the media, this also commits UBIFS journal, which improves free space prediction even more. The other possibility is to mount UBIFS in synchronous mode using `-o sync` mount option. However, it may perform not as well as in asynchronous (default) mode.
-
 It is also worth noting that the closer is UBIFS to being full, the less accurate is free space reporting.
-
 To conclude:
-
 - do not trust `df` free space reports;
 - `df` reports *less* free space in most cases;
 - if `df` reports `X` bytes of free space, you are guaranteed to be able to write at least `X` bytes of data to a file, but usually more than `X` bytes;
 - run `sync` to get the most accurate `df` report; alternatively, you may mount UBIFS in synchronous mode using `-o sync` mount option;
 - read [this](file:///E:/学习总结/LINUX/doc/ubifs.html#L_spaceacc) section if you are curious why UBIFS has issues with `df`.
-
 ```
 
 ## Why does my UBIFS volume have significantly lower capacity than my equivalent JFFS2 volume?
@@ -550,14 +545,10 @@ ubiupdatevol /dev/ubi0_0 ubifs.img
 # Mount it to any desired mount point
 mount /dev/ubi0_0 /mnt/ubifs
 ```
-
 Now you have the filesystem in `/mnt/ubifs`. Use the following to get rid of it:
-
     umount /mnt/ubifs
     rmmod ubifs ubi nandsim
-
 If you have an entire UBI image made with `ubinize`, the process is simpler. Write the image to the MTD via `ubiformat -f ubi.img` (assuming that is the name of your image file). You should be able to skip the instructions above after `modprobe ubi mtd=0`, since the UBI image should take care of the volume(s) itself.
-
 ```
 
 ## I need more space - should I make UBIFS journal smaller?

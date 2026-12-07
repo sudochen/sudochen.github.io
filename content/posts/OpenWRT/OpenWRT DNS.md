@@ -64,7 +64,6 @@ dhcp.@dnsmasq[0].resolvfile='/tmp/resolv.conf.auto'
 dhcp.@dnsmasq[0].nonwildcard='1'
 dhcp.@dnsmasq[0].localservice='1'
 ```
-
 Options:
 
 - `local` and `domain` enable *dnsmasq* to serve entries in `/etc/hosts`, as well as DHCP client's names if configured under *lan* domain.
@@ -161,7 +160,6 @@ dhcp.@dhcp[0].start='100'
 dhcp.@dhcp[0].limit='150'
 dhcp.@dhcp[0].leasetime='12h'
 ```
-
 - `lan` specifies the OpenWrt interface that is served by this DHCP pool
 
 - `100` is the offset from the network address, in the default configuration this would mean start leasing addresses from `192.168.1.100`

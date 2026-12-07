@@ -10,7 +10,7 @@ cnblogsMarkdown: true
 ---
 
 在Linux系统中用wireshark或tcpdump抓无线网卡数据包，每一数据帧前面都有一个叫radiotap的协议头，它包含了信号强度、噪声强度、信道、时间戳等信息。radiotap比传统的Prism或AVS头更有灵活性，成为ieee802.11事实上的标准。支持radiotap的系统较多，如Linux、FreeBSD、NetBSD、OpenBSD，还有Windows(需使用AirPcap)。它的头部定义如下:
-```
+```c
 struct ieee80211_radiotap_header {
     u_int8_t        it_version;     /* set to 0 */
     u_int8_t        it_pad;

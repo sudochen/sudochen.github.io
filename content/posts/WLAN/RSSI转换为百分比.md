@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15931764.html"
 cnblogsMarkdown: true
 ---
 
-``` c
+```c
 guint32
 nm_ap_utils_level_to_quality (gint val)
 {

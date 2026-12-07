@@ -32,14 +32,12 @@ AI生成，已实践
 ```bash
 sudo groupadd gitgroup
 ```
-
 把 **a 和 b 都加入这个组**
 
 ```bash
 sudo usermod -aG gitgroup a
 sudo usermod -aG gitgroup b
 ```
-
 ---
 # 第二步：把项目目录权限设置为「组可写」
 
@@ -49,7 +47,6 @@ sudo usermod -aG gitgroup b
 sudo chown -R a:gitgroup /home/project
 sudo chmod -R 2775 /home/project
 ```
-
 重点：
 
 **2775**
@@ -69,20 +66,17 @@ sudo chmod -R 2775 /home/project
 ```bash
 echo "umask 002" >> /home/a/.bashrc
 ```
-
 ## 给 b 用户设置
 
 ```bash
 echo "umask 002" >> /home/b/.bashrc
 ```
-
 ## 立即生效
 
 ```bash
 su - a -c "umask 002"
 su - b -c "umask 002"
 ```
-
 ---
 # 第四步：Git 仓库配置（防止权限报错）
 
@@ -92,7 +86,6 @@ su - b -c "umask 002"
 cd /home/project
 git config core.sharedRepository group
 ```
-
 作用：
 
 **Git 自动把文件权限设为组可写**，a、b 提交都不会报错。
@@ -119,7 +112,6 @@ echo "umask 002" >> /home/a/.bashrc
 echo "umask 002" >> /home/b/.bashrc
 git config --global core.sharedRepository group
 ```
-
 ---
 ## 一句话总结
 
@@ -139,7 +131,6 @@ sudo chown -R a:gitgroup /home/project 是什么意思
 ```bash
 sudo chown -R a:gitgroup /home/project
 ```
-
 ## 拆开翻译
 
 - **chown** = change owner（**修改所有者**）
@@ -172,21 +163,19 @@ sudo chown -R a:gitgroup /home/project
 ---
 # 权限对应关系
 
-```
+```text
 所有者：a     → a 全权控制
 所属组：gitgroup → 组里的 a、b 都能读写
 其他人：      → 只能看，不能改
 ```
-
 ---
 # 再给你看一眼权限效果
 
 执行完后，`ls -l /home` 会显示：
 
-```
+```text
 drwxr-sr-x  5 a  gitgroup 4096  ... project
 ```
-
 - **a** = 所有者
 - **gitgroup** = 所属组
 - a 和 b 都能正常提交 git ✅

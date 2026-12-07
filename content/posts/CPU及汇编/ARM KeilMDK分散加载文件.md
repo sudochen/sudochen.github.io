@@ -29,12 +29,11 @@ All non-constant data
 }
 }
 ```
-
 <img src="/images/cnblogs/625882-20220312102330647-1649176893-2f5fb176c8.png" loading="lazy" />
 
  分散加载文件语法
 
-``` c
+```c
 load_region_name  start_address | "+"offset  [attributes] [max_size]
 {
     execution_region_name  start_address | "+"offset  [attributes][max_size]
@@ -80,12 +79,11 @@ input_section_attr：    每个input_section_attr必须跟随在“＋”后；�
                         LAST，同上；
 input_section_pattern： 段名；
 ```
-
 **汇编中指定段：**
      AREA    vectors, CODE, READONLY
 **程序中对区域地址引用的方法**
 
-``` c
+```c
 Load$$region_name$$Base             Load address of the region.
 Image$$region_name$$Base            Execution address of the region.
 Image$$region_name$$Length          Execution region length in bytes (multiple of 4).
@@ -102,21 +100,21 @@ Limit：         区尾地址；
 Length：        区长度；
 region_name：   RO、RW、ZI、load_region_name、execution_region_name；
 例如：
-    “RAM1”区域的首地址：      Image$$RAM1$$Base
-    上例中“sram”段首地址：    sram$$Base
+“RAM1”区域的首地址：      Image$$RAM1$$Base
+上例中“sram”段首地址：    sram$$Base
 汇编引用示例：
-    IMPORT |Load$$Exec_RAM1$$Base|
-    IMPORT |Image$$Exec_RAM1$$Base|
-    IMPORT |Image$$Exec_RAM1$$Length|
-    IMPORT |Image$$Exec_RAM1$$Limit|
-    LDR  R0, =|Load$$Exec_RAM1$$Base|
-    LDR  R1, =|Image$$Exec_RAM1$$Base|
-    LDR  R2, =|Image$$Exec_RAM1$$Limit|
+IMPORT |Load$$Exec_RAM1$$Base|
+IMPORT |Image$$Exec_RAM1$$Base|
+IMPORT |Image$$Exec_RAM1$$Length|
+IMPORT |Image$$Exec_RAM1$$Limit|
+LDR  R0, =|Load$$Exec_RAM1$$Base|
+LDR  R1, =|Image$$Exec_RAM1$$Base|
+LDR  R2, =|Image$$Exec_RAM1$$Limit|
 
-    CMP  R1,   R2
-    LDRCC R3,   [R0], #4
-    STRCC R3,   [R1], #4
-    BCC  %b0
+CMP  R1,   R2
+LDRCC R3,   [R0], #4
+STRCC R3,   [R1], #4
+BCC  %b0
 C 引用：
 extern unsigned char Load$$Exec_RAM1$$Base;
 extern unsigned char Image$$Exec_RAM1$$Base;
@@ -129,10 +127,9 @@ void MoveRO(void)
     psrc  = (unsigned char *)&Load$$Exec_RAM1$$Base;
     pdst  = (unsigned char *)&Image$$Exec_RAM1$$Base;
     while (count--) {
-         *pdst++ = *psrc++;
-}
+        *pdst++ = *psrc++;
+    }
 ```
-
 **分散加载应用**
 前面提到过，从NAND Flash启动，对于S3C2410而言，由于片内具有4K的称作"SteppingStone"的SRAM，NAND FLASH的最低4K代码可以自动复制到"SteppingStone"，因此可以将初始化等代码放在NAND FLASH的低4K区域内，其他的代码放置在4K以外，在初始化代码内将这些代码复制到外部SDRAM，从而这些代码可以在外部SDRAM内运行。
 1.应用实例描述

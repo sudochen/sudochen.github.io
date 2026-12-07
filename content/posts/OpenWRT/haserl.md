@@ -127,34 +127,30 @@ The following language structures are recognized by *haserl*.
 
 **RUN**
 
-```
+```text
 <% [shell script] %>
 ```
-
 Anything enclosed by <% %> tags is sent to the sub-shell for execution. The text is sent verbatim.
 
 **INCLUDE**
 
-```
+```text
 <%in pathspec %>
 ```
-
 Include another file verbatim in this script. The file is included when the script is initially parsed.
 
 **EVAL**
 
-```
+```text
 <%= expression %>
 ```
-
 print the shell expression. Syntactic sugar for "echo expr".
 
 **COMMENT**
 
-```
+```text
 <%# comment %>
 ```
-
 Comment block. Anything in a comment block is not parsed. Comments can be nested and can contain other haserl elements.
 
 ## EXAMPLES
@@ -164,14 +160,13 @@ The examples below are simplified to show how to use *haserl*. You should be fam
 
 **Simple Command**
 
-```
+```text
 #!/usr/local/bin/haserl
 content-type: text/plain
 
 <%# This is a sample "env" script %>
 <% env %>
 ```
-
 Prints the results of the *env* command as a mime-type "text/plain" document. This is the *haserl* version of the common *printenv* cgi.
 
 **Looping with dynamic output**
@@ -179,11 +174,8 @@ Prints the results of the *env* command as a mime-type "text/plain" document. Th
 ```text
 #!/usr/local/bin/haserl
 Content-type: text/html
-
 <% for a in Red Blue Yellow Cyan; do %>
-
 "><% echo -n "$a" %>
-
         <% done %>
 ```
 **Use Shell defined functions.**
@@ -206,7 +198,7 @@ $1
 ```
 **Self Referencing CGI with a form**
 
-```
+```bash
 #!/usr/local/bin/haserl
 content-type: text/html
 
@@ -217,9 +209,7 @@ Sample Form
    FORM_textfield=$( echo "$FORM_textfield" | sed "s/[^A-Za-z0-9 ]//g" )
    %>
 " cols=20>
-
 ```
-
 Prints a form. If the client enters text in the form, the CGI is reloaded (defined by *$SCRIPT_NAME*) and the textfield is sanitized to prevent web attacks, then the form is redisplayed with the text the user entered. The text is uppercased.
 
 **Uploading a File**
@@ -250,13 +240,13 @@ Displays a form that allows for file uploading. This is accomplished by using th
 
 **RFC-2616 Conformance**
 
-```
+```text
 #!/usr/local/bin/haserl
 <% echo -en "content-type: text/html\r\n\r\n" %>
-
+<html><body>
   ...
+</body></html>
 ```
-
 To fully comply with the HTTP specification, headers should be terminated using CR+LF, rather than the normal unix LF line termination only. The above syntax can be used to produce RFC 2616 compliant headers.
 
 ## ENVIRONMENT
@@ -304,7 +294,7 @@ Should set the upload-limit to 2000KB in addition to setting "Foo=bar". To prote
 
 If compiled with lua support, **--shell=lua** will enable lua as the script language instead of bash shell. The environment variables (SCRIPT_NAME, SERVER_NAME, etc) are placed in the ENV table, and the form variables are placed in the FORM table. For example, the self-referencing form above can be written like this:
 
-```
+```bash
 #!/usr/local/bin/haserl --shell=lua
 content-type: text/html
 
@@ -312,11 +302,9 @@ Sample Form
 " method="GET">
 <% # Do some basic validation of FORM_textfield
    # To prevent common web attacks
-   FORM.textfield=string.gsub(FORM.textfield, "[^%a%d]", "") 
+   FORM.textfield=string.gsub(FORM.textfield, "[^%a%d]", "")
    %>
-
 ```
-
 The <%= operator is syntactic sugar for *io.write (tostring( ... )) *So, for example, the Value= line above could be written: **Value=<%= string.upper(FORM.textfield) %> cols=20>**
 
 haserl lua scripts can use the function **haserl.loadfile(***filename***)** to process a target script as a haserl (lua) script. The function returns a type of "function".
@@ -325,30 +313,28 @@ For example,
 
 bar.lsp
 
-```
+```text
 <% io.write ("Hello World" ) %>
 
 Your message is <%= gvar %>
 
 -- End of Include file --
 ```
-
 foo.haserl
 
-```
+```text
 #!/usr/local/bin/haserl --shell=lua
-<% m = haserl.loadfile("bar.lsp")
-   gvar = "Run as m()"
+<% m=haserl.loadfile("bar.lsp")
+   gvar="Run as m()"
    m()
 
-   gvar = "Load and run in one step"
+   gvar="Load and run in one step"
    haserl.loadfile("bar.lsp")()
 %>
 ```
-
 Running *foo* will produce:
 
-```
+```text
 Hello World
 Your message is Run as m()
 -- End of Include file --
@@ -356,7 +342,6 @@ Hello World
 Your message is Load and run in one step
 -- End of Include file --
 ```
-
 This function makes it possible to have nested haserl server pages - page snippets that are processed by the haserl tokenizer.
 
 ## LUAC
@@ -367,11 +352,10 @@ Here is an example of a trivial script, converted into a luac cgi script:
 
 Given the file test.lua:
 
-```
+```text
 print ("Content-Type: text/plainn")
 print ("Your UUID for this run is: " .. ENV.SESSIONID)
 ```
-
 It can be compiled with luac:
 
 luac -o test.luac -s test.lua
@@ -384,21 +368,19 @@ Alternatively, it is possible to develop an entire website using the standard lu
 
 Given the haserl script test.cgi:
 
-```
+```text
 #!/usr/bin/haserl --shell=lua --debug
 Content-Type: text/plain
 
 Your UUID for this run is <%= ENV.SESSIONID %>
 ```
-
 Precompile, compile, and add the haserl luac header:
 
-```
+```text
 ./test.cgi > test.lua
 luac -s -o test.luac test.lua
 echo '#!/usr/bin/haserl --shell=luac' | cat - test.luac >luac.cgi
 ```
-
 ## BUGS
 
 Old versions of haserl used <? ?> as token markers, instead of <% %>. Haserl will fall back to using <? ?> *if <% does not appear anywhere in the script.*

@@ -16,7 +16,6 @@ BADNESS宏主要在getblk函数中使用，用于获取一个进可能开销小�
 ```c
 #define BADNESS(bh) (((bh)->b_dirt<<1)+(bh)->b_lock)
 ```
-
 通过以上的宏可以看出
 
 1.  一个b_dirt和b_lock的缓冲区开销最大

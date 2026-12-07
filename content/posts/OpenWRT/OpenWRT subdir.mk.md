@@ -15,7 +15,7 @@ cnblogsMarkdown: true
 
 之前讲述了OpenWRT的Makefile有一个遗留问题如下：
 
-``` makefile
+```makefile
 prepare: .config $(tools/stamp-install) $(toolchain/stamp-install)
 world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-install) $(target/stamp-install) FORCE
 对于world终极目标$(tools/stamp-install)的依赖是怎么来的，在分析的过程中由于toolchain和tools通过Makefile手动写了依赖，package的Makefile无关信息较多，因此我们选用target/Makefile进行分
@@ -24,23 +24,23 @@ world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-
 在主Makefile里有如下：
 
 ifneq ($(OPENWRT_BUILD),1)
-  _SINGLE=export MAKEFLAGS=$(space);
+  _SINGLE=export MAKEFLAGS=$(space);
 
-  override OPENWRT_BUILD=1
-  export OPENWRT_BUILD
-  GREP_OPTIONS=
-  export GREP_OPTIONS
-  include $(TOPDIR)/include/debug.mk
-  include $(TOPDIR)/include/depends.mk
-  include $(TOPDIR)/include/toplevel.mk
+  override OPENWRT_BUILD=1
+  export OPENWRT_BUILD
+  GREP_OPTIONS=
+  export GREP_OPTIONS
+  include $(TOPDIR)/include/debug.mk
+  include $(TOPDIR)/include/depends.mk
+  include $(TOPDIR)/include/toplevel.mk
 else
-  include rules.mk
-  include $(INCLUDE_DIR)/depends.mk
-  include $(INCLUDE_DIR)/subdir.mk
-  include target/Makefile
-  include package/Makefile
-  include tools/Makefile
-  include toolchain/Makefile
+  include rules.mk
+  include $(INCLUDE_DIR)/depends.mk
+  include $(INCLUDE_DIR)/subdir.mk
+  include target/Makefile
+  include package/Makefile
+  include tools/Makefile
+  include toolchain/Makefile
 
 $(toolchain/stamp-install): $(tools/stamp-install)
 $(target/stamp-compile): $(toolchain/stamp-install) $(tools/stamp-install) $(BUILD_DIR)/.prepared
@@ -48,7 +48,6 @@ $(package/stamp-compile): $(target/stamp-compile) $(package/stamp-cleanup)
 $(package/stamp-install): $(package/stamp-compile)
 $(target/stamp-install): $(package/stamp-compile) $(package/stamp-install)
 ```
-
 # target/Makefile
 
 在主Makefile里通过include target/Makefile进行展开，target/Makefile如下：
@@ -101,6 +100,7 @@ $(curdir)/builddirs-default:=linux
 # Copyright (C) 2007 OpenWrt.org
 #
 # This is free software, licensed under the GNU General Public License v2.
+```
 # See /LICENSE for more information.
 #
 curdir:=target
@@ -123,7 +123,6 @@ $($(curdir)/stamp-install): $($(curdir)/stamp-compile)
 
 $(eval $(call subdir,$(curdir)))
 ```
-
 $(curdir)/imagebuilder/install:=$(curdir)/linux/install
 
 # stampfile在subdir.mk中定义，其参数如下
@@ -183,6 +182,8 @@ $(curdir)/builddirs-install:=linux $(if $(CONFIG_SDK),sdk) $(if $(CONFIG_IB),ima
 
 $(curdir)/imagebuilder/install:=$(curdir)/linux/install
 
+```
+
 # stampfile在subdir.mk中定义，其参数如下
 # Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
 # 通过调用$(info ...)打印出展开式
@@ -198,11 +199,10 @@ $(eval $(call subdir,$(curdir)))
 
 在讲解stampfile之前，我们先回顾上层是如何调用stampfile的，如下：
 
-``` makefile
+```makefile
 $(eval $(call stampfile,$(curdir),target,prereq,.config))
 根据上面的参数展开
 ```
-
 # stampfile subdir name target depends config-options stampfile location
 $(eval $(call stampfile,target,target,prereq,.config)
 
@@ -222,6 +222,7 @@ $(eval $(call stampfile,$(curdir),target,prereq,.config))
 $(eval $(call stampfile,target,target,prereq,.config)
 
 在subdir.mk里定义的stampfile如下：
+```
 # Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
 # 根据上面的信息，我们将其展开如下：
 # 参数为$(1) target $(2)target $(3)prereq $(4).config $(5)null $(6)null
@@ -303,7 +304,6 @@ define stampfile
 @mkdir -p $$$$(dirname $$($(1)/stamp-$(3)))
 @touch $$($(1)/stamp-$(3))
 ```
-
   $$(if $(call debug,$(1),v),,.SILENT: $$($(1)/stamp-$(3)))
 
   .PRECIOUS: $$($(1)/stamp-$(3)) # work around a make bug
@@ -320,12 +320,13 @@ $(target/stamp-prereq): tmp/.build .config
 $(eval $(call stampfile,$(curdir),target,prereq,.config))
 根据上面的参数展开
 ```
-
 # stampfile subdir name target depends config-options stampfile location
 $(eval $(call stampfile,target,target,prereq,.config)
 
 在subdir.mk里定义的stampfile如下：
 # Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
+```
+
 # 根据上面的信息，我们将其展开如下：
 # 参数为$(1) target $(2)target $(3)prereq $(4).config $(5)null $(6)null
 # STAGING_DIR在TOPDIR下的rule.mk中定义
@@ -379,7 +380,7 @@ $(target/stamp-prereq): tmp/.build .config
 
 subdir这个函数比较复杂，我们可以这样做，我们只需知道总结框架，有时候太过深入细节反而让自己迷失
 
-``` makefile
+```makefile
 curdir:=target
 
 $(curdir)/builddirs:=linux sdk imagebuilder toolchain
@@ -397,14 +398,12 @@ $($(curdir)/stamp-install): $($(curdir)/stamp-compile)
 $(info $(call subdir,$(curdir))) #在此处加入info函数，我们看看subdir到底做了什么
 $(eval $(call subdir,$(curdir)))
 ```
-
 我们执行Make > gg我们将信息存放在当前目录下的gg文件里，如下的gg是我去掉空行生成的
 
-``` c
+```c
 target/linux/clean:  target/stamp-install/clean
     @+ $(SUBMAKE) -r -C target/linux clean BUILD_VARIANT=""
 ```
-
 # aliases
 target/linux/download:
     @+ $(SUBMAKE) -r -C target/linux download BUILD_VARIANT=""

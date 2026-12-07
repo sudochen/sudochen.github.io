@@ -11,7 +11,7 @@ cnblogsMarkdown: true
 
 QSDK默认情况下是从ART分区读入MAC地址并初始化系统，主要通过fdt_fixup_ethernet函数修改fdt的mac对应的local-mac-address实现，修改后的代码默认从ethaddr读取mac地址并初始化系统，如果ethaddr的地址无效则继续使用ART分区的地址，这个方案只使用LAN口和WAN的MAC地址，无线的MAC地址可在系统起来后从LAN作为基地址计算写入UCI文件即可，此代码是QSDK SPF11.1的uboot修改方案
 
-``` c
+```c
 Index: board/qca/arm/common/ethaddr.c
 ===================================================================
 --- board/qca/arm/common/ethaddr.c  (revision 108)

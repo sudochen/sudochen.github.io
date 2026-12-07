@@ -75,7 +75,9 @@ When called, the procedure receives two arguments:
 
 2. Value, the list value, e.g. `192.168.42.1` for `list server 192.168.42.1`
 
+```bash
 list_cb() { local name="$1" local value="$2" # commands to be run for every list item }
+```
 
 Each item of a given list generates a new call to `list_cb`.
 
@@ -123,8 +125,6 @@ The `config_get` procedure takes at least three arguments:
 ```bash
 ...
 # read the value of "option ifname" into the "iface" variable
-```
-
 # $config contains the ID of the current section
 local iface
 config_get iface "$config" ifname
@@ -156,15 +156,15 @@ Note:
 
 - config_set is arcane and buggy (config_get is fine), use “uci set” instead.
 
-```
-
 ## Direct access
 
 If the name of a configuration section is known in advance (it is named), options can be read directly without using a section iterator callback.
 
 The example below reads “option proto” from the “config interface wan” section.
 
+```bash
 ... local proto config_get proto wan proto echo "Current WAN protocol is $proto" ...
+```
 
 ## Reading lists
 

@@ -22,7 +22,7 @@ cnblogsMarkdown: true
 在学习的过程中修改了一些函数，增加了一下打印，目前我修改过的Linux0.11能很好的运行，启动日志如下：
 
 ```text
-qemu-system-i386 -nographic -serial mon:stdio -m 64M -boot a -fda Image -fdb ./rootfs/rootimage-0.11.img -hda ./rootfs/hdc-0.11.img 
+qemu-system-i386 -nographic -serial mon:stdio -m 64M -boot a -fda Image -fdb ./rootfs/rootimage-0.11.img -hda ./rootfs/hdc-0.11.img
 WARNING: Image format was not specified for 'Image' and probing guessed raw.
          Automatically detecting the format is dangerous for raw images, write operations on block 0 will be restricted.
          Specify the 'raw' format explicitly to remove the restrictions.
@@ -74,5 +74,4 @@ Ok. Rootfs is HD
 [/usr/root]# ls
 README        gcclib140     hello.c   mtools.howto
 ```
-
 github的地址如下：https://github.com/sudochen/linux-0.11.paging

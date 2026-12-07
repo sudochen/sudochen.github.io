@@ -11,7 +11,7 @@ cnblogsMarkdown: true
 
 在使用qemu时我们将Linux0.11修改为使用串口作为标准输入输出，从而在文本模式下进行学习调试，补丁如下
 
-``` diff
+```diff
 diff --git a/Makefile b/Makefile
 index 3ca10f3..d418782 100644
 --- a/Makefile

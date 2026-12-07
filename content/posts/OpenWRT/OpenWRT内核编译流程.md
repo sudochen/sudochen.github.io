@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/12009169.html"
 cnblogsMarkdown: true
 ---
 
-```
+```text
 92 kernel_files=$(foreach fdir,$(GENERIC_FILES_DIR) $(FILES_DIR),$(fdir)/.)
 
 93 define Kernel/Patch/Default

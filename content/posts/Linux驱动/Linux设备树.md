@@ -13,9 +13,9 @@ cnblogsMarkdown: true
 
 ## 节点语法
 
-``` c
-[label:] node-name[@unit-address] {    
-    [properties definitions];    
+```c
+[label:] node-name[@unit-address] {
+    [properties definitions];
     [child nodes];
 };
 
@@ -25,33 +25,28 @@ unit-address: 设备地址，一般填写该设备寄存器组或内存块的首
 properties definitions：属性定义
 child nodes:子节点
 ```
-
 ## 根节点
 
 根节点表示整块开发板的信息
 
-``` c
+```c
 #address-cells   // 在子节点的reg属性中, 使用多少个u32整数来描述地址(address)
 #size-cells      // 在子节点的reg属性中, 使用多少个u32整数来描述大小(size)
-compatible       // 定义一系列的字符串, 使用“制造商，型号，兼容型号...”的格式                        
+compatible       // 定义一系列的字符串, 使用“制造商，型号，兼容型号...”的格式
 ```
-
 ## phandle属性
 
 在后续节点中属性值性质表示某节点时，可以引用对应节点
 
-```
-pic@10000000 {    
-    phandle = <1>;    
+```text
+pic@10000000 {
+    phandle = <1>;
     interrupt-controller;
 };
-another-device-node {    
+another-device-node {
     interrupt-parent = <1>;   // 使用phandle值为1来引用上述节点
 };
 ```
-
- 
-
 **基本数据格式**
 
 设备树是具有简单树形结构的节点和属性。属性是成对的键值，节点可能包含属性和子节点。举个例子来说，下面是一个简单的.dts格式的树：
@@ -78,7 +73,6 @@ a-cell-property = <1 2 3 4>;
 };
 };
 ```
-
 这棵树很明显是没用的，因为它没用描述任何东西，但是它确实展示出了节点属性。即：
 
 - 单个根节点："/"
@@ -152,7 +146,6 @@ compatible = "arm,cortex-a9";
 };
 };
 ```
-
 };
 
         每个CPU节点中的compatible属性是以<manufacturer>,<model>的格式确定CPU型号的字符串，就像顶层的compatible属性那样。
@@ -191,9 +184,6 @@ compatible = "arm,cortex-a9";
 };
 };
 ```
-
- 
-
 **    serial@101F0000 {**
 
 **        compatible = "arm,pl011";**
@@ -513,7 +503,6 @@ external-bus {
     #address-cells = <2>
     #size-cells = <1>;
 ```
-
 **        ranges = <0 0  0x10100000   0x10000     // Chipselect 1, Ethernet**
 
 **                  1 0  0x10160000   0x10000     // Chipselect 2, i2c controller**
@@ -602,7 +591,6 @@ compatible = "acme,coyotes-revenge";
 
 #size-cells = <1>;
 ```
-
 **    interrupt-parent = <&intc>;**
 
  
@@ -620,18 +608,13 @@ compatible = "arm,cortex-a9";
 reg = <1>;
 };
 };
-```
-
- 
-
-```text
+text
 serial@101f0000 {
 
     compatible = "arm,pl011";
 
     reg = <0x101f0000 0x1000 >;
 ```
-
 **        interrupts = < 1 0 >;**
 
     };
@@ -645,7 +628,6 @@ serial@101f2000 {
 
     reg = <0x101f2000 0x1000 >;
 ```
-
 **        interrupts = < 2 0 >;**
 
     };
@@ -654,14 +636,10 @@ serial@101f2000 {
 
 ```text
 gpio@101f3000 {
-
     compatible = "arm,pl061";
-
     reg = <0x101f3000 0x1000
-
            0x101f4000 0x0010>;
 ```
-
 **        interrupts = < 3 0 >;**
 
     };
@@ -675,7 +653,6 @@ intc: interrupt-controller@10140000 {
 
     reg = <0x10140000 0x1000 >;
 ```
-
 **        interrupt-controller;**
 
 **        #interrupt-cells = <2>;**
@@ -691,7 +668,6 @@ spi@10115000 {
 
     reg = <0x10115000 0x1000 >;
 ```
-
 **        interrupts = < 4 0 >;**
 
     };
@@ -706,9 +682,6 @@ external-bus {
               1 0  0x10160000   0x10000     // Chipselect 2, i2c controller
               2 0  0x30000000   0x1000000>; // Chipselect 3, NOR Flash
 ```
-
- 
-
         ethernet@0,0 {
 
             compatible = "smc,smc91c111";
@@ -792,7 +765,6 @@ aliases {
     当需要为设备指定一个标示符时，操作系统欢迎大家使用别名。
     你将会注意到这里使用了一个新的语法。propert = &label; 语法分配由标签引用并作为字符串属性的的完整节点路径。这与早前使用的phandle = <&label>;不同，它在单元中嵌入了phandle值。
 ```
-
 **chosen节点**
 
         chosen节点并不代表真实的设备，不过充当为在固件和操作系统之间传递数据的地方，比如启动参数。在chosen节点中的数据不代表硬件。典型情况下，chosen节点在.dts源文件中留空并在启动时填充。
@@ -806,7 +778,6 @@ chosen {
 
 };
 ```
-
 **高级主题**
 
 **高级的样例机器**

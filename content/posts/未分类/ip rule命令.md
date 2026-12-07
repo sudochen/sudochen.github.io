@@ -25,7 +25,7 @@ cnblogsMarkdown: true
 
 ip rule的命令格式
 
-``` c
+```c
 Usage: ip rule { add | del } SELECTOR ACTION prio NUMBER
        ip rule { flush }
        ip rule [ list ]
@@ -38,7 +38,6 @@ ACTION := [ table TABLE_ID ]
           [ goto NUMBER ]
 TABLE_ID := [ local | main | default | NUMBER ]
 ```
-
 一些常用的选项
 
 - type TYPE (default)：规则类型

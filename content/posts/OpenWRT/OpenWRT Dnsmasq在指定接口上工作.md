@@ -15,7 +15,7 @@ dnsmasq默认在loopback上工作
 
 config dnsmasq **'landomain'**
 
-```text
+```bash
 option domainneeded '1'
 option boguspriv '1'
 option filterwin2k '0'
@@ -39,7 +39,7 @@ option localservice '1'
 
 config dhcp 'lan'
 
-```text
+```bash
 option instance **'landomain'**
 option interface 'lan'
 option start '10'

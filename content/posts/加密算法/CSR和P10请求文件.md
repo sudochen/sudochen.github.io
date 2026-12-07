@@ -35,14 +35,13 @@ DER：唯一编码规则（Distinguished Encoding Rules），是符合 ASN.1 语
 
 CSR文件包含的信息描述如下：
 
-``` c
+```c
 CertificationRequest ::= SEQUENCE {
         certificationRequestInfo CertificationRequestInfo,
         signatureAlgorithm AlgorithmIdentifier{{ SignatureAlgorithms }},
         signature          BIT STRING
   }
 ```
-
 包含两个部分：证书请求信息部分、签名部分（算法和签名）。
 
 ## 证书请求信息
@@ -55,7 +54,7 @@ version、Distinguished Name、public key、Attributes(属性集)，另外还可
 
 ## 请求信息定义如下
 
-``` c
+```c
 CertificationRequestInfo ::= SEQUENCE {
         version       INTEGER { v1(0) } (v1,...),
         subject       Name,
@@ -63,7 +62,6 @@ CertificationRequestInfo ::= SEQUENCE {
         attributes    [0] Attributes{{ CRIAttributes }}
    }
 ```
-
 ## CSR文件生成步骤
 
 1)  根据Version、Distinguished Name、Public Key、Attributes生成请求证书；
@@ -88,7 +86,7 @@ CertificationRequestInfo ::= SEQUENCE {
 
 ##### CSR Detailed Information（证书签名请求详细信息）
 
-``` c
+```c
     Certificate Request:
     Data:
         Version: 0 (0x0)
@@ -140,5 +138,4 @@ CertificationRequestInfo ::= SEQUENCE {
         b4:ba:09:04:49:e2:87:15:28:57:5f:2e:64:e9:8e:7a:e5:6e:
         5f:53:7a:9c
 ```
-
 证书请求文件，类似于CSR文件，P10证书一般是一个base64文件，实际上他不是一张真正的证书，是一段可以向CA申请证书的P10请求，该请求一般是通过硬件生成密钥对后，将私钥单独存放，但是将公钥放入P10中，CA收到该P10请求后，可以校验，并根据P10中的信息制作一张没有私钥的公钥证书。

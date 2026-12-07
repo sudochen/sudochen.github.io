@@ -17,7 +17,6 @@ cnblogsMarkdown: true
 bootargs=console=ttyMSM0,115200n8 ubi.mtd=rootfs rootfstype=squashfs rootwait root=/dev/ubiblock0_1 ubi.block=0,1
 bootcmd=ubi part fs && ubi read 0x50000000 kernel && bootm 0x50000000#config@rdp433
 ```
-
 高通QSDK的bootargs为root=mtd:ubi_rootfs，这个时高通加了补丁才能支持，root=ubi0:ubi_rootfs,  root=/dev/ubi0_1都不行
 问题1，没有设置ubi.block=0,1时的卡顿
 
@@ -26,7 +25,6 @@ ubi0: attached mtd2
 ...
 Waiting for root device /dev/ubiblock0_1...
 ```
-
 内核已经成功 attach mtd2→ubi0，但是等不到 /dev/ubiblock0_1 节点，在这里阻塞等待 root 设备，不会继续往下跑。原因是/dev/ubiblock0_1 是 ubiblock 驱动生成，不是 UBI 核心自动生成。
 bootargs里面写了root=/dev/ubiblock0_1，内核要等这个块设备出现才会挂载根文件系统；没生成就一直等待。
 ubi.block=0,1 含义：ubi0，vol_id=1，早期自动创建 ubiblock 设备。
@@ -60,7 +58,7 @@ mount -t squashfs -o loop /dev/ubiblock0_1 /mnt
 
 启动dmesg
 
-```text
+```bash
 root@OpenWrt:/dev# dmesg
 [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd090]
 [    0.000000] Linux version 6.18.41 (chenwg@ubuntu2204) (aarch64-openwrt-linux-musl-gcc (OpenWrt GCC 14.4.0 r35721-486b4a4b3e) 14.4.0, GNU ld (GNU Binutils) 2.46.1) #0 SMP Wed Aug 12 00:09:37 2026
@@ -462,7 +460,6 @@ root@OpenWrt:/dev# dmesg
 [   14.607607] ath12k_pci 0002:01:00.0: failed to fetch board.bin from QCN9274/hw2.0
 [   24.807159] qcom,gcc-ipq9574 1800000.clock-controller: sync_state() pending due to 73a000.crypto
 ```
-
 参考：
 
 https://openwrt.org/toh/gl.inet/gl-b3000

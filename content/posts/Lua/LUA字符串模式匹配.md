@@ -26,18 +26,21 @@ string.gmatch(str, pattern)
 
 这是一个返回迭代器的函数. 实际的用例如下:
 
+```lua
 s = "hello world from Lua"
 for w in string.gmatch(s, "%a+") do
 　print(w)
 end
-
+```
 这里是一个捕获并将配对字符分别存到不同变量的例子:
 
+```lua
 t = {}
 s = "from=world, to=Lua"
 for k, v in string.gmatch(s, "(%w+)=(%w+)") do
 　t[k]=v
 end
+```
 for k, v in pairs(t) do
 　print(k, v)
 end
@@ -114,17 +117,21 @@ string.sub(s, i, j)        --> hello
 string.gsub(str, sourcestr, desstr)
 string.gsub的基本作用是用来查找匹配模式的串，并将使用替换串其替换掉：
 string.gsub函数有三个参数：目标串，模式串，替换串。
+```lua
 s = string.gsub("Lua is cute", "cute", "great")
 print(s)      --> Lua is great
 s = string.gsub("all lii", "l", "x")
 print(s)      --> axx xii
 s = string.gsub("Lua is great", "perl", "tcl")
 print(s)      --> Lua is great
+```
 第四个参数是可选的，用来限制替换的范围：
+```lua
 s = string.gsub("all lii", "l", "x", 1)
 print(s)          --> axl lii
 s = string.gsub("all lii", "l", "x", 2)
 print(s)          --> axx lii
+```
 string.gsub的第二个返回值表示他进行替换操作的次数。例如，下面代码涌来计算一个字符串中空格出现的次数：
 _, count = string.gsub(str, " ", " ")
 （注意，_ 只是一个哑元变量）

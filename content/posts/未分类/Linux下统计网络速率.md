@@ -15,7 +15,7 @@ cnblogsMarkdown: true
 
 读取arp文件，列出所有客户的MAC，然后把用户增加到UPLOAD和DOWNLOAD的target中，隔一秒后读取target中流量信息。
 
-``` bash
+```bash
 #!/bin/sh
 echo "Collecting data..."
 echo ""

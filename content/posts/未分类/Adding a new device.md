@@ -31,7 +31,6 @@ target/linux/ramips/base-files/lib/ramips.sh
 target/linux/ramips/dts/GL-MT300A.dts
 target/linux/ramips/image/mt7620.mk
 ```
-
 ### Search by Git commit
 
 [Browse the source filtered by "add support for"](https://git.openwrt.org/?p=openwrt%2Fopenwrt.git&a=search&h=HEAD&st=commit&s=add+support+for) and checkout the `diff` for newly added device

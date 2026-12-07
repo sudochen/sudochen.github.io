@@ -65,7 +65,6 @@ endef
 
 $(eval $(call BuildPackage,bridge))
 ```
-
 ## BuildPackage variables
 
 As you can see, there's not much work to be done; everything is hidden in other makefiles and abstracted to the point where you only need to specify a few variables.
@@ -121,14 +120,9 @@ Note: despite the similar name, this has nothing to do with the `PKG_FIXUP` vari
 Some/many packages that think autotools is a good idea end up needing “fixes” to work around autotools “accidentally” knowing better and using host tools instead of the build environment tools. OpenWrt defines some PKG_FIXUP rules to help work around this.
 
 ```text
-PKG_FIXUP
-:=autoreconf
-PKG_FIXUP
-:=patch
--libtool
-PKG_FIXUP
-:=gettext
--version
+PKG_FIXUP:=autoreconf
+PKG_FIXUP:=patch-libtool
+PKG_FIXUP:=gettext-version
 ```
 Any variations of this you see in the wild are simply aliases for these.
 
@@ -168,18 +162,12 @@ Most packages use a packed .tar.gz, .tar.bz2, .tar.xz or similar source code fil
 `PKG_SOURCE_PROTO` supports download from various repositories to integrate development versions:
 
 ```makefile
-PKG_SOURCE_PROTO
-:=bzr
-PKG_SOURCE_PROTO
-:=cvs
-PKG_SOURCE_PROTO
-:=darcs
-PKG_SOURCE_PROTO
-:=git
-PKG_SOURCE_PROTO
-:=hg
-PKG_SOURCE_PROTO
-:=svn
+PKG_SOURCE_PROTO:=bzr
+PKG_SOURCE_PROTO:=cvs
+PKG_SOURCE_PROTO:=darcs
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_PROTO:=hg
+PKG_SOURCE_PROTO:=svn
 ```
 Besides the source repository `PKG_SOURCE_``URL`, you also need to specify which exact version you are building using `PKG_SOURCE_VERSION` (e.g. a commit hash for git, or a revision number for svn)
 
@@ -270,7 +258,6 @@ define Download/usb_ids
 endef
 $(eval $(call Download,usb_ids))
 ```
-
 and unpack it or integrate it into the build process
 
 ```makefile
@@ -279,13 +266,16 @@ define Build/Prepare
         $(CP) $(DL_DIR)/$(USB_IDS_FILE) $(PKG_BUILD_DIR)/usb.ids
 endef
 ```
-
 You can modify UNPACK_CMD or call/modify PKG_UNPACK manually in your Build/Prepare section.
 
 ```bash
-UNPACK_CMD =ar -p "$(DL_DIR)/$(PKG_SOURCE)" data .tar .xz | xzcat | tar -C $ ( 1 ) -xf - define Build /Prepare $ ( PKG_UNPACK ) # we have to download additional stuff before patching (cd $ ( PKG_BUILD_DIR ) && ./contrib /download_prerequisites ) $ (Build /Patch ) endef Examples: px5g, px5g-standalone, usbutils, debootstrap, gcc,
+define Build/Prepare
+        $(PKG_UNPACK)
+#       we have to download additional stuff before patching
+        (cd $(PKG_BUILD_DIR) && ./contrib/download_prerequisites)
+        $(Build/Patch)
+endef
 ```
-
 ## BuildPackage defines
 
  
@@ -427,7 +417,6 @@ CONFIGURE_VARS +=
         ac_cv_func_malloc_0_nonnull=yes
         ac_cv_func_realloc_0_nonnull=yes
 ```
-
 To set variables (autoconfig internal ones or CPPFLAGS,CFLAGS, CXXFLAGS, LDFLAGS for example) or configure arguments. Setting configure arguments is common. Setting VARS is needed when the configure.ac autoconf source script does not work well on cross compilation or finding libraries.
 
 <img src="https://openwrt.org/lib/images/smileys/icon_exclaim.gif" class="icon" alt=":!:" /> The article <a href="https://openwrt.org/docs/guide-developer/packages.flags" class="wikilink1" title="docs:guide-developer:packages.flags">packages.flags</a> contains more information and examples about overriding and setting these.
@@ -437,9 +426,15 @@ To set variables (autoconfig internal ones or CPPFLAGS,CFLAGS, CXXFLAGS, LDFLAGS
 If your package needs some private tools built on the host, you can use the following snippet as a pointer of where to look for more info
 
 ```makefile
-HOST_BUILD_DEPENDS :=<packagename >/host PKG_BUILD_DEPENDS :=<packagename >/host include $ ( INCLUDE_DIR ) /host -build .mk define Host /Compile define Host /Install $ ( eval $ ( call HostBuild ) )
-```
+HOST_BUILD_DEPENDS:=<packagename>/host
+PKG_BUILD_DEPENDS:=<packagename>/host
+include $(INCLUDE_DIR)/host-build.mk
 
+define Host/Compile
+define Host/Install
+
+$(eval $(call HostBuild))
+```
 <img src="https://openwrt.org/lib/images/smileys/fixme.gif" class="icon" alt="FIXME" /> TODO Expand on how to use this, and include examples
 
 Extracted from this thead on the devel mailing list: <a href="https://lists.openwrt.org/pipermail/openwrt-devel/2014-February/023970.html" class="urlextern" rel="nofollow" title="https://lists.openwrt.org/pipermail/openwrt-devel/2014-February/023970.html">https://lists.openwrt.org/pipermail/openwrt-devel/2014-February/023970.html</a>
@@ -483,7 +478,6 @@ define Package/mjpg-streamer
   MENU:=1
 endef
 ```
-
 Create a config key in the Makefile:
 
     define Package/mjpg-streamer/config
@@ -605,10 +599,9 @@ And finally you can check your configuration parameters in your Makefile in the 
 
 ```makefile
 ifeq ($(CONFIG_MJPEG_STREAMER_INPUT_UVC),y)
-    $(CP) $(PKG_BUILD_DIR)/input_uvc.so $(1)/usr/lib
+	$(CP) $(PKG_BUILD_DIR)/input_uvc.so $(1)/usr/lib
 endif
 ```
-
 ## Working on local application source
 
 If you are still working on the application itself, at the same time as you are working on the packaging, it can be very useful to have OpenWrt build your work in progress code, rather than a specific version+md5sum combination checked out of revision control, or downloaded from your final “release” location. There are a few ways of doing this.
@@ -633,7 +626,6 @@ make package/awesome_app/clean V=s
 make package/awesome_app/prepare USE_SOURCE_DIR=~/src/awesome_src V=s
 make package/awesome_app/clean V=s
 ```
-
 (V=s is optional above)
 
 This doesn't require any config change to enable rules, and doesn't require that you have a local git tree, and doesn't require any files to be committed.
@@ -688,7 +680,6 @@ endef
 
 $(eval $(call KernelPackage,loop))
 ```
-
 Changes to the *.mk files are not automatically picked up by the build system. To force re-reading the meta data either touch the kernel package Makefile using `touch package/kernel/linux/Makefile` (on older revisions `touch package/kernel/Makefile`) or to delete the `tmp/` directory of the buildroot.
 
 You can also add kernel modules which are *not* part of the linux source distribution. In this case, a kernel module appears in the package/ directory, just as any other package does. The package/Makefile uses
@@ -705,14 +696,14 @@ For example, here is package/madwifi/Makefile:
 PKG_FIXUP:=autoreconf
 PKG_FIXUP:=patch-libtool
 PKG_FIXUP:=gettext-version
-```
+bash
 # Copyright (C) 2006 OpenWrt.org
 #
 # This is free software, licensed under the GNU General Public License v2.
 # See /LICENSE for more information.
 #
 # $Id$
-
+```
 include $(TOPDIR)/rules.mk
 include $(INCLUDE_DIR)/kernel.mk
 
@@ -798,6 +789,7 @@ define KernelPackage/madwifi
   AUTOLOAD:=$(call AutoLoad,50,$(MADWIFI_AUTOLOAD))
 endef
 
+```makefile
 MADWIFI_MAKEOPTS= -C $(PKG_BUILD_DIR)
         PATH="$(TARGET_PATH)"
         ARCH="$(LINUX_KARCH)"
@@ -811,6 +803,7 @@ MADWIFI_MAKEOPTS= -C $(PKG_BUILD_DIR)
         DOMULTI=1
 
 ifeq ($(findstring AHB,$(BUS)),AHB)
+```
   define Build/Compile/ahb
     $(MAKE) $(MADWIFI_MAKEOPTS) BUS="AHB" all
   endef
@@ -887,17 +880,24 @@ Very basic example of a suitable init.d script
 <img src="https://openwrt.org/lib/images/smileys/icon_exclaim.gif" class="icon" alt=":!:" /> **procd** style init is used in some init.d scripts since: <a href="https://dev.openwrt.org/changeset/38023" class="urlextern" rel="nofollow" title="https://dev.openwrt.org/changeset/38023">https://dev.openwrt.org/changeset/38023</a> . See <a href="https://openwrt.org/docs/guide-developer/procd-init-scripts" class="wikilink1" title="docs:guide-developer:procd-init-scripts">procd-init-scripts</a> for more details on that
 
 ```bash
-#!/bin/sh /etc/rc.common # "new(er)" style init script # Look at /lib/functions/service.sh on a running system for explanations of what other SERVICE_ # options you can use, and when you might want them. START= 80 APP=mrelay SERVICE_WRITE_PID= 1 SERVICE_DAEMONIZE= 1 start ( ) {
-service_start /usr /bin / $APP
-} stop ( ) {
-service_stop /usr /bin / $APP
-} #!/bin/sh /etc/rc.common ########################################### # NOTE - this is an old style init script # ########################################### START= 80 APP=mrelay PID_FILE= /var /run / $APP.pid start ( ) {
-start-stop-daemon -S -x $APP -p $PID_FILE -m -b
-} stop ( ) {
-start-stop-daemon -K -n $APP -p $PID_FILE -s TERM rm -rf $PID_FILE
+#!/bin/sh /etc/rc.common
+###########################################
+# NOTE - this is an old style init script #
+###########################################
+
+START=80
+APP=mrelay
+PID_FILE=/var/run/$APP.pid
+
+start() {
+        start-stop-daemon -S -x $APP -p $PID_FILE -m -b
+}
+
+stop() {
+        start-stop-daemon -K -n $APP -p $PID_FILE -s TERM
+        rm -rf $PID_FILE
 }
 ```
-
 Also see <a href="https://openwrt.org/docs/guide-developer/config-scripting" class="wikilink1" title="docs:guide-developer:config-scripting">Configuration in scripts</a> on how to access UCI configuration information from an init.d script, for instance to set command-line parameters or to generate a config file for your service.
 
 ## How To Submit Patches to OpenWrt

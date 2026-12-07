@@ -37,12 +37,11 @@ cnblogsMarkdown: true
 
 1\. 执行raw binary很简单，只需要将程序加载到其起始地址，就可以执行；
 
-``` c
+```c
 FILE *fp = fopen("vmlinux.bin", "rb");
 fread(VMLINUX_START, 1, VMLINUX_SIZE, fp);
 ((void (*)(void))VMLINUX_START)();
 ```
-
 2\. 执行ELF程序则需要一个ELF Loader。
 
 现在知道了吧，uboot和Linux kernel启动的时候是没有ELF Loader的
@@ -57,7 +56,7 @@ fread(VMLINUX_START, 1, VMLINUX_SIZE, fp);
 
 <div class="Blog_wz1" style="-ms-word-wrap: break-word;">
 
-``` c
+```c
 CC=ppc-gcc
 LD=ppc-ld
 OBJCOPY=ppc-objcopy
@@ -76,23 +75,20 @@ $(OBJCOPY) -O binary -R .note -R .comment -S boot.elf boot.bin
 #使用 -R .note  (或--remove-section)    输出文件中不要.note这个section，缩小了文件尺寸
 #使用 -S        (或 --strip-all)        输出文件中不要重定位信息和符号信息，缩小了文件尺寸
 ```
-
 编译完uboot后生成：
 
-``` c
+```c
 u-boot    　　　　ELF文件可用来调试
 u-boot.bin　　　　BIN文件用来烧在Flash上
 ```
-
 编译linux生成：
 
-``` c
+```c
 vmlinux　　　　　　ELF文件可用来调试
 vmlinux.bin　　　 BIN文件，没直接用过
 zImage/bzimage   将vmlinux.bin压缩，并加上一段解压代码得到的
 uImage  　　　　　专用内核镜像（uboot使用），在zImage前加了一个64字节的头，描述内核版本、加载地址生成时间，文件大小等等，它是由uboot的工具mkImage生成的
 ```
-
 </div>
 
 </div>

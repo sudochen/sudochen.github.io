@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/16003908.html"
 cnblogsMarkdown: true
 ---
 
-``` asm
+```asm
 #
 # 32位指令，在这就进入到保护模式了
 # 在本模块中，内核的起始地址为0xC0000000，用户程序的起始地址为0x00000000
@@ -373,7 +373,6 @@ gdt:
     .quad 0x0000000000000000    # TEMPORARY - don't use
     .fill 252,8,0               # space for LDT's and TSS
 ```
-
 head模块是system模块最开始部分，head模块执行完毕后全局描述符表，中断描述符表，页表都建立起来了，我们通过也可以知道系统建立了平坦映射，且这些信息都在1MB内存以下，后续代码将跳入main函数中进行，
 
 **本文原创，转载注明出处！**

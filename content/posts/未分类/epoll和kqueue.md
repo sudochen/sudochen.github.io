@@ -43,7 +43,6 @@ struct pollfd {
     short revents;
 }
 ```
-
 poll()的实现不依赖于位图，而是用文件描述符数组(这样第一个问题就解决了)。通过对兴趣事件与结果事件采取分离字段，第二个问题也得以解决，因为用户程序可以维护并重用这个数组。如果poll函数能够拆分该数组而不是字段，那么第三个问题也就引刃而解。第四个问题是继承而来的而且是不可避免，因为poll()和select()都是无状态的，内核不会在内部维护兴趣集状态。
 
 ## 为什么与扩展性有关？
@@ -67,7 +66,6 @@ int epoll_create(int size);
 int epoll_ctl(int epfd, int op, int fd, struct epoll_event *event);
 int epoll_wait(int epfd, struct epoll_event *events, int maxevents, int timeout);
 ```
-
 epoll_ctl()和epoll_ctl()本质上是分别对应到declare_interest()和get_next_event() 函数的。epoll_create()创建一个类似于文件描述符的上下文，这个上下文其实暗指进程的上下文。 从内部机制来说，epoll在Linux内核中的实现并非非常不同于select()/poll()的实现。唯一不同的地方就是是否状态相关。因为本质上来说它们的设计目标是一样的(基于套接字/管道的事件复用技术)。查看Linux分支树种的源代码文件fs/select.c(对应select和poll)和fs/eventpoll.c(对应epoll)可以得到更多的信息。 你也可以从[这里](http://lkml.indiana.edu/hypermail/linux/kernel/0010.3/0003.html)找到Linus Torvalds对于epoll的早期一些想法。
 
 ## Free BSD中的Kqueue
@@ -77,22 +75,20 @@ epoll_ctl()和epoll_ctl()本质上是分别对应到declare_interest()和get_nex
 ```c
 int kqueue(void);
 int kevent(int kq, const struct kevent *changelist, int nchanges,
-           struct kevent *eventlist, int nevents, const struct timespec *timeout);
+struct kevent *eventlist, int nevents, const struct timespec *timeout);
 ```
-
 事实上，kqueue从易于编程角度来看相比epoll要更复杂一些。这是因为kqueue设计更抽象一些，目的更宽泛。让我们来看一下kevent结构体：
 
 ```c
 struct kevent {
-     uintptr_t       ident;          /* 事件标识 */
-     int16_t         filter;         /* 事件过滤器 */
-     uint16_t        flags;          /* 通用标记 */
-     uint32_t        fflags;         /* 特定过滤器标记 */
-     intptr_t        data;           /* 特定过滤器数据 */
-     void            *udata;         /* 不透明的用户数据标识 */
- };
+    uintptr_t       ident;          /* 事件标识 */
+    int16_t         filter;         /* 事件过滤器 */
+    uint16_t        flags;          /* 通用标记 */
+    uint32_t        fflags;         /* 特定过滤器标记 */
+    intptr_t        data;           /* 特定过滤器数据 */
+    void            *udata;         /* 不透明的用户数据标识 */
+};
 ```
-
 这些字段的细节已经超出了本文的范围，但你可能已经注意到了这里没有显式的文件描述符字段。这是因为kqueue设计的目的并非是为了替代基于套接字事件复用技术的select()/poll(),而是提供一般化的机制来处理多种操作系统事件。
 
 过滤器字段指明了内核事件类型。如果它是EVFILT_READ或EVFILT_WRITE，kqueue就与epoll是一样的。这种情况下，ident字段表现为一个文件描述符。ident字段也可能表现为其他类型事件的标识，如进程号和信号数目，这取决于过滤器类型。更多的细节可以从[man手册](http://www.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2)和[这篇文档](http://people.freebsd.org/~jlemon/papers/kqueue.pdf)里找到。

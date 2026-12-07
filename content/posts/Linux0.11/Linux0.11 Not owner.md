@@ -29,10 +29,9 @@ cnblogsMarkdown: true
 #define __NR_readlink 85
 #define __NR_uselib 86
 ```
-
 补丁如下：
 
-``` diff
+```diff
 diff --git a/fs/exec.c b/fs/exec.c
 index c26c4e4..0c4aac8 100644
 --- a/fs/exec.c

@@ -29,7 +29,7 @@ QCA9531的硬件上有GMAC0和GMAC1，GMAC1通过GMII/MII接口连接到内部�
 
 GMAC0和GMAC1使用了Linux下的平台设备驱动框架，如下：
 
-``` c
+```c
 ath79
 dev-eth.c
 
@@ -77,7 +77,6 @@ struct platform_device ath79_eth1_device = {
 
 struct ag71xx_switch_platform_data ath79_switch_data;
 ```
-
 如上定义了GMAC0和GMAC1的platform device
 
 定义了platform_device ath79_eth0_device和platform_device ath79_eth1_device
@@ -87,7 +86,7 @@ void __init ath79_register_eth(unsigned int id)函数中，根据id获取不同�
 最后调用platform_device_register将此设备注册到系统中，这个平台设备将来会作为网络设备
 根据设备名称为"ag71xx"，我们支持platform_devices是根据名字进行match，因此驱动的名字也应该为ag71xx， 如下
 
-``` c
+```c
 我们在Linux源码中进行搜索，在ag71xx_main.c中看到一个如下的定义
 static struct platform_driver ag71xx_driver = {
     .probe        = ag71xx_probe,

@@ -13,7 +13,7 @@ git中的fetch和pull都是从远程仓库拉取代码到本地，其不同点�
 
 git pull会自动合并，而git fetch需要手动合并
 
-``` c
+```c
 git fetch origin master:dev　　从origin的master分支获取代码到本地的dev分支
 git diff master dev　　　　　　 比较master和dev分支，这样可以清楚的看到修改记录
 git merge dev　　　　　　　　　　将dev分支合并到master（此时必须在master分支下）

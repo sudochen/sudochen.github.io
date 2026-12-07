@@ -21,7 +21,7 @@ vmhgfs-fuse .host:/shared /mnt/hgfs/shared/
 
 自动挂载如下：
 
-``` c
+```c
    # /etc/fstab: static file system information.
 #
    # Use 'blkid' to print the universally unique identifier for a
@@ -29,14 +29,14 @@ vmhgfs-fuse .host:/shared /mnt/hgfs/shared/
    # that works even if disks are added and removed. See fstab(5).
 #
    # <file system> <mount point>   <type>  <options>       <dump>  <pass>
-```
-
+bash
 # / was on /dev/sda1 during installation
    UUID=ec1fc3f5-923e-48f5-976a-d749bd1e2e00 /               ext4    errors=remount-ro 0
   # /home was on /dev/sda6 during installation
   UUID=6fb1764b-0da6-4dcb-870f-7eba79b95bdc /home           ext4    defaults        0
   # swap was on /dev/sda5 during installation
   UUID=0224755f-c499-4265-b87c-71c9a8c0620f none            swap    sw              0
+```
 .host:/shared   /mnt/hgfs/shared    fuse.vmhgfs-fuse allow_other    0 0
 ```bash
   # /etc/fstab: static file system information.

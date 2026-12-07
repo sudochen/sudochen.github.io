@@ -30,7 +30,6 @@ echo start # commands to launch application
 echo stop # commands to kill application
 }
 ```
-
 This init script is just a shell script. The first line is a <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)" class="interwiki iw_wp" title="https://en.wikipedia.org/wiki/Shebang_(Unix)">shebang line</a> that uses <a href="https://openwrt.org/docs/guide-user/base-system/notuci.config#etcrccommon" class="wikilink1" title="docs:guide-user:base-system:notuci.config"><code>/etc/rc.common</code></a> as a wrapper to provide its main and default functionality and to check the script prior to execution.
 
 <img src="https://openwrt.org/lib/images/smileys/icon_exclaim.gif" class="icon" alt=":!:" /> Look inside `rc.common` to understand its functionality.
@@ -45,13 +44,11 @@ By this `rc.common` template, the available commands for an init scripts are as 
       enable  Enable service autostart
       disable Disable service autostart
 ```
-
 All these arguments can be passed to the script when run. For example, to restart the service call it with `restart`:
 
-``` c
+```c
 root@OpenWrt:/# /etc/init.d/example restart
 ```
-
 The script's necessary `start()` and `stop()` functions determine the core steps necessary to start and stop this service.
 
 - <div class="li">
@@ -90,18 +87,17 @@ The `START=` and `STOP=` lines determine at which point in the <a href="https://
 
 If you add a section like the one below:
 
-``` c
+```c
 boot() {
         echo boot
         # commands to run on boot
 }
 ```
-
 In that case these commands will be run on boot, instead of those in the `start()` section, which is normally run at boot when ` boot()` is not defined. This is handy for things that need to be done on boot, but not every time the program it calls has to restart.
 
 You can add your own custom commands by using the EXTRA_COMMANDS variable, and provide help for those commands with the EXTRA_HELP variable, then adding sections for each of your custom commands:
 
-``` c
+```c
 Code
 EXTRA_COMMANDS="custom"
 EXTRA_HELP="        custom  Help for the custom command"
@@ -111,10 +107,9 @@ custom() {
         # do your custom stuff
 }
 ```
-
 If you run the script with this code added, with no parameters, this is what you'll see:
 
-``` c
+```c
 root@OpenWrt:/# /etc/init.d/example
 Syntax: /etc/init.d/example [command]
 
@@ -127,7 +122,6 @@ Available commands:
         disable Disable service autostart
         custom  Help for the custom command
 ```
-
 If you have multiple custom commands to add, you can add help text for each of them:
 
 ```bash
@@ -164,16 +158,14 @@ In order to automatically start the init script on boot, it must be installed in
 
 Invoke the “enable” command to run the initscript on boot:
 
-``` c
+```c
 root@OpenWrt:/# /etc/init.d/example enable
 ```
-
 This will create one or more symlinks in `/etc/rc.d/` which automatically execute at boot time (see <a href="https://openwrt.org/docs/techref/process.boot" class="wikilink1" title="docs:techref:process.boot">Boot process</a>)) and shutdown. This makes the application behave as a system service, by starting when the device boots and stopping at shutdown, as configured in the init.d script.
 
 To disable the script, use the “disable” command:
 
-``` c
+```c
 root@OpenWrt:/# /etc/init.d/example disable
 ```
-
 </div>

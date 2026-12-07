@@ -9,10 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/17684440.html"
 cnblogsMarkdown: true
 ---
 
-```text
-#############################################################################
-```
-
+```bash
 # # DNS 选项
 # ##############################################################################
 # 不加载本地的 /etc/hosts 文件
@@ -473,4 +470,5 @@ dns-forward-max=1000
 #conf-file=/etc/dnsmasq.more.conf
 conf-dir=/etc/dnsmasq.d
 #servers-file=
+
 ```

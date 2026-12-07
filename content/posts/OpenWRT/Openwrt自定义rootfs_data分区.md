@@ -15,14 +15,13 @@ cnblogsMarkdown: true
 
 2，编辑Config-kernel.in 增加如下，将CONFIG_MTD_SPLIT制作成可配置项，注意红色字体
 
-``` c
+```c
 config KERNEL_MTD_SPLIT
     bool 'Support Openwrt MTD split'
     default n
     help
         no help
 ```
-
 3，在通过设备树在主板的mtd设备上建立新的分区rootfs_data，根据代码分析，系统会自动寻找命名为rootfs_data的分区挂载为overlay
 
 最重要的是要禁用内核的MTD_SPLIT机制

@@ -49,22 +49,20 @@ Install the necessary packages.
 
 If you are handing out only local addresses (i.e. not part of delegated prefix from your upstream), change the first letter of the IPv6 ULA prefix. See the [Extras: ULA prefix](https://openwrt.org/docs/guide-user/network/ipv6/ipv6.nat6#ula_prefix "docs:guide-user:network:ipv6:ipv6.nat6 ↵") section below.
 
-```text
+```bash
 uci set network.globals.ula_prefix="$(uci get network.globals.ula_prefix | sed -e "s/^./d/")"
 uci commit network
 /etc/init.d/network restart
 ```
-
 ### 3. DHCPv6
 
 Set the DHCPv6 server to always announce default router.
 
-```text
+```bash
 uci set dhcp.lan.ra_default="1"
 uci commit dhcp
 /etc/init.d/odhcpd restart
 ```
-
 ### 4. Firewall
 
 Enable the new `masq6` option in your firewall on your upstream zone.
@@ -84,12 +82,12 @@ Save the NAT6 firewall script.
 
 ```bash
 cat << "EOF" > /etc/firewall.nat6
-```
-
+bash
 # Masquerading nat6 firewall script
 #
 # Then you can configure in /etc/config/firewall per zone, ala where you have:
 #   option masq 1
+```
 # Just drop this in beneath it:
 #   option masq6 1
 # For IPv6 privacy (temporary addresses used for outgoing), also add:
@@ -99,6 +97,7 @@ cat << "EOF" > /etc/firewall.nat6
 #
 # https://github.com/akatrevorjay/openwrt-masq6
 # ~ trevorj <github@trevor.joynson.io>
+```
 
 set -eo pipefail
 
@@ -115,7 +114,6 @@ get_ula_prefix() {
 }
 
 validate_ula_prefix() {
-
 ```text
 local ula_prefix="$1"
 if [ $(echo "$ula_prefix" | grep -c -E "^([0-9a-fA-F]{4}):([0-9a-fA-F]{0,4}):") -ne 1 ] ; then
@@ -142,7 +140,6 @@ nat6_init() {
 }
 
 masq6_network() {
-
 ```bash
 # $config contains the ID of the current section
 local network_name="$1"
@@ -175,9 +172,7 @@ fi
 append DONE_NETWORK_DEVICES "$device"
 ```
 }
-
 handle_zone() {
-
 ```bash
 # $config contains the ID of the current section
 local config="$1"
@@ -248,7 +243,6 @@ uci set firewall.nat6.reload="1"
 uci commit firewall
 /etc/init.d/firewall restart
 ```
-
 ## Configuration
 
 The solution provided here can be considered more robust and portable. Especially the init script comes with benefits such as configurability, sanity checks and error handling, as well as logging (which might help debugging, if something is not working as expected).
@@ -257,8 +251,7 @@ Configuration is done per firewall zone, just like standard masquerading.
 
 This provides two configurables in UCI's firewall zone section:
 
-```
-
+```bash
 # /etc/config/firewall
 config zone
         option name 'wan'
@@ -266,19 +259,17 @@ config zone
         option masq6 '1'          # Enable masquerading NAT6
         option masq6_privacy '1'  # Optionally enable IPv6 privacy extensions
 ```
-
 If `masq6_privacy` is set to `1` (default is `0` aka off), then outgoing IPv6 connections will use temporary addresses that change dynamically. This supposedly makes it harder to track users and surf behavior.
 
 If you prefer to use static addresses (at least as long your ISP assigned prefix doesn't change), leave it at the default of `0`.
-
-```
 
 ## Troubleshooting
 
 The script logs informational and error messages to the system log. The messages are tagged with `nat6`. You can view the log messages with the command:
 
-    logread -e nat6
-
+```bash
+logread -e nat6
+```
 If all was configured successfully, the output should look similar to this:
 
 ```text
@@ -292,12 +283,9 @@ If all was configured successfully, the output should look similar to this:
 2017-02-04T18:03:44-08:00 notice nat6[]: Already configured device="eth1", so leaving as is.
 2017-02-04T18:03:44-08:00 notice nat6[]: Done setting up nat6 for zone="wan" on devices: eth1
 ```
-
 Failures that occur during initialization (upon each firewall reload), will be logged and marked as such. Pay attention to any noted as error or fatal error. You're also welcome to run the script from a shell to see it progress; tis just a shell script after all.
 
 ## Extras
-
- 
 
 ### DHCPv6
 
@@ -318,12 +306,9 @@ opkg install kmod-ipt-nat6
 dhcp.lan.dhcpv6='server'
 dhcp.lan.ra='server'
 dhcp.lan.ra_management='1'
-```
-
+```text
 If the output is different, you are not using the defaults and you should set these options to the ones shown above. If there is an additional line starting with `dhcp.lan.ndp`, the NDP-Proxy is enabled and should be disabled. Setups with “DHCPv6-Service” disabled have been reported working as well by some users. However, if “DHCPv6-Service” is disabled, some clients (e.g. Android devices) will prefer IPv4 over IPv6. Therefore, enabling the “DHCPv6-Service” server mode is recommended.
-
 ```
-
 ### ULA prefix
 
 The default ULA prefix starting with represents an address that is not globally routed on the internet. Some (or most) clients will prefer the IPv4 route, if they don't have a global IPv6 address assigned, so you need to change the prefix to indicate a global address. It doesn't necessarily have to start with , but to avoid conflicts, you should use a prefix that is not being used yet. The letters are unassigned and therefore safe choices.

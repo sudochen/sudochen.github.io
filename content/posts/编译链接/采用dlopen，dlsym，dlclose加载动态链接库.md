@@ -50,14 +50,13 @@ int div(int a, int b)
 
       在linux上man dlopen可以看到使用说明，函数声明如下：
 
-``` c
+```c
 #include <dlfcn.h>
 void *dlopen(const char *filename, int flag);
 char *dlerror(void);
 void *dlsym(void *handle, const char *symbol);
 int dlclose(void *handle);
 ```
-
 　　dlopen以指定模式打开指定的动态连接库文件，并返回一个句柄给调用进程，dlerror返回出现的错误，dlsym通过句柄和连接符名称获取函数名或者变量名，dlclose来卸载打开的库。 dlopen打开模式如下：
 
 　　**RTLD_LAZY 暂缓决定，等有需要时再解出符号
@@ -65,7 +64,7 @@ int dlclose(void *handle);
 
 采用上面生成的libcaculate.so，写个测试程序如下：
 
-``` c
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <dlfcn.h>
@@ -85,8 +84,8 @@ int main()
     //打开动态链接库
     handle = dlopen(LIB_CACULATE_PATH, RTLD_LAZY);
     if (!handle) {
-    fprintf(stderr, "%s\n", dlerror());
-    exit(EXIT_FAILURE);
+        fprintf(stderr, "%s\n", dlerror());
+        exit(EXIT_FAILURE);
     }
 
     //清除之前存在的错误
@@ -95,8 +94,8 @@ int main()
     //获取一个函数
     *(void **) (&cac_func) = dlsym(handle, "add");
     if ((error = dlerror()) != NULL)  {
-    fprintf(stderr, "%s\n", error);
-    exit(EXIT_FAILURE);
+        fprintf(stderr, "%s\n", error);
+        exit(EXIT_FAILURE);
     }
     printf("add: %d\n", (*cac_func)(2,7));
 
@@ -114,7 +113,6 @@ int main()
     exit(EXIT_SUCCESS);
 }
 ```
-
 编译选项如下：**gcc -rdynamic -o main main.c -ldl**
 
 测试结果如下所示：

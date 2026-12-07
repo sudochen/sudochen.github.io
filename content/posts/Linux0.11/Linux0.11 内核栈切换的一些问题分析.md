@@ -19,7 +19,7 @@ cnblogsMarkdown: true
 
 以上两个代码段，当进行第一次fork时，看似没有问题，但是如果在Linux0.11上的根文件系统里编译Linux0.11源码时，可能会出现一些程序错误，我们深入分析会发现，在后续的任务调度中，当程序执行到switch_to时，理论上来说是需要保护所有的寄存器现场，但如上的代码有好几个寄存器在任务切换时没有保存，经过分析修改代码如下：
 
-``` asm
+```asm
 .align 4
 switch_to_by_stack:
     pushl %ebp                      # 入栈保存ebp
@@ -93,12 +93,11 @@ switch_to_by_stack:
 first_return_from_kernel:
     iret
 ```
-
 以上代码设置CR3的代码可不用关注，因为我是将Linux0.11修改为0-3GB为用户空间，3GB-4GB为内核空间的地址模型，在原始的Linux0.11上切换时不用切换页表
 
 当然也要修改fork中的代码
 
-``` c
+```c
     stack_top = (long *)(PAGE_SIZE + (long)p);
     *(--stack_top) = ss & 0xffff;
     *(--stack_top) = esp;
@@ -120,5 +119,4 @@ first_return_from_kernel:
     *(--stack_top) = ds & 0xffff;
     p->stack_top = (long)stack_top;
 ```
-
 经过如上修改，代码运行OK，在跟文件系统里面编译Linux0.11也没有问题

@@ -17,9 +17,7 @@ OpenWrt作为常见路由器系统，提供了较强的`sh`环境，这使得其
 
 ```bash
 #!/bin/sh -
-
 ```
-
 # filename:OpenWrtForOray
 
 # USER值为花生壳用户名
@@ -76,13 +74,13 @@ wget -q -O /tmp/oray -q
 ${URL}
 ```bash
 #!/bin/sh -
-```
-
+bash
 # filename:OpenWrtForOray
 # USER值为花生壳用户名
 USER="nameid"
 # PASS值为花生壳对应登录密码
 PASS="password"
+```
 # DOMAIN值为该用户下可使用的域名
 DOMAIN="hostname.vicp.cc"
 # IPPORT值是在OpenWrt上配置的可获取公网IP地址的网口，家用一般是 pppoe-wan
@@ -98,43 +96,40 @@ URL="http://${USER}:${PASS}@ddns.oray.com:80/ph/update?hostname=${DOMAIN}&myip=$
 if [-f /tmp/oray];then
         OLD_IP=$(cat /tmp/oray | awk '{print $2}')
         if ["${OLD_IP}"="${IP}"];then
+```
                 exit
         fi
 fi
 wget -q -O /tmp/oray -q ${URL}
+```
 ## 脚本的放置与处理
 
 把脚本放置到 `/etc/hotplug.d/iface/` 目录下，执行
 
-```
+```text
 chmod a+x /etc/hotplug.d/iface/OpenWrtForOray
 ```
-
 再编辑 `/etc/crontabs/root`文档，添加重复执行的命令，比如可以执行下面的命令：
 
-```
+```text
 echo */1 * * * * /etc/hotplug.d/iface/OpenWrtForOray start >> /etc/crontabs/root
 ```
-
 再重新启动路由器的定时任务服务
 
-```
+```text
 /etc/init.d/cron restart
 ```
-
 正确的话可通过命令
 
-```
+```text
 ps | grep cron
 ```
-
 查看`cron`是否启动成功，一般显示为：
 
-```
+```text
 2999 root 1508 S /usr/sbin/crond -c /etc/crontabs -l 6
 3000 root 1495 S grep cront
 ```
-
 ## 多个域名的处理
 
 因为一个花生壳用户可以管理多个域名，如果想在这个路由器上绑定多个域名，有两个方法
@@ -149,5 +144,4 @@ wget -q -O /tmp/oray -q ${URL2}
 ...
 wget -q -O /tmp/oray -q ${URLN}
 ```
-
 即可。

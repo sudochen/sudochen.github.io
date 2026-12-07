@@ -25,7 +25,7 @@ IP层的ToS和80211有响应的映射关系，这个我们后面在讲。
 
 我们可以定义ToS 为如下的数据结构
 
-``` c
+```c
 struct Tos {
     unsigned char Precedence:3;
     unsigned char Delay:1;
@@ -35,7 +35,6 @@ struct Tos {
     unsigned char Unused:1;
 }
 ```
-
 但是在网络传输时，按大端传输，在抓包文件中的格式为
 
 | Precedence:3 | Delay:1 | Througput:1 | Reliabilty:1 | Cost:1 | Unused:1 |

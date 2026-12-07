@@ -35,7 +35,6 @@ mtd3: 003b0000 00010000 "rootfs_data"
 mtd4: 00010000 00010000 "art"
 mtd5: 007d0000 00010000 "firmware"
 ```
-
 You would normally expect WiFi MAC addresses in the art partition. To check for that, use hexdump on the corresponding mtd4:
 
 $ hexdump -C /dev/mtd4
@@ -104,16 +103,13 @@ Correct:
 
 Suboptimal (not precisely wrong):
 
-``` c
+```c
 &wmac {
     status = "okay";
     mtd-cal-data = <&art 0x1000>;
     mtd-mac-address = <&art 0x1002>;
 };
 ```
-
-　　
-
 This can also be exploited for setting the label MAC address (see below) via 02_network.
 
 ## Label MAC address
@@ -154,7 +150,6 @@ It will give you a list like the following:
 /proc/device-tree/ahb/apb/wmac@18100000/mac-address
 /proc/device-tree/ahb/apb/wmac@18100000/mtd-mac-address
 ```
-
 For each of the returned paths (if there are any), retrieve the mac-address, e.g.
 
 . /lib/functions/system.sh get_mac_binary "/proc/device-tree/ahb/eth@1a000000/mac-address" 0
@@ -179,7 +174,6 @@ belkin,f9k1109v1)
 	lan_mac=$(mtd_get_mac_ascii uboot-env HW_LAN_MAC)
 	label_mac=$wan_mac
 ```
-
 This is evaluated below by the line
 
 [ -n "$label_mac" ] && ucidef_set_label_macaddr $label_mac

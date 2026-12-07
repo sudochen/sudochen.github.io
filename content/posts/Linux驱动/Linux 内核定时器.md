@@ -42,7 +42,6 @@ void run_timer_softirq(struct softirq_action *h)
     return __run_timers(base);
 }
 ```
-
 ## 定义定时器
 
 ```c
@@ -59,7 +58,6 @@ timer.timer.expires = jiffies + 5*HZ
 timer.timer.data = data
 timer.timer.function = cb
 ```
-
 ## 添加定时器
 
 ```c
@@ -70,7 +68,6 @@ void add_timer(struct timer_list *timer)
     __mod_timer(timer, timer->expires)
 }
 ```
-
 ## 删除定时器
 
 ```c
@@ -80,14 +77,12 @@ void add_timer(struct timer_list *timer)
 int del_timer(struct timer_list *timer)
 int del_timer_sync(struct timer_list *timer)
 ```
-
 ## 定时器挂起判断
 
 ```c
 //用于判断一个定时器是否存在在链表中，但是此定时器有可能正在运行
 int timer_pending(struct timer_list *timer)
 ```
-
 ## 函数分析
 
 ```c

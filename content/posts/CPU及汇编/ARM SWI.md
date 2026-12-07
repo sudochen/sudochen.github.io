@@ -17,7 +17,7 @@ SWI 执行的流程是，先进入异常中断向量表，然后跳到向量地�
 
 __swi是ADS编译器的关键字(Keil MDK中是否能用不太确定)，用它做前缀可以声明一个软中断调用，格式为：
 
-``` c
+```c
 __swi(功能号) 返回值 函数名称 (参数列表)
 功能号：即软中断指令中的24位立即数，软中断号
 名 称： 即调用软中断时用于描述软中断的函数名称
@@ -30,7 +30,6 @@ __swi(0x00) void SwiHandle(int Handle);
 #define FIQDisable() SwiHandle(2)
 #define FIQEnable()  SwiHandle(3
 ```
-
 用户程序中调用“IRQEnable( );”时，处理器会产生软中断。位于启动代码中的那些是软中断处理函数，当发生软中断时，PC被强制指向0x00000008，这个地址中存放的是软中断异常的处理函数的地址，所以程序会跳转至标号“SoftwareInterrupt ”处执行。SoftwareInterrupt 函数的功能是判断R0的值（R0的值为软中断函数传递过来的参数）是否小于4，如果小于4则跳转至标号“SwiFunction”执行，如果不是则函数返回。SwiFunction函数是一个散转函数，它的功能是根据R0的值跳转至对应的函数处执行，即如果参数为1，则函数会跳转至IRQEnable处执行，将IRQ中断使能。
 SWI异常一旦触发，内核硬件完成：
 1、 进入Supervisor模式；

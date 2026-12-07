@@ -72,18 +72,16 @@ After any network configuration change (through uci or otherwise) you need to re
 ```bash
 service network reload
 ```
-
 If your install does not supply the `service` command, a reload can be accomplished with:
 
 ```bash
 /etc/init.d/network reload
 ```
-
 Thanks to [netifd](https://openwrt.org/docs/guide-developer/netifid) (Network Interface Daemon), the changed interfaces will be restarted automatically to apply the changes live. Rebooting the router is not necessary, but is also another way that will force a configuration reload.
 
 Here an example network uci subsystem with default settings for a TL-WR1043ND
 
-```text
+```bash
 # uci show network
 network.loopback=interface
 network.loopback.ifname='lo'
@@ -118,10 +116,9 @@ network.@switch_vlan[1].device='switch0'
 network.@switch_vlan[1].vlan='2'
 network.@switch_vlan[1].ports='0 5t'
 ```
-
 and here the same settings as written in `/etc/config/network`
 
-```text
+```bash
 # cat /etc/config/network
 config interface 'loopback'
 	option ifname 'lo'
@@ -156,19 +153,16 @@ config switch_vlan
 	option vlan '2'
 	option ports '0 5t'
 ```
-
 To see a list of interfaces write the following:
 
 ```bash
 ubus list network.interface.*
 ```
-
 To view all info about a particular interface (the UCI name not the physical interface), write:
 
 ```bash
 ifstatus lan
 ```
-
 ## Sections
 
 A minimal network configuration for a router usually consists of at least two *interfaces* (`lan` and `wan`) and a *switch* section if applicable.
@@ -297,7 +291,6 @@ Global attributes:
 	arl_table: address resolution table
 [...]
 ```
-
 There are three types of switch-related configuration stanzas, `switch`, `switch_vlan`, and `switch_port`.
 
 Not all options are available on all hardware. Some limitations may be found with `swconfig dev help`. After making changes, check the output of `swconfig` to determine if the configuration was accepted by the switch hardware.

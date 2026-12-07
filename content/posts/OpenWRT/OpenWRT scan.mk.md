@@ -34,7 +34,6 @@ printf "$(_R)Build failed - please re-run with -j1 to see the real error message
 false;
 } ) endif
 ```
-
 ## Make preqreq
 
 ```makefile
@@ -104,7 +103,7 @@ prepare-tmpinfo: FORCE
 
 6, SCAN_EXTRA = ""
 
-``` makefile
+```makefile
 include $(TOPDIR)/include/verbose.mk
 TMP_DIR:=$(TOPDIR)/tmp
 
@@ -115,9 +114,7 @@ include $(TOPDIR)/include/host.mk
 SCAN_TARGET ?= packageinfo
 SCAN_NAME ?= package
 SCAN_DIR ?= package
-
 ```
-
 # TARGET_STAMP = tmp/info/.files-packgeinfo.stamp
 # SCAN_COOKIE?=$(shell echo $$$$)表示当前make的进程号,FILELIST = tmp/info/.files-packageinfo-xxxx
 # OVERRIDELIST = tmp/info/.overrides-packageinfo-xxxx
@@ -157,7 +154,7 @@ include $(TOPDIR)/include/host.mk
 SCAN_TARGET ?= packageinfo
 SCAN_NAME ?= package
 SCAN_DIR ?= package
-
+```
 # TARGET_STAMP = tmp/info/.files-packgeinfo.stamp
 # SCAN_COOKIE?=$(shell echo $$$$)表示当前make的进程号,FILELIST = tmp/info/.files-packageinfo-xxxx
 # OVERRIDELIST = tmp/info/.overrides-packageinfo-xxxx
@@ -433,6 +430,8 @@ endif
 $(FILELIST): $(OVERRIDELIST)
     rm -f $(TMP_DIR)/info/.files-$(SCAN_TARGET)-*
 
+```
+
 # 翻译一下下面的语句：
 # find -L package -mindepth 1 -maxdepth 5 -name Makefile | xargs grep -aHE "(Build/DefaultTargets|BuildPackage|.+Package)" |
 # sed -e 's#^package/##' -e 's#/Makefile:.*##' | uniq | awk -v of=/tmp/gg -f include/scan.awk > tmp/info/.files-packageinfo-xxxx
@@ -506,7 +505,6 @@ $(TMP_DIR)/info/.files-$(SCAN_TARGET).mk: $(FILELIST)
     true;
 ) > $@
 ```
-
 -include $(TMP_DIR)/info/.files-$(SCAN_TARGET).mk #include tmp/info/.files-packageinfo.mk
 
 # 第一条命令重建FILELIST， FILELIST重建完成后的文件为tmp/info/.files-packageinfo-xxxx
@@ -526,7 +524,6 @@ $(TARGET_STAMP)::
     }
 )
 ```
-
 # tmp/.packageinfo最终目标，依赖$(TARGET_STAMP) = tmp/info/.files-packgeinfo.stamp $(SCAN_STAMP)为空
 # 合并tmp/info/.packageinfo-base-files ...等所有的软件包到/tmp/.packageinfo中形成最终的文件
 # 内容如下：
@@ -581,7 +578,6 @@ $(call progress,Collecting $(SCAN_NAME) info: merging...)
 $(call progress,Collecting $(SCAN_NAME) info: done)
 echo
 ```
-
 FORCE:
 .PHONY: FORCE
 .NOTPARALLEL:
@@ -596,9 +592,7 @@ include $(TOPDIR)/include/host.mk
 SCAN_TARGET ?= packageinfo
 SCAN_NAME ?= package
 SCAN_DIR ?= package
-
 ```
-
 # TARGET_STAMP = tmp/info/.files-packgeinfo.stamp
 # SCAN_COOKIE?=$(shell echo $$$$)表示当前make的进程号,FILELIST = tmp/info/.files-packageinfo-xxxx
 # OVERRIDELIST = tmp/info/.overrides-packageinfo-xxxx
@@ -621,14 +615,17 @@ define feedname
 $(if $(patsubst feeds/%,,$(1)),,$(word 2,$(subst /, ,$(1))))
 endef
 
+```bash
 # 以$(eval $(call PackageDir,base-files,base-files,))为例展开如下：
 # tmp/.packageinfo : tmp/info/.packageinfo-base-files
 # tmp/info/.packageinfo-base-files: package/base-files/Makefile ...产生依赖
 #        $(call progress, Collecting package info: package/base-files) \
+```
 #        echo Source-Makefile: package/base-files/Makefile
 #        make -r DUMP=1 FEED= -C package/base-files $(SCAN_MAKEOPTS) 2>/dev/null > tmp/info/.packageinfo-base-files
 # 如果发生错误则记录错误到logs/package/base-files/dump.txt中
 # 生成的tmp/info/.packageinfo-base-files内容如下：
+```
 -------------------------------------------------------------------------
 tmp/info/.packageinfo-base-files
 
@@ -687,6 +684,8 @@ endif
 #依赖处理完成后，执行删除tmp/info/.file-packageinfo-*的所有文件，如/tmp/info/.files-packageinfo-59016
 $(FILELIST): $(OVERRIDELIST)
     rm -f $(TMP_DIR)/info/.files-$(SCAN_TARGET)-*
+
+```
 
 # 翻译一下下面的语句：
 # find -L package -mindepth 1 -maxdepth 5 -name Makefile | xargs grep -aHE "(Build/DefaultTargets|BuildPackage|.+Package)" | \
@@ -747,7 +746,6 @@ $(TMP_DIR)/info/.files-$(SCAN_TARGET).mk: $(FILELIST)
     true; \
 ) > $@
 ```
-
 -include $(TMP_DIR)/info/.files-$(SCAN_TARGET).mk #include tmp/info/.files-packageinfo.mk
 
 # 第一条命令重建FILELIST， FILELIST重建完成后的文件为tmp/info/.files-packageinfo-xxxx
@@ -767,7 +765,6 @@ $(TARGET_STAMP)::
     } \
 )
 ```
-
 # tmp/.packageinfo最终目标，依赖$(TARGET_STAMP) = tmp/info/.files-packgeinfo.stamp $(SCAN_STAMP)为空
 # 合并tmp/info/.packageinfo-base-files ...等所有的软件包到/tmp/.packageinfo中形成最终的文件
 # 内容如下：
@@ -819,7 +816,6 @@ $(call progress,Collecting $(SCAN_NAME) info: merging...)
 $(call progress,Collecting $(SCAN_NAME) info: done)
 echo
 ```
-
 FORCE:
 .PHONY: FORCE
 .NOTPARALLEL:
@@ -836,30 +832,30 @@ FORCE:
 　　tmp/.packageinfo的内容为：包含了所有系统内的软件包信息，包括feeds，这些文件是有tmp/info/.packageinfo-base-files这些文件合成一个文件形成
 
 ```c
- Source-Makefile: package/base-files/Makefile
- Package: base-files
- Version: 157.2-unknown
- Depends: +libc +SSP_SUPPORT:libssp +USE_GLIBC:librt +USE_GLIBC:libpthread +netifd +procd +jsonfilter +SIGNED_PACKAGES:usign
- Conflicts:
- Menu-Depends:
- Provides:
- Build-Depends: opkg/host usign/host
- Section: base
- Category: Base system
- Title: Base filesystem for OpenWrt
- Maintainer:
- Source:
- License: GPL-2.0
- Type: ipkg
- Description:  This package contains a base filesystem and system scripts for OpenWrt.
- http://openwrt.org/
- @@
- Source-Makefile: package/boot/apex/Makefile
- Package: apex
- Default: y
- Version: 1.6.9-1
- Depends: +libc +SSP_SUPPORT:libssp +USE_GLIBC:librt +USE_GLIBC:libpthread @TARGET_ixp4xx
- Conflicts:
+Source-Makefile: package/base-files/Makefile
+Package: base-files
+Version: 157.2-unknown
+Depends: +libc +SSP_SUPPORT:libssp +USE_GLIBC:librt +USE_GLIBC:libpthread +netifd +procd +jsonfilter +SIGNED_PACKAGES:usign
+Conflicts:
+Menu-Depends:
+Provides:
+Build-Depends: opkg/host usign/host
+Section: base
+Category: Base system
+Title: Base filesystem for OpenWrt
+Maintainer:
+Source:
+License: GPL-2.0
+Type: ipkg
+Description:  This package contains a base filesystem and system scripts for OpenWrt.
+http://openwrt.org/
+@@
+Source-Makefile: package/boot/apex/Makefile
+Package: apex
+Default: y
+Version: 1.6.9-1
+Depends: +libc +SSP_SUPPORT:libssp +USE_GLIBC:librt +USE_GLIBC:libpthread @TARGET_ixp4xx
+Conflicts:
 ```
 5， tmp/info/.files-packageinfo.stamp是一个双引号目标，会永远被执行，
 
@@ -869,7 +865,7 @@ FORCE:
 
 　　FILELIST（tmp/info/.files-packageinfo-xxxx）的格式为，是系统所有软件包的列表：
 
-``` c
+```c
 utils/px5g-standalone
 utils/robocfg
 utils/spidev_test
@@ -889,10 +885,9 @@ feeds/alljoyn/alljoyn-sample_apps
 feeds/alljoyn/alljoyn-services_common
 feeds/bluetopia/bluetopi
 ```
-
 6，目标tmp/info/.files-packageinfo.mk: tmp/info/.files-packageinfo-xxxx根据规则生成如下文件
 
-``` makefile
+```makefile
 DEPS_package/firmware/linux-firmware/Makefile=*.mk
 DEPS_package/kernel/linux/Makefile=modules/*.mk $(TOPDIR)/target/linux/*/modules.mk $(TOPDIR)/include/netfilter.mk
 $(eval $(call PackageDir,base-files,base-files,))
@@ -906,10 +901,9 @@ tmp/info/.packageinfo-base-files: package/base-files/Makefile ...产生依赖
 　　　　echo Source-Makefile: package/base-files/Makefile
 　　　　make -r DUMP=1 FEED= -C package/base-files $(SCAN_MAKEOPTS) 2>/dev/null > tmp/info/.packageinfo-base-files
 ```
-
 7，tmp/info/.packageinfo-base-files文件的格式为：
 
-``` c
+```c
 Source-Makefile: package/base-files/Makefile
 Package: base-files
 Version: 157.2-unknown
@@ -920,10 +914,9 @@ Provides:
 Build-Depends: opkg/host usign/host
 Section: base
 ```
-
 8，然后toplevel.mk的prepare-tmpinfo目标中使用scripts/metadata.pl生成tmp/.config-package.in和tmp/.config-target.in用于进行menuconfig的配置，并使用此脚本生成tmp/.config-feeds.in，tmp/.packagedeps，tmp/.packagefeeds
 
-``` c
+```c
 tmp/.packageinfo包含了所有软件信息
 tmp/info/.files-packageinfo-xxxx 软件的简单列表文件
 tmp/info/.files-packageinfo.stamp 空文件，仅用于记录时间戳
@@ -946,7 +939,6 @@ tmp/info/.files-packageinfo.stamp::
 
 tmp/info/.files-packageinfo.mk: tmp/info/.files-packageinfo-xxxx
 ```
-
 **本文原创，转载请注明出处 ！**
 
 </div>

@@ -24,9 +24,9 @@ cnblogsMarkdown: true
 
 ![image](/images/cnblogs/625882-20260417115002271-984213635-fa9c60d3f9.png)
 
-``` c
-#include 
-#include 
+```c
+#include
+#include
 
 // ---------------------------
 // 结构体定义：严格按字节对齐
@@ -66,11 +66,11 @@ void parse_frame(const uint8_t *frame, int frame_len)
 
     printf("=== 以太网解析 ===\n");
     printf("DMAC: %02x:%02x:%02x:%02x:%02x:%02x\n",
-           eth->dmac[0], eth->dmac[1], eth->dmac[2],
-           eth->dmac[3], eth->dmac[4], eth->dmac[5]);
+    eth->dmac[0], eth->dmac[1], eth->dmac[2],
+    eth->dmac[3], eth->dmac[4], eth->dmac[5]);
     printf("SMAC: %02x:%02x:%02x:%02x:%02x:%02x\n",
-           eth->smac[0], eth->smac[1], eth->smac[2],
-           eth->smac[3], eth->smac[4], eth->smac[5]);
+    eth->smac[0], eth->smac[1], eth->smac[2],
+    eth->smac[3], eth->smac[4], eth->smac[5]);
     printf("len_type = 0x%04x (%d)\n", len_type, len_type);
 
     // ---------------------------

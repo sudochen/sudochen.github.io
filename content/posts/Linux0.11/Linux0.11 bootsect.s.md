@@ -15,7 +15,7 @@ cnblogsMarkdown: true
 
 <img src="/images/cnblogs/625882-20220720160645489-1915412919-f3c39efde7.png" loading="lazy" />
 
-``` asm
+```asm
 #
 # BIOS系统调用
 # 80386在实模式下虽然是16位的地址，但是经过段映射后可以形成20位的地址共寻址1MB的地址空间

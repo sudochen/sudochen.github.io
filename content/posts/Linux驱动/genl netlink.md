@@ -11,15 +11,15 @@ cnblogsMarkdown: true
 
 kernel
 
-``` c
+```c
 /* file : genl_kernel.c
- * kernel module for test genetlink
- * sudochen@163.com
- *
- */
-#include 
-#include 
-#include 
+* kernel module for test genetlink
+* sudochen@163.com
+*
+*/
+#include
+#include
+#include
 
 static int cmd_echo(struct sk_buff *skb_2, struct genl_info *info);
 
@@ -36,14 +36,14 @@ static struct genl_family cmd_genl_family = {
     .version = 1,
     .maxattr = CMD_MAX,
 };
-    
+
 static struct nla_policy cmd_nla_policy[CMD_MAX + 1] = {
     [CMD_NONE] = {
-            .type = NLA_UNSPEC,
+        .type = NLA_UNSPEC,
     },
     [CMD_ECHO] = {
-            .type = NLA_STRING,
-            .len = 0x100,
+        .type = NLA_STRING,
+        .len = 0x100,
     },
 };
 
@@ -67,7 +67,7 @@ static int cmd_echo(struct sk_buff *skb_2, struct genl_info *info)
     if (NULL == info) {
         return -1;
     }
-    
+
     attr = info->attrs[CMD_ECHO];
     if (attr) {
         data = (char*)nla_data(attr);
@@ -77,16 +77,16 @@ static int cmd_echo(struct sk_buff *skb_2, struct genl_info *info)
             printk("genl recv data NULL\n");
         }
     } else {
-        printk("no attr %d\n",CMD_ECHO);    
-    }   
-    
+        printk("no attr %d\n",CMD_ECHO);
+    }
+
     skb = genlmsg_new(NLMSG_GOODSIZE, GFP_KERNEL);
     if (NULL == skb) {
-        goto out;    
+        goto out;
     }
     head = genlmsg_put(skb, 0, info->snd_seq+1,&cmd_genl_family,0,CMD_ECHO);
     if (NULL == head) {
-        goto out;    
+        goto out;
     }
     ret = nla_put_string(skb, CMD_ECHO, "hello world form kernel space");
     if (ret)
@@ -95,13 +95,13 @@ static int cmd_echo(struct sk_buff *skb_2, struct genl_info *info)
     ret = genlmsg_unicast(&init_net,skb,info->snd_pid);
     if (ret)
         goto out;
-    
+
     return 0;
- out:
+    out:
     printk("genl an error ocured\n");
     return -1;
 }
-int __init cmd_init(void) 
+int __init cmd_init(void)
 {
     int error;
     error = genl_register_family_with_ops(&cmd_genl_family, cmd_ops, ARRAY_SIZE(cmd_ops));
@@ -119,33 +119,31 @@ void __exit cmd_exit(void)
     genl_unregister_family(&cmd_genl_family);
     printk("unregister family ok\n");
 }
-    
+
 MODULE_LICENSE("GPL");
 module_init(cmd_init);
 module_exit(cmd_exit);
 ```
-
 Makefile
 
-``` c
+```c
 KERNELDIR := /usr/src/kernels/2.6.32-358.el6.i686
 
 obj-m += genl_kernel.o
 
 modules:
-    make -C $(KERNELDIR) M=$(PWD) $@
+	make -C $(KERNELDIR) M=$(PWD) $@
 clean:
-    make -C $(KERNELDIR) M=$(PWD) $@
+	make -C $(KERNELDIR) M=$(PWD) $@
 ```
-
 user
 
 ```c
 /* file : genl_user.c
- * test for genetlink in user space
- * sudochen@163.com
- *
- */
+* test for genetlink in user space
+* sudochen@163.com
+*
+*/
 #include
 #include
 #include
@@ -178,8 +176,8 @@ struct msgtemplate {
 #define GENLMSG_DATA(glh)   ((void *)(NLMSG_DATA(glh) + GENL_HDRLEN))
 
 /*
- * Create a raw netlink socket and bind
- */
+* Create a raw netlink socket and bind
+*/
 static int create_nl_socket(int protocol, int groups)
 {
     socklen_t addr_len;
@@ -188,7 +186,7 @@ static int create_nl_socket(int protocol, int groups)
 
     fd=socket(AF_NETLINK, SOCK_RAW, protocol);
     if (fd < 0){
-		perror("socket");
+        perror("socket");
         return -1;
     }
 
@@ -199,14 +197,14 @@ static int create_nl_socket(int protocol, int groups)
         goto error;
 
     return fd;
- error:
+    error:
     close(fd);
     return -1;
 }
 
 /*
- * Send netlink message to kernel
- */
+* Send netlink message to kernel
+*/
 int sendto_fd(int s, const char *buf, int bufLen)
 {
     struct sockaddr_nl nladdr;
@@ -216,20 +214,20 @@ int sendto_fd(int s, const char *buf, int bufLen)
     nladdr.nl_family=AF_NETLINK;
 
     while ((r=sendto(s, buf, bufLen, 0, (struct sockaddr *) &nladdr,
-                sizeof(nladdr))) < bufLen) {
+    sizeof(nladdr))) < bufLen) {
         if (r > 0) {
             buf += r;
             bufLen -= r;
         } else if (errno != EAGAIN)
-            return -1;
-        }
-        return 0;
+        return -1;
+    }
+    return 0;
 }
 
 /*
- * Probe the controller in genetlink to find the family id
- * for the CONTROL_EXMPL family
- */
+* Probe the controller in genetlink to find the family id
+* for the CONTROL_EXMPL family
+*/
 int get_family_id(int sd, char *family)
 {
     struct msgtemplate msg;
@@ -259,20 +257,20 @@ int get_family_id(int sd, char *family)
     msg.n.nlmsg_len += NLMSG_ALIGN(na->nla_len);
 
     if (sendto_fd(sd, (char *) &msg, msg.n.nlmsg_len) < 0)
-		return -1;
+        return -1;
 
-	rep_len=recv(sd, &out, sizeof(out), 0);
+    rep_len=recv(sd, &out, sizeof(out), 0);
     if (rep_len < 0){
-		perror("recv");
-		return -1;
-	}
+        perror("recv");
+        return -1;
+    }
     printf("recv from netlink socket len is %d\n",rep_len);
 
     /* Validate response message */
     if (!NLMSG_OK((&out.n), rep_len)){
         fprintf(stderr, "invalid reply message\n");
-		return -1;
-	}
+        return -1;
+    }
 
     if (out.n.nlmsg_type == NLMSG_ERROR) { /* error */
         fprintf(stderr, "received error\n");
@@ -333,16 +331,16 @@ int main(int argc, char **argv)
     msg.n.nlmsg_len += NLMSG_ALIGN(na->nla_len);
 
     if (sendto_fd(nl_sd, (char *) &msg, msg.n.nlmsg_len) < 0) {
-	    perror("sendto");
+        perror("sendto");
         close(nl_sd);
-    	return -1;
+        return -1;
     }
 
-	rep_len=recv(nl_sd, &out, sizeof(out), 0);
+    rep_len=recv(nl_sd, &out, sizeof(out), 0);
     if (rep_len < 0){
-		perror("recv");
+        perror("recv");
         close(nl_sd);
-		return -1;
+        return -1;
     }
     printf("genl rep_len is %d\n",rep_len);
 

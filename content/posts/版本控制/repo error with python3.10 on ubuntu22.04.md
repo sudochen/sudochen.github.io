@@ -11,6 +11,7 @@ cnblogsMarkdown: true
 
 替换.repo/repo/subcmds/help.py为下面的内容
 
+```python
 # -*- coding:utf-8 -*-
 #
 # Copyright (C) 2008 The Android Open Source Project
@@ -48,7 +49,6 @@ Displays detailed usage information about a command.
 
   def _PrintCommands(self, commandNames):
 
-```text
 """Helper to display |commandNames| summaries."""
 maxlen=0
 for name in commandNames:
@@ -62,21 +62,17 @@ for name in commandNames:
   except AttributeError:
     summary=''
   print(fmt % (name, summary))
-```
   def _PrintAllCommands(self):
 
-```text
 print('usage: repo COMMAND [ARGS]')
 print('The complete list of recognized repo commands are:')
 commandNames=list(sorted(all_commands))
 self._PrintCommands(commandNames)
 print("See 'repo help ' for more information on a "
       'specific command.')
-```
 
   def _PrintCommonCommands(self):
 
-```text
 print('usage: repo COMMAND [ARGS]')
 print('The most commonly used repo commands are:')
 
@@ -99,11 +95,9 @@ self._PrintCommands(commandNames)
 print(
     "See 'repo help ' for more information on a specific command.\n"
     "See 'repo help --all' for a complete list of recognized commands.")
-```
 
   def _PrintCommandHelp(self, cmd, header_prefix=''):
 
-```python
 class _Out(Coloring):
   def __init__(self, gc):
     Coloring.__init__(self, gc, 'help')
@@ -157,31 +151,25 @@ out=_Out(self.manifest.globalConfig)
 out._PrintSection('Summary', 'helpSummary')
 cmd.OptionParser.print_help()
 out._PrintSection('Description', 'helpDescription')
-```
 
   def _PrintAllCommandHelp(self):
 
-```text
 for name in sorted(all_commands):
   cmd=all_commands[name]()
   cmd.manifest=self.manifest
   self._PrintCommandHelp(cmd, header_prefix='[%s] ' % (name,))
-```
 
   def _Options(self, p):
 
-```text
 p.add_option('-a', '--all',
              dest='show_all', action='store_true',
              help='show the complete list of commands')
 p.add_option('--help-all',
              dest='show_all_help', action='store_true',
              help='show the --help of all commands')
-```
 
   def Execute(self, opt, args):
 
-```text
 if len(args) == 0:
   if opt.show_all_help:
     self._PrintAllCommandHelp()
@@ -204,7 +192,6 @@ elif len(args) == 1:
 
 else:
   self._PrintCommandHelp(self)
-```
 # -*- coding:utf-8 -*-
 #
 # Copyright (C) 2008 The Android Open Source Project
@@ -220,12 +207,12 @@ else:
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
- 
+
 from __future__ import print_function
 import re
 import sys
 import textwrap
- 
+
 from subcmds import all_commands
 from color import Coloring
 from command import PagedCommand, MirrorSafeCommand, GitcAvailableCommand, GitcClientCommand
@@ -239,18 +226,15 @@ class Help(PagedCommand, MirrorSafeCommand):
   helpDescription = """
 Displays detailed usage information about a command.
 """
- 
+
   def _PrintCommands(self, commandNames):
 
-```text
 """Helper to display |commandNames| summaries."""
 maxlen = 0
 for name in commandNames:
   maxlen = max(maxlen, len(name))
 fmt = '  %%-%ds  %%s' % maxlen
-```
- 
-```text
+
 for name in commandNames:
   command = all_commands[name]()
   try:
@@ -258,23 +242,19 @@ for name in commandNames:
   except AttributeError:
     summary = ''
   print(fmt % (name, summary))
-```
   def _PrintAllCommands(self):
 
-```text
 print('usage: repo COMMAND [ARGS]')
 print('The complete list of recognized repo commands are:')
 commandNames = list(sorted(all_commands))
 self._PrintCommands(commandNames)
 print("See 'repo help ' for more information on a "
       'specific command.')
-```
- 
+
   def _PrintCommonCommands(self):
     print('usage: repo COMMAND [ARGS]')
     print('The most commonly used repo commands are:')
- 
-```text
+
 def gitc_supported(cmd):
   if not isinstance(cmd, GitcAvailableCommand) and not isinstance(cmd, GitcClientCommand):
     return True
@@ -285,32 +265,25 @@ def gitc_supported(cmd):
   if gitc_utils.get_gitc_manifest_dir():
     return True
   return False
-```
- 
-```text
+
 commandNames = list(sorted([name
                             for name, command in all_commands.items()
                             if command.common and gitc_supported(command)]))
 self._PrintCommands(commandNames)
-```
- 
-```text
+
 print(
     "See 'repo help ' for more information on a specific command.\n"
     "See 'repo help --all' for a complete list of recognized commands.")
-```
- 
+
   def _PrintCommandHelp(self, cmd, header_prefix=''):
 
-```text
 class _Out(Coloring):
   def __init__(self, gc):
     Coloring.__init__(self, gc, 'help')
     self.heading = self.printer('heading', attr='bold')
-```
- 
+
         self.wrap = True
- 
+
       def _PrintSection(self, heading, bodyAttr):
         try:
           body = getattr(cmd, bodyAttr)
@@ -321,15 +294,15 @@ class _Out(Coloring):
         if not self._first:
           self.nl()
         self._first = False
-        
+
         self.heading('%s%s', header_prefix, heading)
         self.nl()
         self.nl()
- 
+
         me = 'repo %s' % cmd.NAME
         body = body.strip()
         body = body.replace('%prog', me)
- 
+
         # Extract the title, but skip any trailing {#anchors}.
         asciidoc_hdr = re.compile(r'^\n?#+ ([^{]+)(\{#.+\})?$')
         for para in body.split("\n\n"):
@@ -338,51 +311,44 @@ class _Out(Coloring):
             self.nl()
             self.nl()
             continue
- 
+
           m = asciidoc_hdr.match(para)
           if m:
             self.heading('%s%s', header_prefix, m.group(1))
             self.nl()
             self.nl()
             continue
- 
+
           lines = textwrap.wrap(para.replace('  ', ' '), width=80,
                                 break_long_words=False, break_on_hyphens=False)
           for line in lines:
             self.write('%s', line)
             self.nl()
           self.nl()
- 
-```text
+
 out = _Out(self.manifest.globalConfig)
 out._PrintSection('Summary', 'helpSummary')
 cmd.OptionParser.print_help()
 out._PrintSection('Description', 'helpDescription')
-```
- 
+
   def _PrintAllCommandHelp(self):
 
-```text
 for name in sorted(all_commands):
   cmd = all_commands[name]()
   cmd.manifest = self.manifest
   self._PrintCommandHelp(cmd, header_prefix='[%s] ' % (name,))
-```
- 
+
   def _Options(self, p):
 
-```text
 p.add_option('-a', '--all',
              dest='show_all', action='store_true',
              help='show the complete list of commands')
 p.add_option('--help-all',
              dest='show_all_help', action='store_true',
              help='show the --help of all commands')
-```
- 
+
   def Execute(self, opt, args):
 
-```text
 if len(args) == 0:
   if opt.show_all_help:
     self._PrintAllCommandHelp()
@@ -390,20 +356,19 @@ if len(args) == 0:
     self._PrintAllCommands()
   else:
     self._PrintCommonCommands()
-```
- 
+
     elif len(args) == 1:
       name = args[0]
- 
+
       try:
         cmd = all_commands[name]()
       except KeyError:
         print("repo: '%s' is not a repo command." % name, file=sys.stderr)
         sys.exit(1)
- 
+
       cmd.manifest = self.manifest
       self._PrintCommandHelp(cmd)
- 
+
     else:
       self._PrintCommandHelp(self)
 ```

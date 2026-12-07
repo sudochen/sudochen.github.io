@@ -54,7 +54,6 @@ Netlink 相对于**系统调用**，**ioctl** 以及 **/proc文件系统**而言
 4．netlink 支持多播，内核模块或应用可以把消息多播给一个netlink组，属于该neilink 组的任何内核模块或应用都能接收到该消息，内核事件向用户态的通知机制就使用了这一特性；
 5．内核可以使用 netlink 首先发起会话;
 ```
-
 **二、Netlink常用数据结构及函数**
 
 **　用户态应用使用标准的 socket API有（sendto()），recvfrom()； sendmsg(), recvmsg()）**
@@ -67,7 +66,7 @@ Netlink 相对于**系统调用**，**ioctl** 以及 **/proc文件系统**而言
 　struct sockaddr_nl 是netlink通信地址跟普通socket struct sockaddr_in类似
   **struct sockaddr_nl**结构：　
 
-``` c
+```c
 struct sockaddr_nl {
     __kernel_sa_family_t    nl_family;  /* AF_NETLINK （跟AF_INET对应）*/
     unsigned short  nl_pad;     /* zero */
@@ -75,10 +74,9 @@ struct sockaddr_nl {
     __u32       nl_groups;  /* multicast groups mask */
 };
 ```
-
 **struct nlmsghd** 结构：
 
-``` c
+```c
 /* struct nlmsghd 是netlink消息头*/
 struct nlmsghdr {
     __u32       nlmsg_len;  /* Length of message including header */
@@ -88,11 +86,10 @@ struct nlmsghdr {
     __u32       nlmsg_pid;  /* Sending process port ID */
 };
 ```
-
 （1）nlmsg_len：整个netlink消息的长度（包含消息头）；
 （2）nlmsg_type：消息状态，内核在include/uapi/linux/netlink.h中定义了以下4种通用的消息类型，它们分别是：
 
-``` c
+```c
 #define NLMSG_NOOP      0x1 /* Nothing.     */
 #define NLMSG_ERROR     0x2 /* Error        */
 #define NLMSG_DONE      0x3 /* End of a dump    */
@@ -106,10 +103,9 @@ NLMSG_DONE：标识分组消息的末尾；
 NLMSG_OVERRUN：缓冲区溢出，表示某些消息已经丢失。
 NLMSG_MIN_TYPEK：预留 */
 ```
-
 （3）nlmsg_flags：消息标记，它们用以表示消息的类型，如下
 
-``` c
+```c
 /* Flags values */
 
 #define NLM_F_REQUEST       1   /* It is request message.   */
@@ -130,44 +126,42 @@ NLMSG_MIN_TYPEK：预留 */
 #define NLM_F_CREATE    0x400   /* Create, if it does not exist */
 #define NLM_F_APPEND    0x800   /* Add to end of list       */
 ```
-
 （4）nlmsg_seq：消息序列号，用以将消息排队，有些类似TCP协议中的序号（不完全一样），但是netlink的这个字段是可选的，不强制使用；
 （5）nlmsg_pid：发送端口的ID号，对于内核来说该值就是0，对于用户进程来说就是其socket所绑定的ID号。
 
 **struct msghdr 结构体**
 
-``` c
+```c
 struct iovec {                    /* Scatter/gather array items */
-     void  *iov_base;              /* Starting address */
-     size_t iov_len;               /* Number of bytes to transfer */
- };
-  /* iov_base: iov_base指向数据包缓冲区，即参数buff，iov_len是buff的长度。msghdr中允许一次传递多个buff，
-    以数组的形式组织在 msg_iov中，msg_iovlen就记录数组的长度 （即有多少个buff）
-  */
- struct msghdr {
-     void         *msg_name;       /* optional address */
-     socklen_t     msg_namelen;    /* size of address */
-     struct iovec *msg_iov;        /* scatter/gather array */
-     size_t        msg_iovlen;     /* # elements in msg_iov */
-     void         *msg_control;    /* ancillary data, see below */
-     size_t        msg_controllen; /* ancillary data buffer len */
-     int           msg_flags;      /* flags on received message */
- };
- /* msg_name： 数据的目的地址，网络包指向sockaddr_in, netlink则指向sockaddr_nl;
-    msg_namelen: msg_name 所代表的地址长度
-    msg_iov: 指向的是缓冲区数组
-    msg_iovlen: 缓冲区数组长度
-    msg_control: 辅助数据，控制信息(发送任何的控制信息)
-    msg_controllen: 辅助信息长度
-    msg_flags: 消息标识
- */
+    void  *iov_base;              /* Starting address */
+    size_t iov_len;               /* Number of bytes to transfer */
+};
+/* iov_base: iov_base指向数据包缓冲区，即参数buff，iov_len是buff的长度。msghdr中允许一次传递多个buff，
+以数组的形式组织在 msg_iov中，msg_iovlen就记录数组的长度 （即有多少个buff）
+*/
+struct msghdr {
+    void         *msg_name;       /* optional address */
+    socklen_t     msg_namelen;    /* size of address */
+    struct iovec *msg_iov;        /* scatter/gather array */
+    size_t        msg_iovlen;     /* # elements in msg_iov */
+    void         *msg_control;    /* ancillary data, see below */
+    size_t        msg_controllen; /* ancillary data buffer len */
+    int           msg_flags;      /* flags on received message */
+};
+/* msg_name： 数据的目的地址，网络包指向sockaddr_in, netlink则指向sockaddr_nl;
+msg_namelen: msg_name 所代表的地址长度
+msg_iov: 指向的是缓冲区数组
+msg_iovlen: 缓冲区数组长度
+msg_control: 辅助数据，控制信息(发送任何的控制信息)
+msg_controllen: 辅助信息长度
+msg_flags: 消息标识
+*/
 ```
-
 ** 2. netlink 内核数据结构、常用宏及函数：**
 
 **netlink消息类型：**
 
-``` c
+```c
 #define NETLINK_ROUTE       0   /* Routing/device hook              */
 #define NETLINK_UNUSED      1   /* Unused number                */
 #define NETLINK_USERSOCK    2   /* Reserved for user mode socket protocols  */
@@ -195,10 +189,9 @@ struct iovec {                    /* Scatter/gather array items */
 
 #define MAX_LINKS 32
 ```
-
 **netlink常用宏**：
 
-``` c
+```c
 #define NLMSG_ALIGNTO   4U
 /* 宏NLMSG_ALIGN(len)用于得到不小于len且字节对齐的最小数值 */
 #define NLMSG_ALIGN(len) ( ((len)+NLMSG_ALIGNTO-1) & ~(NLMSG_ALIGNTO-1) )
@@ -217,27 +210,26 @@ struct iovec {                    /* Scatter/gather array items */
 
 /* 宏NLMSG_NEXT(nlh,len)用于得到下一个消息的首地址, 同时len 变为剩余消息的长度 */
 #define NLMSG_NEXT(nlh,len)  ((len) -= NLMSG_ALIGN((nlh)->nlmsg_len),
-                  (struct nlmsghdr*)(((char*)(nlh)) + NLMSG_ALIGN((nlh)->nlmsg_len)))
+(struct nlmsghdr*)(((char*)(nlh)) + NLMSG_ALIGN((nlh)->nlmsg_len)))
 
 /* 判断消息是否 >len */
 #define NLMSG_OK(nlh,len) ((len) >= (int)sizeof(struct nlmsghdr) &&
-               (nlh)->nlmsg_len >= sizeof(struct nlmsghdr) &&
-               (nlh)->nlmsg_len <= (len))
+(nlh)->nlmsg_len >= sizeof(struct nlmsghdr) &&
+(nlh)->nlmsg_len <= (len))
 
 /* NLMSG_PAYLOAD(nlh,len) 用于返回payload的长度*/
 #define NLMSG_PAYLOAD(nlh,len) ((nlh)->nlmsg_len - NLMSG_SPACE((len)))
 ```
-
 **netlink 内核常用函数：**
 
 **netlink_kernel_create**内核函数用于创建 内核socket用用户态通信 
 
-``` c
+```c
 static inline struct sock *
 netlink_kernel_create(struct net *net, int unit, struct netlink_kernel_cfg *cfg)
 /* net: net指向所在的网络命名空间, 一般默认传入的是&init_net(不需要定义);  定义在net_namespace.c(extern struct net init_net);
-   unit：netlink协议类型
-   cfg： cfg存放的是netlink内核配置参数（如下）
+unit：netlink协议类型
+cfg： cfg存放的是netlink内核配置参数（如下）
 */
 
 /* optional Netlink kernel configuration parameters */
@@ -250,10 +242,9 @@ struct netlink_kernel_cfg {
     bool        (*compare)(struct net *net, struct sock *sk);
 };
 ```
-
  单播**netlink_unicast()** 和 多播**netlink_broadcast()**
 
-``` c
+```c
 /* 来发送单播消息 */
 extern int netlink_unicast(struct sock *ssk, struct sk_buff *skb, __u32 portid, int nonblock);
 /* ssk: netlink socket
@@ -273,11 +264,10 @@ extern int netlink_broadcast(struct sock *ssk, struct sk_buff *skb, __u32 portid
                 这个参数的存在是因为该API可能需要分配一个或多个缓冲区来对多播消息进行clone
 */
 ```
-
 ** 三、netlink实例**
 **（1）用户态程序 （sendto()， recvfrom()）**
 
-``` c
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
@@ -310,7 +300,7 @@ int main(int argc, char **argv)
     /* 创建NETLINK socket */
     skfd = socket(AF_NETLINK, SOCK_RAW, NETLINK_TEST);
     if(skfd == -1)
-    {
+        {
         perror("create socket error\n");
         return -1;
     }
@@ -320,7 +310,7 @@ int main(int argc, char **argv)
     saddr.nl_pid = 100;  //端口号(port ID)
     saddr.nl_groups = 0;
     if(bind(skfd, (struct sockaddr *)&saddr, sizeof(saddr)) != 0)
-    {
+        {
         perror("bind() error\n");
         close(skfd);
         return -1;
@@ -342,7 +332,7 @@ int main(int argc, char **argv)
     memcpy(NLMSG_DATA(nlh), umsg, strlen(umsg));
     ret = sendto(skfd, nlh, nlh->nlmsg_len, 0, (struct sockaddr *)&daddr, sizeof(struct sockaddr_nl));
     if(!ret)
-    {
+        {
         perror("sendto error\n");
         close(skfd);
         exit(-1);
@@ -353,7 +343,7 @@ int main(int argc, char **argv)
     len = sizeof(struct sockaddr_nl);
     ret = recvfrom(skfd, &u_info, sizeof(user_msg_info), 0, (struct sockaddr *)&daddr, &len);
     if(!ret)
-    {
+        {
         perror("recv form kernel error\n");
         close(skfd);
         exit(-1);
@@ -366,10 +356,9 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
-
 **Netlink 内核模块代码：**
 
-``` c
+```c
 /****************************************
 * Author: zhangwj
 * Date: 2017-01-19
@@ -406,7 +395,7 @@ int send_usrmsg(char *pbuf, uint16_t len)
     /* 创建sk_buff 空间 */
     nl_skb = nlmsg_new(len, GFP_ATOMIC);
     if(!nl_skb)
-    {
+        {
         printk("netlink alloc failure\n");
         return -1;
     }
@@ -414,7 +403,7 @@ int send_usrmsg(char *pbuf, uint16_t len)
     /* 设置netlink消息头部 */
     nlh = nlmsg_put(nl_skb, 0, 0, NETLINK_TEST, len, 0);
     if(nlh == NULL)
-    {
+        {
         printk("nlmsg_put failaure \n");
         nlmsg_free(nl_skb);
         return -1;
@@ -434,11 +423,11 @@ static void netlink_rcv_msg(struct sk_buff *skb)
     char *kmsg = "hello users!!!";
 
     if(skb->len >= nlmsg_total_size(0))
-    {
+        {
         nlh = nlmsg_hdr(skb);
         umsg = NLMSG_DATA(nlh);
         if(umsg)
-        {
+            {
             printk("kernel recv from user: %s\n", umsg);
             send_usrmsg(kmsg, strlen(kmsg));
         }
@@ -446,7 +435,7 @@ static void netlink_rcv_msg(struct sk_buff *skb)
 }
 
 struct netlink_kernel_cfg cfg = {
-        .input  = netlink_rcv_msg, /* set recv callback */
+    .input  = netlink_rcv_msg, /* set recv callback */
 };
 
 int test_netlink_init(void)
@@ -454,7 +443,7 @@ int test_netlink_init(void)
     /* create netlink socket */
     nlsk = (struct sock *)netlink_kernel_create(&init_net, NETLINK_TEST, &cfg);
     if(nlsk == NULL)
-    {
+        {
         printk("netlink_kernel_create error !\n");
         return -1;
     }
@@ -475,7 +464,6 @@ void test_netlink_exit(void)
 module_init(test_netlink_init);
 module_exit(test_netlink_exit);
 ```
-
 **Makeflie：**
 
 ```makefile
@@ -495,20 +483,18 @@ all:
 clean:
     $(MAKE) -C $(KERNELDIR) M=$(PWD) clean
 ```
-
 运行结果：
 
 首先将编译出来的Netlink内核模块插入到系统当中（insmod netlink_test.ko）可以看到如下：
 
-``` c
+```c
 [root@localhost nt_2nd]# insmod netlink_test.ko
 [root@localhost nt_2nd]# dmesg
 [25024.276345] test_netlink_init
 ```
-
 接着运行应用程序：./a.out
 
-``` c
+```c
 [root@localhost nt_2nd]# ./a.out
 send kernel:hello netlink!!
 from kernel:hello users!!!
@@ -517,7 +503,6 @@ from kernel:hello users!!!
 [25117.548350] kernel recv from user: hello netlink!!
 [root@localhost nt_2nd]#
 ```
-
 </div>
 
 </div>

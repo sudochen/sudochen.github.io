@@ -9,13 +9,13 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/22809912.html"
 cnblogsMarkdown: true
 ---
 
-``` c
+```c
 root@AP148:~# ubidetach -p /dev/mtd0
 root@AP148:~# ubiformat /dev/mtd0
 ubiformat: mtd0 (nand), size 134217728 bytes (128.0 MiB), 1024 eraseblocks of 131072 bytes (128.0 KiB), min. I/O size 2048 bytes
-libscan: scanning eraseblock 1023 -- 100 % complete  
+libscan: scanning eraseblock 1023 -- 100 % complete
 ubiformat: 1024 eraseblocks have valid erase counter, mean value is 0
-ubiformat: formatting eraseblock 1023 -- 100 % complete  
+ubiformat: formatting eraseblock 1023 -- 100 % complete
 root@AP148:~# ubiattach -p /dev/mtd0
 UBI device number 0, total 1024 LEBs (130023424 bytes, 124.0 MiB), available 980 LEBs (124436480 bytes, 118.7 MiB), LEB size 126976 bytes (124.0 KiB)
 root@AP148:~# ubin

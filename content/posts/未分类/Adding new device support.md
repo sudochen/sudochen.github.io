@@ -48,7 +48,6 @@ echo 1 > gpio$GPIO/value
 sleep 1s
 echo $GPIO > unexport
 ```
-
 Of course every GPIO (starting with 0) has to be tested, not only a GPIO 3 as in the example above.
 
 So basically you need to create a table like:
@@ -86,7 +85,6 @@ while [ $gpio -lt $max ] ; do
 	gpio=$((gpio+1))
 done
 ```
-
 ### GPIO buttons
 
 In case of GPIO controlled buttons value changes during button press. So the best idea to find out which GPIO is connected to some hardware button is to:
@@ -177,7 +175,6 @@ static const struct board_info __initdat
 :
 	&board_DV2020,
 ```
-
 6. Finish the [compile instructions](https://openwrt.org/docs/guide-developer/build-system/start) according the procedure from the make step.
 
 ### Ramips Platform
@@ -197,7 +194,6 @@ Your board identifier will be passed in the following sequence:
           ↓
  (Several userspace scripts use ramips_board_name() for board-specific setup)
 ```
-
 At a minimum, you need to make the following changes to make a basic build, all under target/linux/ramips/:
 
 - Add a new machine image in `image/Makefile`

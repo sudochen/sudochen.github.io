@@ -31,7 +31,9 @@ cnblogsMarkdown: true
 
 board.json文件为
 
+```bash
 root@Localhost:/www# cat /etc/board.json
+json
 {
      "switch": {
          "switch0": {
@@ -94,33 +96,23 @@ root@Localhost:/www# cat /etc/board.json
          }
      }
 }
-
+```
 解析脚本如下
 
+```bash
 #！/bin/sh
-
 . /lib/functions.sh
-
 . /usr/share/libubox/jshn.sh
-
 json_load “$(cat /etc/board.json)” 加载board描述文件
-
 json_select network  切换network对象
-
 json_select lan 切换到lan对象
-
 json_get_var name ifname   从lan对象中获取ifname字段值保存在name中
-
 echo “lan ifname is $name”
-
 json_select ..   退回到上级对象
-
 json_select wan 切换到wan对象
-
 json_get_var name ifname 从wan对象中获取ifname字段值保存在name中
-
 echo “wan ifname is $name”
-
+```
 脚本运行完毕后打印出
 
 lan ifname is eth0.1
@@ -129,6 +121,7 @@ wan ifname is eth0.2
 
 # 构建json
 
+```bash
 #!/bin.sh
 . /usr/share/libubox/jshn.sh
 
@@ -155,7 +148,7 @@ echo "cur = $JSON_CUR"
 json_add_int "gggg" 88888
 json_add_string "gggg" "sdfsdfsdf"
 json_dump
-
+```
 最终结果为：
 
 cur = J_T1

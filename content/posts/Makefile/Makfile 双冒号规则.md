@@ -28,13 +28,12 @@ cnblogsMarkdown: true
 make 只执行此规则定义的命令,而其它的以这个文件作为目标的双冒号规则将不会被执行。
 我们来看一个例子,在我们的 Makefile 中包含以下两个规则:
 
-``` cpp
+```cpp
 Newprog :: foo.c
     $(CC) $(CFLAGS) $< -o $@
 Newprog :: bar.c
     $(CC) $(CFLAGS) $< -o $@
 ```
-
 如果“foo.c”文件被修改,执行make以后将根据“foo.c”文件重建目标“Newprog”。
 而如果“bar.c”被修改那么“Newprog”将根据“bar.c”被重建。回想一下,如果以
 上两个规则为普通规时出现的情况是什么?(make 将会出错并提示错误信息)

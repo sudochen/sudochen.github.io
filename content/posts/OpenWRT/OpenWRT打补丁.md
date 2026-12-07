@@ -20,12 +20,15 @@ sudo apt install quilt -y
 配置quilt
 
 quilt使用前需要做一些配置，它的配置文件一般放~/.quiltrc或者/etc/quilt.quiltrc，你可以通过直接vim打开/usr/bin/quilt来一窥究竟。一般配置如下：
+
+```text
 cat > ~/.quiltrc <QUILT_DIFF_ARGS="--no-timestamps --no-index -p ab --color=auto"
 QUILT_REFRESH_ARGS="--no-timestamps --no-index -p ab"
 QUILT_SERIES_ARGS="--color=auto"
 QUILT_PATCH_OPTS="--unified"
 QUILT_DIFF_OPTS="-p"
 EDITOR="vim"
+```
 EOF
 
 如何添加一个新补丁

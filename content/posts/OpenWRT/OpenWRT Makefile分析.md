@@ -36,16 +36,14 @@ cnblogsMarkdown: true
 
 **整个Makefile有两个分支，简化如下：**
 
-``` makefile
+```makefile
 ifneq($(OPENWRT_BUILD), 1)
 override OPENWRT_BUILD=1
 ...第一个分支
 else
 ...第二个分支
 endif
-
 ```
-
 # 由于第一次没有定义OPENWRT_BUILD变量，因此走到一个分支去，当从第一个分支再次执行Make时，由于OPENWRT_BUILD已经定义，因此会走到第二个分支
 # 主Makefile
 # Makefile for OpenWrt
@@ -56,6 +54,7 @@ endif
 # See /LICENSE for more information.
 #
 
+```makefile
 TOPDIR:=${CURDIR}
 LC_ALL:=C
 LANG:=C
@@ -64,8 +63,7 @@ export TOPDIR LC_ALL LANG
 
 empty:=
 space:= $(empty) $(empty)
-
-```makefile
+makefile
 ifneq($(OPENWRT_BUILD), 1)
 override OPENWRT_BUILD=1
 ...第一个分支
@@ -285,8 +283,9 @@ world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-
 .PHONY: clean dirclean prereq prepare world package/symlinks package/symlinks-install package/symlinks-clean
 
 endif
-```
+```makefile
 
 **本文原创，转载请注明出处 ！**
 
 </div>
+```

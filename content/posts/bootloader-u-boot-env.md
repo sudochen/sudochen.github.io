@@ -15,5 +15,4 @@ printenv
 saveenv
 env default -a
 ```
-
 修改环境变量后记得 `saveenv`，断电才不会丢失。

@@ -185,21 +185,20 @@ build time:FjXc
 
 ```text
 0: legacy 11b/g mixed
- 1: legacy 11B only
- 2: legacy 11A only
- 3: legacy 11a/b/g mixed
- 4: legacy 11G only
- 5: 11ABGN mixed
- 6: 11N only
- 7: 11GN mixed
- 8: 11AN mixed
- 9: 11BGN mixed
- 10: 11AGN mixed
- 11: 11N only in 5G band only
- 14: 11A/AN/AC mixed 5G band only(Only 11AC chipset support)
- 15: 11 AN/AC mixed 5G band only(Only 11AC chipset support)
+1: legacy 11B only
+2: legacy 11A only
+3: legacy 11a/b/g mixed
+4: legacy 11G only
+5: 11ABGN mixed
+6: 11N only
+7: 11GN mixed
+8: 11AN mixed
+9: 11BGN mixed
+10: 11AGN mixed
+11: 11N only in 5G band only
+14: 11A/AN/AC mixed 5G band only(Only 11AC chipset support)
+15: 11 AN/AC mixed 5G band only(Only 11AC chipset support)
 ```
-
 3.1.11 设置固定TX模式为CCK或者OFDM
 
 值：iwpriv ra0 set FixedTxMode=CCK
@@ -628,10 +627,9 @@ iwpriv ra0 set mnt_sta0=F8:9A:78:BC:12:98
 
 ```text
 PER最好 < 5%，PER太高会降rate
- Tx retry count = 20, PER=1.8%
- Rx with CRC = 54, PER=10.1%
+Tx retry count = 20, PER=1.8%
+Rx with CRC = 54, PER=10.1%
 ```
-
 3.2.3 无线吞吐量问题
 
 1、 HW RF Check
@@ -647,7 +645,6 @@ iwpriv ra0/rai0 e2p 确认eeprom 值是否异常（请硬件工程师确认）
          5G如果为插卡方式，则EfuseBufferMode=0
          5G如果为on-board，则EfuseBufferMode=1
 ```
-
 2、RSSI (iwpriv ra0 show stainfo)
 
     范围要在-30 > RSSI > -50，太强（>-30）会有Maximum input 问题
@@ -660,10 +657,9 @@ iwpriv ra0/rai0 e2p 确认eeprom 值是否异常（请硬件工程师确认）
 
 ```text
 PER最好 < 5%，PER太高会降rate
- Tx retry count = 20, PER=1.8%
- Rx with CRC = 54, PER=10.1%
+Tx retry count = 20, PER=1.8%
+Rx with CRC = 54, PER=10.1%
 ```
-
 4、检查每秒发包数量
 
     while true;do iwpriv ra0/rai0 set ResetCounter=1;sleep 1;iwpriv ra0/rai0 stat;done
@@ -673,10 +669,9 @@ PER最好 < 5%，PER太高会降rate
 
 ```text
 查看Data Rate是否为高Rate: 11n MCS15（2x2 300Mbps, 1x1 144Mbps）;11ac MCS9（866Mbps）
- 如果MCS有降，尝试Fixed Rate（profile设置MCS=15）看是否稳定
- 选择几个固定rate，测试performance，并抓sniffer
+如果MCS有降，尝试Fixed Rate（profile设置MCS=15）看是否稳定
+选择几个固定rate，测试performance，并抓sniffer
 ```
-
 6、检查False CCA是否异常
 
     while true;do iwpriv ra0/rai0 set ResetCounter=1;sleep 1;iwpriv ra0/rai0 stat;done
@@ -736,28 +731,26 @@ PER最好 < 5%，PER太高会降rate
      注意1：统计过程中会有打印信息，但只分析echo stop > /proc/tc3162/diag后的信息
      注意2：为保证统计准确性，待打流结束10秒后再echo stop > /proc/tc3162/diag
 ```
-
 14、检查平台的4k buffer limit的问题 cat /proc/net/skbmgr_info查看是否alloc fail的情况
 
 ```text
 Dump信息如下所示，wifi吃的是skb_4k，因此需要观察红色部分
- skbmgr_limit = 4096
- skbmgr_max_alloc_no = 791
- skbmgr_alloc_fail = 0
- skbmgr_alloc_no = 767
- skbmgr_max_list_len = 4
- skbmgr_4k_limit = 1024
- skbmgr_4k_max_alloc_no = 129
- skbmgr_4k_alloc_fail = 0
- skbmgr_4k_alloc_no = 128
- skbmgr_4k_max_list_len = 0
- skbmgr_queue_len CPU0 = 1
- skbmgr_4k_queue_len CPU0 = 1
- 增加SKB buffer命令：
- echo xxxx > /proc/net/skbmgr_4K_limit
- echo xxxx > /proc/net/skbmgr_driver_max_skb
+skbmgr_limit = 4096
+skbmgr_max_alloc_no = 791
+skbmgr_alloc_fail = 0
+skbmgr_alloc_no = 767
+skbmgr_max_list_len = 4
+skbmgr_4k_limit = 1024
+skbmgr_4k_max_alloc_no = 129
+skbmgr_4k_alloc_fail = 0
+skbmgr_4k_alloc_no = 128
+skbmgr_4k_max_list_len = 0
+skbmgr_queue_len CPU0 = 1
+skbmgr_4k_queue_len CPU0 = 1
+增加SKB buffer命令：
+echo xxxx > /proc/net/skbmgr_4K_limit
+echo xxxx > /proc/net/skbmgr_driver_max_skb
 ```
-
 15、查看是否所有流都已经成功加速
 
     hw_nat –g（只在AP有数据流量时（e.g. 测试throughput）才能学习硬加速规则）

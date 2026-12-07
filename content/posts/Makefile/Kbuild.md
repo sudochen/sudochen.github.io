@@ -13,23 +13,14 @@ Linux内核是一种单体内核，但是通过动态加载模块的方式，使
 
 ```makefile
 ifneq ($(KERNELRELEASE),)
-
 obj-m:=hello.o
-
 else
-
 KERNELDIR:=/lib/modules/$(shell uname -r)/build
-
 PWD:=$(shell pwd)
-
 default:
-
-$(MAKE) -C $(KERNELDIR) M=$(PWD) modules
-
+	$(MAKE) -C $(KERNELDIR) M=$(PWD) modules
 clean:
-
-rm -rf *.o *.mod.c *.mod.o *.ko
-
+	rm -rf *.o *.mod.c *.mod.o *.ko
 endif
 ```
 当我们写完一个hello模块，只要使用以上的makefile。然后make一下就行。

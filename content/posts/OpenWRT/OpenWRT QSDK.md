@@ -29,5 +29,4 @@ qsdk           OpenWRT源码
 skales         存放一些开源工具和自由工具，make-arm,package等
 tools          一些配置和（xml）和相关工具
 ```
-
 执行完毕后根据高通的手册进行文件拷贝和编译，首次编译需要时间较长，在双核2.9GHz的CPU上编译5个小时。

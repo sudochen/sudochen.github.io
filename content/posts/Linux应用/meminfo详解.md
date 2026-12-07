@@ -25,7 +25,7 @@ cnblogsMarkdown: true
 # 1、通过 cat /proc/meminfo查看
 
 ```text
-[root@localhost ~]# cat /proc/meminfo 
+[root@localhost ~]# cat /proc/meminfo
 MemTotal:       32656556 kB        // 可供系统支配的内存 （即物理内存减去一些预留位和内核的二进制代码大小）
 MemFree:        13060828 kB        // LowFree与HighFree的总和，系统中未使用的内存
 MemAvailable:   27306600 kB        // 应用程序可用内存，MemAvailable≈MemFree+Buffers+Cached，它与MemFree的关键区别点在于，MemFree是说的系统层面，MemAvailable是说的应用程序层面
@@ -73,7 +73,6 @@ DirectMap4k:      320240 kB        // 映射TLB为4kB的内存数量
 DirectMap2M:     7972864 kB        // 映射TLB为2M的内存数量
 DirectMap1G:    27262976 kB        // 映射TLB为1G的内存数量
 ```
-
 **buffers和cached解析**
 
 - 缓存（cached）：缓存区，高速缓存，是位于CPU与主内存间的一种容量较小但速度很高的存储器。是把读取过的数据保存起来，重新读取时若缓存中存在就不会重新去读硬盘了。其中的数据会根据读取频率进行排序，把最频繁读取的内容放在最容易找到的位置，把不再读的内容不断往后排。
@@ -114,7 +113,6 @@ Swap:          1.0G          0B        1.0G
     // 2. used表示已经使用的交换空间容量
     // 3. free表示可用的交换空间容量
 ```
-
 # 3、查看虚拟内存使用状态：vmstat [option]
 
 > 命令：
@@ -155,7 +153,6 @@ Swap:          1.0G          0B        1.0G
 // 清理pagecache、dentries和inodes
 [root@backup ~]# echo 3 > /proc/sys/vm/drop_caches     或者 # sysctl -w vm.drop_caches=3
 ```
-
 此时如果在执行这些操作时正在写数据，那么这些数据在写入磁盘之前就会从文件缓存中清除。
 解决这个问题，可以通过编辑`/proc/sys/vm/vfs_cache_pressure`这个文件的默认值来实现。
 `/proc/sys/vm/vfs_cache_pressure`文件，告诉内核，当清理`inoe/dentry`缓存时应该用什么样的优先级。默认值100，用于控制回收cache频率，值越小则越倾向于保留cache，0表示从不回收cache容易导致out-of-memory
