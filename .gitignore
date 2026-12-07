@@ -3,6 +3,9 @@
 /resources/
 .hugo_build.lock
 
+# Local import / backups (cnblogs db, etc.)
+/import/
+
 # OS / editor
 .DS_Store
 Thumbs.db

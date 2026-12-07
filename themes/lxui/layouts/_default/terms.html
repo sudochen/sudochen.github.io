@@ -1,8 +1,15 @@
 {{ define "main" }}
-<div class="page-head"><h1>{{ .Title }}</h1></div>
-<ul class="title-list">
-  {{ range .Data.Terms.ByCount }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>
-  {{ end }}
-</ul>
+<div class="Box">
+  <div class="Box-header">
+    <h2 class="Box-title">{{ .Title }}</h2>
+  </div>
+  <ul class="title-list">
+    {{ range .Data.Terms.ByCount }}
+    <li>
+      <a class="title-list-link" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      <span class="Counter">{{ .Count }}</span>
+    </li>
+    {{ end }}
+  </ul>
+</div>
 {{ end }}

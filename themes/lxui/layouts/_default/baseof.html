@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   {{ with resources.Get "css/main.css" | minify }}
@@ -14,40 +15,40 @@
 </head>
 <body>
   <div id="app">
-    <div class="topbar">
-      <div class="topbar-left">
-        <div class="logo">
-          <a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a>
-        </div>
-        {{ with .Site.Params.subtitle }}
-        <div class="topbar-sub">{{ . }}</div>
+    <nav class="UnderlineNav">
+      <div class="UnderlineNav-inner container-xl">
+        <a class="UnderlineNav-item{{ if .IsHome }} selected{{ end }}" href="{{ "/" | relURL }}">文章</a>
+        <a class="UnderlineNav-item{{ if eq .Type "categories" }} selected{{ end }}" href="{{ "/categories/" | relURL }}">分类</a>
+        <a class="UnderlineNav-item{{ if eq .Type "tags" }} selected{{ end }}" href="{{ "/tags/" | relURL }}">标签</a>
+        <a class="UnderlineNav-item{{ if eq .Title "关于" }} selected{{ end }}" href="{{ "/about/" | relURL }}">关于</a>
+        {{ with .Site.Params.github }}
+        <a class="UnderlineNav-item" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
         {{ end }}
+        <div class="nav-search">
+          <input
+            id="site-search-input"
+            type="search"
+            placeholder="搜索文章…"
+            autocomplete="off"
+            data-index="{{ "index.json" | relURL }}"
+          >
+          <div id="site-search-results" class="search-results" hidden></div>
+        </div>
       </div>
-      <div class="topbar-search">
-        <input
-          id="site-search-input"
-          type="search"
-          placeholder="搜索文章"
-          autocomplete="off"
-          data-index="{{ "index.json" | relURL }}"
-        >
-        <div id="site-search-results" class="search-results" hidden></div>
-      </div>
-    </div>
+    </nav>
 
-    <div class="layout-body">
-      <aside class="sidebar">
-        {{ partial "sidebar.html" . }}
-      </aside>
+    <div class="page container-xl">
       <main class="content">
         {{ block "main" . }}{{ end }}
       </main>
     </div>
 
     <footer class="site-footer">
-      © {{ now.Format "2006" }}
-      <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
-      · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+      <div class="container-xl">
+        © {{ now.Format "2006" }}
+        <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
+        · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+      </div>
     </footer>
   </div>
   <script src="{{ "js/search.js" | relURL }}" defer></script>

@@ -26,8 +26,10 @@ summaryLength = 120
   [markup.goldmark.renderer]
     unsafe = true
   [markup.highlight]
-    style = "native"
+    style = "github"
     noClasses = false
+    lineNos = false
+    tabWidth = 4
 
 [taxonomies]
   category = "categories"
