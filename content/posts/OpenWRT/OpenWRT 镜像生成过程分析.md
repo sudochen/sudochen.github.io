@@ -13,8 +13,93 @@ cnblogsMarkdown: true
 
 根据前面的分析，我们知道系统最终调用了make -C target/linux compile/install等进行编译，我们接着分析target的生成过程，在target/linux的Makefile只有一句话如下：
 
-``` makefile
+```makefile
 #
+# Copyright (C) 2006-2007 OpenWrt.org
+#
+```
+
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/target.mk
+
+export TARGET_BUILD=1
+
+prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
+    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
+
+在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
+
+#
+# Copyright (C) 2008-2011 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+
+ARCH:=mips
+BOARD:=ar71xx
+BOARDNAME:=Atheros AR7xxx/AR9xxx
+FEATURES:=mips16
+CPU_TYPE=34kc
+SUBTARGETS:=generic nand mikrotik
+
+KERNEL_PATCHVER:=3.18
+
+include $(INCLUDE_DIR)/target.mk
+
+DEFAULT_PACKAGES += \
+    kmod-gpio-button-hotplug swconfig \
+    kmod-ath9k wpad-mini uboot-envtools
+
+$(eval $(call BuildTarget)
+BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
+```
+# Copyright (C) 2006-2007 OpenWrt.org
+#
+```
+
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+include $(INCLUDE_DIR)/target.mk
+
+export TARGET_BUILD=1
+
+prereq clean download prepare compile install menuconfig nconfig oldconfig update refresh: FORCE
+    @+$(NO_TRACE_MAKE) -C $(BOARD) $@
+
+在此处我们使用atheros的PB44参考设计进行分析，BOARD为ar71x，我们可以看到这个Makefile直接进入到切换到BOARD执行，ar71xx的Makefile为：
+
+#
+# Copyright (C) 2008-2011 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+include $(TOPDIR)/rules.mk
+
+ARCH:=mips
+BOARD:=ar71xx
+BOARDNAME:=Atheros AR7xxx/AR9xxx
+FEATURES:=mips16
+CPU_TYPE=34kc
+SUBTARGETS:=generic nand mikrotik
+
+KERNEL_PATCHVER:=3.18
+
+include $(INCLUDE_DIR)/target.mk
+
+DEFAULT_PACKAGES += \
+    kmod-gpio-button-hotplug swconfig \
+    kmod-ath9k wpad-mini uboot-envtools
+
+$(eval $(call BuildTarget)
+BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
 # Copyright (C) 2006-2007 OpenWrt.org
 #
 # This is free software, licensed under the GNU General Public License v2.
@@ -55,8 +140,14 @@ DEFAULT_PACKAGES +=
 
 $(eval $(call BuildTarget)
 BuildTarget定义在target.mk，我们将其展开才能看到具体的目标是怎么执行
+```makefile
+include $(INCLUDE_DIR)/kernel.mk
+ifeq ($(TARGET_BUILD),1)
+  include $(INCLUDE_DIR)/kernel-build.mk
+  BuildTarget?=$(BuildKernel)
+endif
+TARGET_BULID在target/linux已经传递进来了，我们可以看到其调用的是BuildKernel,仅需跟踪
 ```
-
 # BuildTarget
 
 BuildTarget定义在TOPDIR/include/target.mk中
@@ -247,6 +338,8 @@ endef
 如下：
 $(eval $(call SingleProfile,PB4X,64k,PB44,pb44,PB44,ttyS0,115200))
 通过一下方式展开，我们以PB44位例
+```
+
 # $(1)      : name of image build method to be used, e.g., TPLINK-LZMA, AthLzma.
 # $(2)      : name of the build template to be used, e.g. 64k, 64kraw, 128k, etc.
 # $(3)      : name of the profile to be defined.
@@ -257,7 +350,130 @@ $(eval $(call SingleProfile,PB4X,64k,PB44,pb44,PB44,ttyS0,115200))
 define SingleProfile
   # $(1): action name, e.g. loader, buildkernel, squashfs, etc.
   define Image/Build/Profile/$(3)
-    $$(call Image/Build/Template/$(2)/$$(1),$(1),$(4),$$(call mkcmdline,$(5),$(6),$(7)),$(8),$(9),$(10),$(11),$(12),$(13),$(14))
+
+```makefile
+define BuildImage
+
+  download:
+  prepare:
+  compile:
+  clean:
+  image_prepare:
+
+  ifeq ($(IB),)
+    .PHONY: download prepare compile clean image_prepare mkfs_prepare kernel_prepare install
+    compile:
+        $(call Build/Compile)
+
+    clean:
+        $(call Build/Clean)
+
+    image_prepare: compile
+        mkdir -p $(KDIR)/tmp
+        $(call Image/Prepare)
+  else
+    image_prepare:
+        mkdir -p $(KDIR)/tmp
+  endif
+
+  mkfs_prepare: image_prepare
+    $(call Image/mkfs/prepare)
+
+  kernel_prepare: mkfs_prepare
+    $(call Image/BuildKernel)
+    $(if $(CONFIG_TARGET_ROOTFS_INITRAMFS),$(if $(IB),,$(call Image/BuildKernel/Initramfs)))
+    $(call Image/InstallKernel)
+    $(foreach device,$(TARGET_DEVICES),$(call Device,$(device)))
+    $(foreach fs,$(TARGET_FILESYSTEMS) $(fs-subtypes-y),$(call BuildImage/mkfs,$(fs)))
+
+  $$(sort $$(_KERNEL_IMAGES)):
+    @touch $$@
+
+  install: kernel_prepare
+    $(foreach fs,$(TARGET_FILESYSTEMS),
+        $(call Image/Build,$(fs))
+    )
+    $(call Image/mkfs/ubifs_fit,-ipq40xx)
+    $(call Image/mkfs/ubifs_fit,-ipq806x)
+    $(call Image/mkfs/ubifs)
+    $(call Image/Checksum,md5sum --binary,md5sums)
+    $(call Image/Checksum,openssl dgst -sha256,sha256sums)
+
+endef
+
+我们再次回到target/linux/ar71xx/image/目录下发现compile目标为空什么都不做，那么我们接着分析install方法，install方法依赖kernel_prepare
+define Image/BuildKernel
+    cp $(KDIR)/vmlinux.elf $(VMLINUX).elf
+    cp $(KDIR)/vmlinux $(VMLINUX).bin
+    dd if=$(KDIR)/vmlinux.bin.lzma of=$(VMLINUX).lzma bs=65536 conv=sync
+    dd if=$(KDIR)/vmlinux.bin.gz of=$(VMLINUX).gz bs=65536 conv=sync
+    $(call MkuImage,gzip,,$(KDIR)/vmlinux.bin.gz,$(UIMAGE)-gzip.bin)
+    $(call MkuImage,lzma,,$(KDIR)/vmlinux.bin.lzma,$(UIMAGE)-lzma.bin)
+    cp $(KDIR)/loader-generic.elf $(VMLINUX)-lzma.elf
+    -mkdir -p $(KDIR_TMP)
+    $(call Image/Build/Profile/$(IMAGE_PROFILE),buildkernel)
+展开$(call Image/Build/Template/64k/buildkernel, PB4x, pb44, $(call mkcmdline, ...))
+展开$(call Image/Build/PB4x/buildkernel,,$(2),$(3),$(4),$(5),$(6),$(7),$(8),$(9),$(10))
+在文件中定义如下：Image/Build/PB4X/buildkernel=$(call PatchKernelLzma,$(2),$(3))
+如要给景象打上CMDLINE的参数，并且压缩，到此内核准备好了并且大小已经以64K对其
+endef
+
+下面是Image/Build/Profile的详细分析
+通过SingleProfile展开得到，
+如下：
+$(eval $(call SingleProfile,PB4X,64k,PB44,pb44,PB44,ttyS0,115200))
+通过一下方式展开，我们以PB44位例
+# $(1)      : name of image build method to be used, e.g., TPLINK-LZMA, AthLzma.
+# $(2)      : name of the build template to be used, e.g. 64k, 64kraw, 128k, etc.
+# $(3)      : name of the profile to be defined.
+# $(4)      : board name.
+# $(5)~$(7) : arguments for $(mkcmdline)
+#       board=$(1) console=$(2),$(3)
+# $(8)~$(14): extra arguments.
+define SingleProfile
+  # $(1): action name, e.g. loader, buildkernel, squashfs, etc.
+  define Image/Build/Profile/$(3)
+    $$(call Image/Build/Template/$(2)/$$(1),$(1),$(4),$$(call mkcmdline,$(5),$(6),$(7)),$(8),$(9),$(10),$(11),$(12),$(13),$(14))
+  endef
+  SINGLE_PROFILES += $(3)
+endef
+得到
+define Image/Build/Profile/PB44
+　　$(call Image/Build/Template/64k/$(1),PB4x, pb44, $(call mkcmdline, ...))
+endef
+
+$(call Image/Build/Template)通过如下宏生成
+# $(1): template name to be defined.
+# $(2): squashfs suffix to be used.
+# $(3): jffs2 suffix to be used.
+define BuildTemplate
+  # $(1)     : name of build method.
+  # $(2)     : board name.
+  # $(3)     : kernel command line.
+  # $(4)~$(8): extra arguments.
+  define Image/Build/Template/$(1)/initramfs
+    $$(call Image/Build/$$(1)/initramfs,initramfs,$$(2),$$(3),$$(4),$$(5),$$(6),$$(7),$$(8),$$(9),$$(10))
+  endef
+  define Image/Build/Template/$(1)/loader
+    $$(call Image/Build/$$(1)/loader,$$(2),$$(3),$$(4),$$(5),$$(6),$$(7),$$(8),$$(9),$$(10))
+  endef
+  define Image/Build/Template/$(1)/buildkernel
+    $$(call Image/Build/$$(1)/buildkernel,,$$(2),$$(3),$$(4),$$(5),$$(6),$$(7),$$(8),$$(9),$$(10))
+  endef
+  define Image/Build/Template/$(1)/squashfs
+    $$(call Image/Build/$$(1),squashfs$(2),$$(2),$$(3),$$(4),$$(5),$$(6),$$(7),$$(8),$$(9),$$(10))
+  endef
+  $(if $(3),$(foreach bs,$(3),$(eval $(call Jffs2Template,$(1),$(bs)))))
+endef
+将如下展开
+$(eval $(call BuildTemplate,64k,-64k,64k))
+得到
+define Image/Build/Template/64/buildkernel
+   $$(call Image/Build/$(1)/buildkernel,,$(2),$(3),$(4),$(5),$(6),$(7),$(8),$(9),$(10))
+endef
+SINGLE_PROFILES += PB44
+未完待续。。。
+```
   endef
   SINGLE_PROFILES += $(3)
 endef

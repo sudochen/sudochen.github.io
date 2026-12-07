@@ -74,13 +74,18 @@ Enable the new `masq6` option in your firewall on your upstream zone.
 
 Since masquerading is enabled, disable the redundant firewall rule “Allow-ICMPv6-Forward”.
 
-    uci set $(uci show firewall | sed -n -e "/\.name='Allow-ICMPv6-Forward'$/s//.enabled='0'/p" | sed -n -e "1p")
+```bash
+uci set $(uci show firewall | sed -n -e "/\.name='Allow-ICMPv6-Forward'$/s//.enabled='0'/p" | sed -n -e "1p")
+uci commit firewall
+```
     uci commit firewall
 
 Save the NAT6 firewall script.
 
 ```bash
 cat << "EOF" > /etc/firewall.nat6
+```
+
 # Masquerading nat6 firewall script
 #
 # Then you can configure in /etc/config/firewall per zone, ala where you have:
@@ -110,11 +115,14 @@ get_ula_prefix() {
 }
 
 validate_ula_prefix() {
-    local ula_prefix="$1"
-    if [ $(echo "$ula_prefix" | grep -c -E "^([0-9a-fA-F]{4}):([0-9a-fA-F]{0,4}):") -ne 1 ] ; then
-        log "Fatal error: IPv6 ULA ula_prefix=\"$ula_prefix\" seems invalid. Please verify that a ula_prefix is set and valid."
-        return 1
-    fi
+
+```text
+local ula_prefix="$1"
+if [ $(echo "$ula_prefix" | grep -c -E "^([0-9a-fA-F]{4}):([0-9a-fA-F]{0,4}):") -ne 1 ] ; then
+    log "Fatal error: IPv6 ULA ula_prefix=\"$ula_prefix\" seems invalid. Please verify that a ula_prefix is set and valid."
+    return 1
+fi
+```
 }
 
 ip6t() {
@@ -134,84 +142,90 @@ nat6_init() {
 }
 
 masq6_network() {
-    # $config contains the ID of the current section
-    local network_name="$1"
 
-    local device
-    network_get_device device "$network_name" || return 0
+```bash
+# $config contains the ID of the current section
+local network_name="$1"
 
-    local done_net_dev
-    for done_net_dev in $DONE_NETWORK_DEVICES; do
-        if [ "$done_net_dev" = "$device" ]; then
-            log "Already configured device=\"$device\", so leaving as is."
-            return 0
-        fi
-    done
+local device
+network_get_device device "$network_name" || return 0
 
-    log "Found device=\"$device\" for network_name=\"$network_name\"."
-
-    if [ $zone_masq6_privacy -eq 1 ]; then
-        log "Enabling IPv6 temporary addresses for device=\"$device\"."
-
-        log "Accepting router advertisements on $device even if forwarding is enabled (required for temporary addresses)"
-        echo 2 > "/proc/sys/net/ipv6/conf/$device/accept_ra"
-          || log "Error: Failed to change router advertisements accept policy on $device (required for temporary addresses)"
-
-        log "Using temporary addresses for outgoing connections on interface $device"
-        echo 2 > "/proc/sys/net/ipv6/conf/$device/use_tempaddr"
-          || log "Error: Failed to enable temporary addresses for outgoing connections on interface $device"
+local done_net_dev
+for done_net_dev in $DONE_NETWORK_DEVICES; do
+    if [ "$done_net_dev" = "$device" ]; then
+        log "Already configured device=\"$device\", so leaving as is."
+        return 0
     fi
+done
 
-    append DONE_NETWORK_DEVICES "$device"
+log "Found device=\"$device\" for network_name=\"$network_name\"."
+
+if [ $zone_masq6_privacy -eq 1 ]; then
+    log "Enabling IPv6 temporary addresses for device=\"$device\"."
+
+    log "Accepting router advertisements on $device even if forwarding is enabled (required for temporary addresses)"
+    echo 2 > "/proc/sys/net/ipv6/conf/$device/accept_ra"
+      || log "Error: Failed to change router advertisements accept policy on $device (required for temporary addresses)"
+
+    log "Using temporary addresses for outgoing connections on interface $device"
+    echo 2 > "/proc/sys/net/ipv6/conf/$device/use_tempaddr"
+      || log "Error: Failed to enable temporary addresses for outgoing connections on interface $device"
+fi
+
+append DONE_NETWORK_DEVICES "$device"
+```
 }
 
 handle_zone() {
-    # $config contains the ID of the current section
-    local config="$1"
 
-    local zone_name
-    config_get zone_name "$config" name
+```bash
+# $config contains the ID of the current section
+local config="$1"
 
-    # Enable masquerading via NAT6
-    local zone_masq6
-    config_get_bool zone_masq6 "$config" masq6 0
+local zone_name
+config_get zone_name "$config" name
 
-    log "Firewall config=\"$config\" zone=\"$zone_name\" zone_masq6=\"$zone_masq6\"."
+# Enable masquerading via NAT6
+local zone_masq6
+config_get_bool zone_masq6 "$config" masq6 0
 
-    if [ $zone_masq6 -eq 0 ]; then
-        return 0
-    fi
+log "Firewall config=\"$config\" zone=\"$zone_name\" zone_masq6=\"$zone_masq6\"."
 
-    # IPv6 privacy extensions: Use temporary addrs for outgoing connections?
-    local zone_masq6_privacy
-    config_get_bool zone_masq6_privacy "$config" masq6_privacy 1
+if [ $zone_masq6 -eq 0 ]; then
+    return 0
+fi
 
-    log "Found firewall zone_name=\"$zone_name\" with zone_masq6=\"$zone_masq6\" zone_masq6_privacy=\"$zone_masq6_privacy\"."
+# IPv6 privacy extensions: Use temporary addrs for outgoing connections?
+local zone_masq6_privacy
+config_get_bool zone_masq6_privacy "$config" masq6_privacy 1
 
-    log "Setting up masquerading nat6 for zone_name=\"$zone_name\" with zone_masq6_privacy=\"$zone_masq6_privacy\""
+log "Found firewall zone_name=\"$zone_name\" with zone_masq6=\"$zone_masq6\" zone_masq6_privacy=\"$zone_masq6_privacy\"."
 
-    local ula_prefix=$(get_ula_prefix)
-    validate_ula_prefix "$ula_prefix" || return 1
+log "Setting up masquerading nat6 for zone_name=\"$zone_name\" with zone_masq6_privacy=\"$zone_masq6_privacy\""
 
-    local postrouting_chain="zone_${zone_name}_postrouting"
-    log "Ensuring ip6tables chain=\"$postrouting_chain\" contains our MASQUERADE."
-    ip6t_add "$postrouting_chain" -t nat
-        -m comment --comment "!fw3" -j MASQUERADE
+local ula_prefix=$(get_ula_prefix)
+validate_ula_prefix "$ula_prefix" || return 1
 
-    local input_chain="zone_${zone_name}_input"
-    log "Ensuring ip6tables chain=\"$input_chain\" contains our permissive DNAT rule."
-    ip6t_add "$input_chain" -t filter -m conntrack --ctstate DNAT
-        -m comment --comment "!fw3: Accept port forwards" -j ACCEPT
+local postrouting_chain="zone_${zone_name}_postrouting"
+log "Ensuring ip6tables chain=\"$postrouting_chain\" contains our MASQUERADE."
+ip6t_add "$postrouting_chain" -t nat
+    -m comment --comment "!fw3" -j MASQUERADE
 
-    local forward_chain="zone_${zone_name}_forward"
-    log "Ensuring ip6tables chain=\"$forward_chain\" contains our permissive DNAT rule."
-    ip6t_add "$forward_chain" -t filter -m conntrack --ctstate DNAT
-        -m comment --comment "!fw3: Accept port forwards" -j ACCEPT
+local input_chain="zone_${zone_name}_input"
+log "Ensuring ip6tables chain=\"$input_chain\" contains our permissive DNAT rule."
+ip6t_add "$input_chain" -t filter -m conntrack --ctstate DNAT
+    -m comment --comment "!fw3: Accept port forwards" -j ACCEPT
 
-    local DONE_NETWORK_DEVICES=""
-    config_list_foreach "$config" network masq6_network
+local forward_chain="zone_${zone_name}_forward"
+log "Ensuring ip6tables chain=\"$forward_chain\" contains our permissive DNAT rule."
+ip6t_add "$forward_chain" -t filter -m conntrack --ctstate DNAT
+    -m comment --comment "!fw3: Accept port forwards" -j ACCEPT
 
-    log "Done setting up nat6 for zone=\"$zone_name\" on devices: $DONE_NETWORK_DEVICES"
+local DONE_NETWORK_DEVICES=""
+config_list_foreach "$config" network masq6_network
+
+log "Done setting up nat6 for zone=\"$zone_name\" on devices: $DONE_NETWORK_DEVICES"
+```
 }
 
 main() {
@@ -222,7 +236,7 @@ main() {
 
 main "$@"
 EOF
-```
+```bash
 
 Include the NAT6 firewall script in the configuration.
 
@@ -243,7 +257,8 @@ Configuration is done per firewall zone, just like standard masquerading.
 
 This provides two configurables in UCI's firewall zone section:
 
-```text
+```
+
 # /etc/config/firewall
 config zone
         option name 'wan'
@@ -255,6 +270,8 @@ config zone
 If `masq6_privacy` is set to `1` (default is `0` aka off), then outgoing IPv6 connections will use temporary addresses that change dynamically. This supposedly makes it harder to track users and surf behavior.
 
 If you prefer to use static addresses (at least as long your ISP assigned prefix doesn't change), leave it at the default of `0`.
+
+```
 
 ## Troubleshooting
 
@@ -293,6 +310,9 @@ Make sure DHCPv6 uses the following settings (on an unmodified OpenWrt installat
 You can check this by running the following command:
 
 ```bash
+opkg update
+opkg install kmod-ipt-nat6
+```
 # uci show dhcp.lan
 ...
 dhcp.lan.dhcpv6='server'
@@ -301,6 +321,8 @@ dhcp.lan.ra_management='1'
 ```
 
 If the output is different, you are not using the defaults and you should set these options to the ones shown above. If there is an additional line starting with `dhcp.lan.ndp`, the NDP-Proxy is enabled and should be disabled. Setups with “DHCPv6-Service” disabled have been reported working as well by some users. However, if “DHCPv6-Service” is disabled, some clients (e.g. Android devices) will prefer IPv4 over IPv6. Therefore, enabling the “DHCPv6-Service” server mode is recommended.
+
+```
 
 ### ULA prefix
 

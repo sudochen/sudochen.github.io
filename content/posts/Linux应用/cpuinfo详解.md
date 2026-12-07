@@ -25,12 +25,12 @@ cnblogsMarkdown: true
 # 1、通过 cat /proc/cpuinfo查看
 
 ```text
-[root@root ~]# cat /proc/cpuinfo 
+[root@root ~]# cat /proc/cpuinfo
 processor       : 0                 // 逻辑处理器的唯一标识符
 vendor_id       : GenuineIntel      // CPU制造商，GenuineIntel表示是英特尔处理器
 cpu family      : 6                 // CPU产品系列代号
 model           : 79                // 表明CPU属于其系列中的哪一代号
-model name      : Intel(R) Xeon(R) CPU E5-2682 v4 @ 2.50GHz    // CPU属于的名字、编号、主频
+model name      : Intel(R) Xeon(R) CPU E5-2682 v4@2.50GHz    // CPU属于的名字、编号、主频
 stepping        : 1                 // 步进编号，用来标识处理器的设计或制作版本，有助于控制和跟踪处理器的更改
 microcode       : 0x1               // CPU微代码
 cpu MHz         : 2494.220          // CPU的实际试用主频
@@ -45,9 +45,13 @@ fpu             : yes               // 是否具有浮点运算单元
 fpu_exception   : yes               // 是否支持浮点计算异常
 cpuid level     : 13                // 执行cpuid指令前，eax寄存器中的值，不同cpuid指令会返回不同内容
 wp              : yes               // 表明当前CPU是否在内核态支持对用户空间的写保护（Write Protection）
-```
-
-```text
+flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl eagerfpu pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt spec_ctrl intel_stibp
+bogomips        : 4988.44           // 在系统内核启动时粗略测算的CPU速度
+clflush size    : 64                // 每次刷新缓存的大小单位
+cache_alignment : 64                // 缓存地址对齐单位
+address sizes   : 46 bits physical, 48 bits virtual // 可访问地址空间位数
+power management:                   // 电源管理相关
+text
 [root@root ~]# cat /proc/cpuinfo
 processor       : 0                 // 逻辑处理器的唯一标识符
 vendor_id       : GenuineIntel      // CPU制造商，GenuineIntel表示是英特尔处理器
@@ -74,8 +78,7 @@ clflush size    : 64                // 每次刷新缓存的大小单位
 cache_alignment : 64                // 缓存地址对齐单位
 address sizes   : 46 bits physical, 48 bits virtual // 可访问地址空间位数
 power management:                   // 电源管理相关
-```
-```text
+text
 bogomips        : 4988.44           // 在系统内核启动时粗略测算的CPU速度
 clflush size    : 64                // 每次刷新缓存的大小单位
 cache_alignment : 64                // 缓存地址对齐单位

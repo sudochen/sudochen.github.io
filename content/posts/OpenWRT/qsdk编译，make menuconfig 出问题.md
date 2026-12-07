@@ -16,10 +16,22 @@ cnblogsMarkdown: true
 发布于 2018-05-17
 
 ```bash
-hades @hades :~/repo/qsdk $ make menuconfing Collecting package info:
-done make[ 2]: Entering directory '/home/hades/repo/qsdk/scripts/config' zconf.tab. o: In function `zconflex': zconf.tab.c:(.text+0x22f5): undefined reference to `kconf_id_lookup ' zconf.tab.c:(.text+0x2447): undefined reference to `kconf_id_lookup' collect2: error: ld returned 1 exit status : recipe for target 'conf' failed make[ 2]: *** [conf] Error 1 make[ 2]: Leaving directory '/home/hades/repo/qsdk/scripts/config' /home/hades/repo/qsdk/ include/toplevel. mk: 80: recipe for target 'scripts/config/conf' failed make[ 1]: *** [scripts/config/conf] Error 2 /home/hades/repo/qsdk/ include/toplevel. mk: 146: recipe for target 'menuconfing' failed make: *** [menuconfing] Error 2 hades @hades :~/repo/qsdk $
+hades@hades:~/repo/qsdk$ make menuconfing
+Collecting package info: done
+make[2]: Entering directory '/home/hades/repo/qsdk/scripts/config'
+zconf.tab.o: In function `zconflex':
+zconf.tab.c:(.text+0x22f5): undefined reference to `kconf_id_lookup'
+zconf.tab.c:(.text+0x2447): undefined reference to `kconf_id_lookup'
+collect2: error: ld returned 1 exit status
+: recipe for target 'conf' failed
+make[2]: *** [conf] Error 1
+make[2]: Leaving directory '/home/hades/repo/qsdk/scripts/config'
+/home/hades/repo/qsdk/include/toplevel.mk:80: recipe for target 'scripts/config/conf' failed
+make[1]: *** [scripts/config/conf] Error 2
+/home/hades/repo/qsdk/include/toplevel.mk:146: recipe for target 'menuconfing' failed
+make: *** [menuconfing] Error 2
+hades@hades:~/repo/qsdk$
 ```
-
 无解，找不出问题！！
 
 [openwrt](https://segmentfault.com/t/openwrt)[linux](https://segmentfault.com/t/linux)[高通](https://segmentfault.com/t/%E9%AB%98%E9%80%9A)

@@ -132,9 +132,16 @@ The below example demonstrates how to create an UBI/UBIFS image for a 256MiB SLC
 where `ubinize.cfg` contains:
 
 ```ini
-$ cat ubinize.cfg [ubifs] mode=ubi image=ubifs.img vol_id=0 vol_size=200MiB vol_type=dynamic vol_name=rootfs vol_flags=autoresize
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=200MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_flags=autoresize
 ```
-
 Some comments about what the options mean:
 
 - `-r root-fs`: tells `mkfs.ubifs` to create an UBIFS image which would have identical contents as the local `root-fs` directory;
@@ -158,9 +165,17 @@ Here is one more example for a 32MiB NOR flash with 128KiB physical eraseblock s
 where `ubinize.cfg` contains:
 
 ```ini
-$ cat ubinize.cfg [ubifs] mode=ubi image=ubifs.img vol_id=0 vol_size=30MiB vol_type=dynamic vol_name=rootfs vol_alignment=1 vol_flags=autoresize
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=30MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_alignment=1
+vol_flags=autoresize
 ```
-
 And one more example for a 512MiB MLC NAND flash with 128KiB physical eraseblock size, 2048 bytes NAND page size and no sub-page write support.
 
     $ mkfs.ubifs -q -r root-fs -m 2048 -e 126976 -c 4095 -o ubifs.img
@@ -169,9 +184,17 @@ And one more example for a 512MiB MLC NAND flash with 128KiB physical eraseblock
 where `ubinize.cfg` contains:
 
 ```ini
-$ cat ubinize.cfg [ubifs] mode=ubi image=ubifs.img vol_id=0 vol_size=450MiB vol_type=dynamic vol_name=rootfs vol_alignment=1 vol_flags=autoresize
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=450MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_alignment=1
+vol_flags=autoresize
 ```
-
 To flash UBI images, please use the `ubiformat` utility (see [here](file:///E:/学习总结/LINUX/MTD/ubi.html#L_flash_img)) or use/implement a **proper** custom flasher program. ([here](file:///E:/学习总结/LINUX/doc/ubi.html#L_flasher_algo) you may find some hints). Please, read [this](file:///E:/学习总结/LINUX/MTD/ubifs.html#L_why_ubiformat) section for more information why you should use `ubiformat`.
 
 ## Is it OK to mount empty UBI volumes?
@@ -181,6 +204,9 @@ Yes, it is OK to mount empty UBI volumes, i.e. the volumes which contain only 0x
 Note, UBI has similar property and it automatically formats the flash media if it is empty (see [here](file:///E:/学习总结/LINUX/MTD/ubi.html#L_format_mtd)). So if there is an `mtd0` MTD device, the following will work:
 
 ```bash
+$ mkfs.ubifs -q -r root-fs -m 2048 -e 129024 -c 2047 -o ubifs.img
+$ ubinize -o ubi.img -m 2048 -p 128KiB -s 512 ubinize.cfg
+```
 # Wipe the MTD device out. Note, we could use flash_eraseall, but we do not
 # want to lose erase counters
 ubiformat /dev/mtd0
@@ -204,6 +230,8 @@ It is also possible to wipe out an existing UBIFS volume represented by `/dev/ub
 
     ubiupdatevol /dev/ubi0_0 -t
 
+```
+
 ## What is the purpose of -c (--max-leb-cnt) mkfs.ubifs option?
 
 It is a form of specifying file-system size. But instead of specifying the exact file-system size, this option defines the *maximum* file-system size (more strictly, maximum UBI volume size). For example, if you use `--max-leb-cnt=200` `mkfs.ubifs` option, then it will be possible to put the resulting image to smaller UBI volume and mount it. But if the image is put to a larger UBI volume, the file-system will anyway take only first 200 LEBs, and the rest of the volume will be wasted.
@@ -221,12 +249,24 @@ Unfortunately not, because loop-back devices are block devices (backed by regula
 However, there is an unusual way to make UBIFS work with a file-backed image using NAND simulator (see [here](file:///E:/学习总结/LINUX/MTD/nand.html#L_nand_nandsim)). If your image is not very big, then you can create a RAM-backed `nandsim` MTD device, then copy your image to that emulated MTD device. If the image is large and you do not have that much RAM, you can create a file-backed `nandsim` MTD device using the `cache_file` `nandsim` module option. Below is an example:
 
 ```bash
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=200MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_flags=autoresize
+```
 # Create a 1GiB emulated MTD device backed by regular file "my_image"
 $ modprobe nandsim cache_file=my_image first_id_byte=0xec second_id_byte=0xd3
   third_id_byte=0x51 fourth_id_byte=0x95
 ```
 
 See [here](file:///E:/学习总结/LINUX/MTD/ubifs.html#L_ubifs_nandsim) for more instructions about using UBIFS with nandsim.
+
+```
 
 ## What is "favor LZO" compression?
 
@@ -333,6 +373,9 @@ and see the size of the file. And do not forget that some space is reserved for 
 UBIFS users should know that the more dirty cached FS data there are, the less precise is the `df` report. Try to create a big file, and look at the `df` report. Then synchronize the file-system (using the `sync` command) and look at the `df` report again. You should notice that `df` reports more free space after the synchronization. Here is an example:
 
 ```bash
+$ mkfs.ubifs -q -r root-fs -m 1 -e 130944 -c 255 -o ubifs.img
+$ ubinize -o ubi.img -m 1 -p 128KiB ubinize.cfg
+```
 # Create a 64MiB uncompressible file
 $ dd if=/dev/urandom of=/mnt/ubifs/file bs=8192 count=8192
 $ df
@@ -343,11 +386,18 @@ $ sync
 $ df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:ubifs              117676     64304     48308  58% /mnt/ubifs
-```
-
-Notice that the amount of free space increased by 4%. However, that was an uncompressible file. Here is a similar example, but which uses a file which compresses well:
-
 ```bash
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=30MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_alignment=1
+vol_flags=autoresize
+```
 # Create a 64MiB file containing zeroes
 $ dd if=/dev/zero of=/mnt/ubifs/file bs=8192 count=8192
 $ df
@@ -359,7 +409,6 @@ $ df
 Filesystem           1K-blocks      Used Available Use% Mounted on
 ubi0:ubifs              117676      7052    105564   7% /mnt/ubifs
 ```
-
 If instead of synchronizing the file-system you just watch how the `df` report is changing, you will notice that the amount of free space continuously grows until reaches its final value. This happens because the kernel starts writing the dirty data back by time-out (5 sec by default) and the amount of dirty data goes down, making the `df` report more precise.
 
 If you want to have as precise free space prediction as possible - synchronize the file-system. This not only flushes dirty data to the media, this also commits UBIFS journal, which improves free space prediction even more. The other possibility is to mount UBIFS in synchronous mode using `-o sync` mount option. However, it may perform not as well as in asynchronous (default) mode.
@@ -373,6 +422,8 @@ To conclude:
 - if `df` reports `X` bytes of free space, you are guaranteed to be able to write at least `X` bytes of data to a file, but usually more than `X` bytes;
 - run `sync` to get the most accurate `df` report; alternatively, you may mount UBIFS in synchronous mode using `-o sync` mount option;
 - read [this](file:///E:/学习总结/LINUX/doc/ubifs.html#L_spaceacc) section if you are curious why UBIFS has issues with `df`.
+
+```
 
 ## Why does my UBIFS volume have significantly lower capacity than my equivalent JFFS2 volume?
 
@@ -422,6 +473,9 @@ It might be a good idea to disable compression for say, `mp3` or `jpeg` files wh
 The same way as with any MTD device. Here is an example of how to load `nandsim`, create an UBI volume and mount it.
 
 ```bash
+$ mkfs.ubifs -q -r root-fs -m 2048 -e 126976 -c 4095 -o ubifs.img
+$ ubinize -o ubi.img -m 2048 -p 128KiB ubinize.cfg
+```
 # Create an 256MiB emulated NAND flash with 2KiB NAND page size
 # (you should see the new MTD device in /proc/mtd)
 modprobe nandsim first_id_byte=0x20 second_id_byte=0xaa
@@ -443,6 +497,8 @@ mount -t ubifs /dev/ubi0_0 /mnt/ubifs
 
 For more information about nandsim see [here](file:///E:/学习总结/LINUX/MTD/nand.html#L_nand_nandsim).
 
+```
+
 ## How do I extract files from an UBI/UBIFS image?
 
 Unfortunately, at the moment there are no user-space tools which can unwrap UBI and UBIFS images. UBIFS cannot be loop-back mounted either, because it does not work with block devices.
@@ -457,6 +513,17 @@ These modules should be provided on most distributions released in the past few 
 Consider a simple example. Suppose you have some `ubifs.img` file which contains a single UBIFS filesystem. In other words, this is an image which was created using `mkfs.ubifs`, as described in [this](file:///E:/学习总结/LINUX/MTD/ubifs.html#L_mkfubifs) section. To mount it:
 
 ```bash
+$ cat ubinize.cfg
+[ubifs]
+mode=ubi
+image=ubifs.img
+vol_id=0
+vol_size=450MiB
+vol_type=dynamic
+vol_name=rootfs
+vol_alignment=1
+vol_flags=autoresize
+```
 # Create a virtual MTD by bringing up one of the kernel modules mentioned above.
 modprobe nandsim first_id_byte=0x20 second_id_byte=0xaa
                  third_id_byte=0x00 fourth_id_byte=0x15
@@ -490,6 +557,8 @@ Now you have the filesystem in `/mnt/ubifs`. Use the following to get rid of it:
     rmmod ubifs ubi nandsim
 
 If you have an entire UBI image made with `ubinize`, the process is simpler. Write the image to the MTD via `ubiformat -f ubi.img` (assuming that is the name of your image file). You should be able to skip the instructions above after `modprobe ubi mtd=0`, since the UBI image should take care of the volume(s) itself.
+
+```
 
 ## I need more space - should I make UBIFS journal smaller?
 

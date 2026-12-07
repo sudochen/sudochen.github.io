@@ -12,11 +12,26 @@ cnblogsMarkdown: true
 Linux内核是一种单体内核，但是通过动态加载模块的方式，使它的开发非常灵活方便。那么，它是如何编译内核的呢？我们可以通过分析它的Makefile入手。以下是一个简单的hello内核模块的Makefile.
 
 ```makefile
-ifneq ($(KERNELRELEASE),) obj-m:=hello.o
-else
-KERNELDIR:=/lib/modules/$(shell uname -r)/build PWD:=$(shell pwd) default: $(MAKE) -C $(KERNELDIR) M=$(PWD) modules clean: rm -rf *.o *.mod.c *.mod.o *.ko endif
-```
+ifneq ($(KERNELRELEASE),)
 
+obj-m:=hello.o
+
+else
+
+KERNELDIR:=/lib/modules/$(shell uname -r)/build
+
+PWD:=$(shell pwd)
+
+default:
+
+$(MAKE) -C $(KERNELDIR) M=$(PWD) modules
+
+clean:
+
+rm -rf *.o *.mod.c *.mod.o *.ko
+
+endif
+```
 当我们写完一个hello模块，只要使用以上的makefile。然后make一下就行。
 
 假设我们把hello模块的源代码放在/home/study/prog/mod/hello/下。

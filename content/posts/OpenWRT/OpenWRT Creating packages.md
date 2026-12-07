@@ -121,9 +121,15 @@ Note: despite the similar name, this has nothing to do with the `PKG_FIXUP` vari
 Some/many packages that think autotools is a good idea end up needing “fixes” to work around autotools “accidentally” knowing better and using host tools instead of the build environment tools. OpenWrt defines some PKG_FIXUP rules to help work around this.
 
 ```text
-PKG_FIXUP :=autoreconf PKG_FIXUP :=patch -libtool PKG_FIXUP :=gettext -version
+PKG_FIXUP
+:=autoreconf
+PKG_FIXUP
+:=patch
+-libtool
+PKG_FIXUP
+:=gettext
+-version
 ```
-
 Any variations of this you see in the wild are simply aliases for these.
 
 ##### autoreconf
@@ -162,9 +168,19 @@ Most packages use a packed .tar.gz, .tar.bz2, .tar.xz or similar source code fil
 `PKG_SOURCE_PROTO` supports download from various repositories to integrate development versions:
 
 ```makefile
-PKG_SOURCE_PROTO :=bzr PKG_SOURCE_PROTO :=cvs PKG_SOURCE_PROTO :=darcs PKG_SOURCE_PROTO :=git PKG_SOURCE_PROTO :=hg PKG_SOURCE_PROTO :=svn
+PKG_SOURCE_PROTO
+:=bzr
+PKG_SOURCE_PROTO
+:=cvs
+PKG_SOURCE_PROTO
+:=darcs
+PKG_SOURCE_PROTO
+:=git
+PKG_SOURCE_PROTO
+:=hg
+PKG_SOURCE_PROTO
+:=svn
 ```
-
 Besides the source repository `PKG_SOURCE_``URL`, you also need to specify which exact version you are building using `PKG_SOURCE_VERSION` (e.g. a commit hash for git, or a revision number for svn)
 
 Buildroot will first clone the source repository, and then generate a tarball from the source repository, with a name like `dl/odhcpd-2017-08-16-94e65ee0.tar.xz`.
@@ -176,19 +192,61 @@ You should also define `PKG_MIRROR_HASH` with the SHA256 checksum of this genera
 To generate `PKG_MIRROR_HASH` automatically, use the following (replace `package/network/services/odhcpd` by your package):
 
 ```bash
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=bridge
+PKG_VERSION:=1.0.6
+PKG_RELEASE:=1
+
+PKG_BUILD_DIR:=$(BUILD_DIR)/bridge-utils-$(PKG_VERSION)
+PKG_SOURCE:=bridge-utils-$(PKG_VERSION).tar.gz
+PKG_SOURCE_URL:=@SF/bridge
+PKG_HASH:=9b7dc52656f5cbec846a7ba3299f73bd
+PKG_CAT:=zcat
+
+include $(INCLUDE_DIR)/package.mk
+
+define Package/bridge
+  SECTION:=base
+  CATEGORY:=Network
+  TITLE:=Ethernet bridging configuration utility
+  #DESCRIPTION:=This variable is obsolete. use the Package/name/description define instead!
+  URL:=http://bridge.sourceforge.net/
+endef
+
+define Package/bridge/description
+ Ethernet bridging configuration utility
+ Manage ethernet bridging; a way to connect networks together to
+ form a larger network.
+endef
+
+define Build/Configure
+  $(call Build/Configure/Default,--with-linux-headers=$(LINUX_DIR))
+endef
+
+define Package/bridge/install
+        $(INSTALL_DIR) $(1)/usr/sbin
+        $(INSTALL_BIN) $(PKG_BUILD_DIR)/brctl/brctl $(1)/usr/sbin/
+endef
+
+$(eval $(call BuildPackage,bridge))
+```
 # First add "PKG_MIRROR_HASH:=skip" to the package Makefile and/or "HASH:=skip" if required
 make package/network/services/odhcpd/download V=s
 make package/network/services/odhcpd/check FIXUP=1 V=s
-```
-
-Complete git example:
-
 ```makefile
-PKG_SOURCE_PROTO :=git PKG_SOURCE_URL :=https ://github .com /jow -/nlbwmon .git PKG_SOURCE_DATE := 2017 -08 -02 PKG_SOURCE_VERSION :=32fc0925cbc30a4a8f71392e976aa94b586c4086 PKG_MIRROR_HASH :=caedb66cf6dcbdcee0d1525923e203d003ef15f34a13a328686794666f16171f
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_URL:=https://github.com/jow-/nlbwmon.git
+PKG_SOURCE_DATE:=2017-08-02
+PKG_SOURCE_VERSION:=32fc0925cbc30a4a8f71392e976aa94b586c4086
+PKG_MIRROR_HASH:=caedb66cf6dcbdcee0d1525923e203d003ef15f34a13a328686794666f16171f
 ```
-
 History: `PKG_MIRROR_MD5SUM` was <a href="https://git.lede-project.org/b568a64f8c1f7c077c83d8c189d4c84ca270aeb4" class="urlextern" rel="nofollow" title="https://git.lede-project.org/b568a64f8c1f7c077c83d8c189d4c84ca270aeb4">introduced in 2011</a> and <a href="https://git.lede-project.org/7416d2e046b87b262b407f8af70b8dd9b2927c70" class="urlextern" rel="nofollow" title="https://git.lede-project.org/7416d2e046b87b262b407f8af70b8dd9b2927c70">renamed to ''PKG_MIRROR_HASH'' in LEDE in 2016</a>.
 
+```text
+make package/nlbwmon/download
+make package/nlbwmon/check V=s
+```
 ### Bundle source code with OpenWrt Makefile
 
 It is also possible to have the source code in the package/<packagename> directory. Often a ./src/ subdirectory is used.
@@ -479,7 +537,61 @@ Create a Config.in file directory where the Makefile is located with the content
                 config MJPEG_STREAMER_INPUT_GSPCA
                     bool "GSPCA input plugin"
                     help
-                        You can stream pictures from a gspca supported webcamera Note this module is deprecated, use the UVVC plugin instead
+
+```c
+	# Mjpg-streamer configuration
+	menu "Configuration"
+		depends on PACKAGE_mjpg-streamer
+
+	config MJPEG_STREAMER_AUTOSTART
+		bool "Autostart enabled"
+		default n
+
+		menu "Input plugins"
+			depends on PACKAGE_mjpg-streamer
+			config MJPEG_STREAMER_INPUT_FILE
+				bool "File input plugin"
+				help
+					You can stream pictures from jpg files on the filesystem
+				default n
+
+			config MJPEG_STREAMER_INPUT_UVC
+				bool "UVC input plugin"
+				help
+					You can stream pictures from an Universal Video Class compatible webcamera
+				default y
+
+			config MJPEG_STREAMER_FPS
+				depends MJPEG_STREAMER_INPUT_UVC
+				int "Maximum FPS"
+				default 15
+
+			config MJPEG_STREAMER_PICT_HEIGHT
+				depends MJPEG_STREAMER_INPUT_UVC
+				int "Picture height"
+				default 640
+
+			config MJPEG_STREAMER_PICT_WIDTH
+				depends MJPEG_STREAMER_INPUT_UVC
+				int "Picture width"
+				default 480
+
+			config MJPEG_STREAMER_DEVICE
+				depends MJPEG_STREAMER_INPUT_UVC
+				string "Device"
+				default /dev/video0
+
+			config MJPEG_STREAMER_INPUT_GSPCA
+				bool "GSPCA input plugin"
+				help
+					You can stream pictures from a gspca supported webcamera Note this module is deprecated, use the UVVC plugin instead
+				default n
+		endmenu
+
+		# ......
+
+	endmenu
+```
                     default n
             endmenu
         
@@ -590,7 +702,10 @@ definitions in place of
 For example, here is package/madwifi/Makefile:
 
 ```makefile
-#
+PKG_FIXUP:=autoreconf
+PKG_FIXUP:=patch-libtool
+PKG_FIXUP:=gettext-version
+```
 # Copyright (C) 2006 OpenWrt.org
 #
 # This is free software, licensed under the GNU General Public License v2.
@@ -713,23 +828,35 @@ define Build/Compile
 endef
 
 define Build/InstallDev
-    $(INSTALL_DIR) $(STAGING_DIR)/usr/include/madwifi
-    $(CP) $(PKG_BUILD_DIR)/include $(STAGING_DIR)/usr/include/madwifi/
-    $(INSTALL_DIR) $(STAGING_DIR)/usr/include/madwifi/net80211
-    $(CP) $(PKG_BUILD_DIR)/net80211/*.h $(STAGING_DIR)/usr/include/madwifi/net80211/
+
+```text
+$(INSTALL_DIR) $(STAGING_DIR)/usr/include/madwifi
+$(CP) $(PKG_BUILD_DIR)/include $(STAGING_DIR)/usr/include/madwifi/
+$(INSTALL_DIR) $(STAGING_DIR)/usr/include/madwifi/net80211
+$(CP) $(PKG_BUILD_DIR)/net80211/*.h $(STAGING_DIR)/usr/include/madwifi/net80211/
+```
 endef
 
 define KernelPackage/madwifi/install
-    $(INSTALL_DIR) $(1)/etc/init.d
-    $(INSTALL_DIR) $(1)/lib/modules/$(LINUX_VERSION)
-    $(INSTALL_DIR) $(1)/usr/sbin
-    $(INSTALL_BIN) ./files/madwifi.init $(1)/etc/init.d/madwifi
-    $(CP) $(PKG_BUILD_DIR)/tools/{madwifi_multi,80211debug,80211stats,athchans,athctrl,athdebug,athkey,athstats,wlanconfig} $(1)/usr/sbin/
+
+```text
+$(INSTALL_DIR) $(1)/etc/init.d
+$(INSTALL_DIR) $(1)/lib/modules/$(LINUX_VERSION)
+$(INSTALL_DIR) $(1)/usr/sbin
+$(INSTALL_BIN) ./files/madwifi.init $(1)/etc/init.d/madwifi
+$(CP) $(PKG_BUILD_DIR)/tools/{madwifi_multi,80211debug,80211stats,athchans,athctrl,athdebug,athkey,athstats,wlanconfig} $(1)/usr/sbin/
+```
 endef
 
 $(eval $(call KernelPackage,madwifi))
+```makefile
+PKG_SOURCE_PROTO:=bzr
+PKG_SOURCE_PROTO:=cvs
+PKG_SOURCE_PROTO:=darcs
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_PROTO:=hg
+PKG_SOURCE_PROTO:=svn
 ```
-
 ## File installation macros
 
 INSTALL_DIR, INSTALL_BIN, INSTALL_DATA are used for creating a directory, copying an executable, or a data file. +x is set on the target file for INSTALL_BIN, independent of it's mode on the host.

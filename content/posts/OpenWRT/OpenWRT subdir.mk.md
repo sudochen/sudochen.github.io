@@ -53,7 +53,50 @@ $(target/stamp-install): $(package/stamp-compile) $(package/stamp-install)
 
 在主Makefile里通过include target/Makefile进行展开，target/Makefile如下：
 
-``` makefile
+```makefile
+prepare: .config $(tools/stamp-install) $(toolchain/stamp-install)
+world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-install) $(target/stamp-install) FORCE
+对于world终极目标$(tools/stamp-install)的依赖是怎么来的，在分析的过程中由于toolchain和tools通过Makefile手动写了依赖，package的Makefile无关信息较多，因此我们选用target/Makefile进行分
+那么$(target/stamp-install)到底是怎么进行中展开的我们来一探究竟。
+
+在主Makefile里有如下：
+
+ifneq ($(OPENWRT_BUILD),1)
+  _SINGLE=export MAKEFLAGS=$(space);
+
+  override OPENWRT_BUILD=1
+  export OPENWRT_BUILD
+  GREP_OPTIONS=
+  export GREP_OPTIONS
+  include $(TOPDIR)/include/debug.mk
+  include $(TOPDIR)/include/depends.mk
+  include $(TOPDIR)/include/toplevel.mk
+else
+  include rules.mk
+  include $(INCLUDE_DIR)/depends.mk
+  include $(INCLUDE_DIR)/subdir.mk
+  include target/Makefile
+  include package/Makefile
+  include tools/Makefile
+  include toolchain/Makefile
+
+$(toolchain/stamp-install): $(tools/stamp-install)
+$(target/stamp-compile): $(toolchain/stamp-install) $(tools/stamp-install) $(BUILD_DIR)/.prepared
+$(package/stamp-compile): $(target/stamp-compile) $(package/stamp-cleanup)
+$(package/stamp-install): $(package/stamp-compile)
+$(target/stamp-install): $(package/stamp-compile) $(package/stamp-install)
+```
+# Copyright (C) 2007 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+curdir:=target
+
+$(curdir)/builddirs:=linux sdk imagebuilder toolchain
+$(curdir)/builddirs-default:=linux
+
+```bash
 #
 # Copyright (C) 2007 OpenWrt.org
 #
@@ -81,11 +124,98 @@ $($(curdir)/stamp-install): $($(curdir)/stamp-compile)
 $(eval $(call subdir,$(curdir)))
 ```
 
+$(curdir)/imagebuilder/install:=$(curdir)/linux/install
+
+# stampfile在subdir.mk中定义，其参数如下
+# Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
+# 通过调用$(info ...)打印出展开式
+$(eval $(call stampfile,$(curdir),target,prereq,.config))
+$(info $(call stampfile,$(curdir),target,prereq,.config))
+$(eval $(call stampfile,$(curdir),target,compile,$(TMP_DIR)/.build))
+$(eval $(call stampfile,$(curdir),target,install,$(TMP_DIR)/.build))
+
+$($(curdir)/stamp-install): $($(curdir)/stamp-compile)
+
+$(eval $(call subdir,$(curdir)))
+```bash
+prepare: .config $(tools/stamp-install) $(toolchain/stamp-install)
+world: prepare $(target/stamp-compile) $(package/stamp-compile) $(package/stamp-install) $(target/stamp-install) FORCE
+对于world终极目标$(tools/stamp-install)的依赖是怎么来的，在分析的过程中由于toolchain和tools通过Makefile手动写了依赖，package的Makefile无关信息较多，因此我们选用target/Makefile进行分
+那么$(target/stamp-install)到底是怎么进行中展开的我们来一探究竟。
+
+在主Makefile里有如下：
+
+ifneq ($(OPENWRT_BUILD),1)
+  _SINGLE=export MAKEFLAGS=$(space);
+
+  override OPENWRT_BUILD=1
+  export OPENWRT_BUILD
+  GREP_OPTIONS=
+  export GREP_OPTIONS
+  include $(TOPDIR)/include/debug.mk
+  include $(TOPDIR)/include/depends.mk
+  include $(TOPDIR)/include/toplevel.mk
+else
+  include rules.mk
+  include $(INCLUDE_DIR)/depends.mk
+  include $(INCLUDE_DIR)/subdir.mk
+  include target/Makefile
+  include package/Makefile
+  include tools/Makefile
+  include toolchain/Makefile
+
+$(toolchain/stamp-install): $(tools/stamp-install)
+$(target/stamp-compile): $(toolchain/stamp-install) $(tools/stamp-install) $(BUILD_DIR)/.prepared
+$(package/stamp-compile): $(target/stamp-compile) $(package/stamp-cleanup)
+$(package/stamp-install): $(package/stamp-compile)
+$(target/stamp-install): $(package/stamp-compile) $(package/stamp-install)
+```
+# Copyright (C) 2007 OpenWrt.org
+#
+# This is free software, licensed under the GNU General Public License v2.
+# See /LICENSE for more information.
+#
+curdir:=target
+
+$(curdir)/builddirs:=linux sdk imagebuilder toolchain
+$(curdir)/builddirs-default:=linux
+$(curdir)/builddirs-install:=linux $(if $(CONFIG_SDK),sdk) $(if $(CONFIG_IB),imagebuilder) $(if $(CONFIG_MAKE_TOOLCHAIN),toolchain)
+
+$(curdir)/imagebuilder/install:=$(curdir)/linux/install
+
+# stampfile在subdir.mk中定义，其参数如下
+# Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
+# 通过调用$(info ...)打印出展开式
+$(eval $(call stampfile,$(curdir),target,prereq,.config))
+$(info $(call stampfile,$(curdir),target,prereq,.config))
+$(eval $(call stampfile,$(curdir),target,compile,$(TMP_DIR)/.build))
+$(eval $(call stampfile,$(curdir),target,install,$(TMP_DIR)/.build))
+
+$($(curdir)/stamp-install): $($(curdir)/stamp-compile)
+
+$(eval $(call subdir,$(curdir)))
 # stampfile
 
 在讲解stampfile之前，我们先回顾上层是如何调用stampfile的，如下：
 
 ``` makefile
+$(eval $(call stampfile,$(curdir),target,prereq,.config))
+根据上面的参数展开
+```
+
+# stampfile subdir name target depends config-options stampfile location
+$(eval $(call stampfile,target,target,prereq,.config)
+
+在subdir.mk里定义的stampfile如下：
+# Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
+# 根据上面的信息，我们将其展开如下：
+# 参数为$(1) target $(2)target $(3)prereq $(4).config $(5)null $(6)null
+# STAGING_DIR在TOPDIR下的rule.mk中定义
+# 一下通过call展开
+target/stamp-prereq:=staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+$(target/stamp-prereq): tmp/.build .config
+
+```makefile
 $(eval $(call stampfile,$(curdir),target,prereq,.config))
 根据上面的参数展开
 # stampfile subdir name target depends config-options stampfile location
@@ -100,6 +230,49 @@ $(eval $(call stampfile,target,target,prereq,.config)
 target/stamp-prereq:=staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
 $(target/stamp-prereq): tmp/.build .config
 　　scripts/timestamp.pl -n $(target/stamp-prereq) target .config || make $(target/flags-prereq) target/prereq
+　　mkdir -p $$(dirname $(target/stamp-prereq))
+　　touch $(target/stamp-prereq)
+.PRECIOUS: $(target/stamp-prereq) #防止Makefile只更新文件的时间戳
+target/clean := target/stamp-prepre/clean
+target/stamp-prereq/clean: FORCE
+　　rm -rf $(target/stamp-prereq)
+
+$(target/stamp-prereq)在主Makefile中有定义如下：
+prereq: $(target/stamp-prereq) tmp/.prereq_packages，在Makefile中也可以知道许目标以来prereq因此prereq会被先执行
+
+#在通过eval展开如下，$(target/flags-prereq)没有定义为空：
+target/stamp-prereq:=staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq: tmp/.build .config
+　　scripts/timestamp.pl -n $(target/stamp-prereq) target .config || make target/prereq
+　　mkdir -p $(dirname staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq)
+　　touch staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+.PRECIOUS: staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq #防止Makefile只更新文件的时间戳
+target/clean := target/stamp-prepre/clean
+target/stamp-prereq/clean: FORCE
+　　rm -rf staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+
+define stampfile
+  $(1)/stamp-$(3):=$(if $(6),$(6),$(STAGING_DIR))/stamp/.$(2)_$(3)$(5)
+  $$($(1)/stamp-$(3)): $(TMP_DIR)/.build $(4)
+    @+$(SCRIPT_DIR)/timestamp.pl -n $$($(1)/stamp-$(3)) $(1) $(4) || \
+        $(MAKE) $(if $(QUIET),--no-print-directory) $$($(1)/flags-$(3)) $(1)/$(3)
+    @mkdir -p $$$$(dirname $$($(1)/stamp-$(3)))
+    @touch $$($(1)/stamp-$(3))
+
+  $$(if $(call debug,$(1),v),,.SILENT: $$($(1)/stamp-$(3)))
+
+  .PRECIOUS: $$($(1)/stamp-$(3)) # work around a make bug
+
+  $(1)//clean:=$(1)/stamp-$(3)/clean
+  $(1)/stamp-$(3)/clean: FORCE
+    @rm -f $$($(1)/stamp-$(3))
+endef
+
+通过以上分析我们知道stampfile产生了这样一个规则
+$(target/stamp-prereq): tmp/.build .config
+　　make $(target/flags-prereq) target/prereq
+那么make target/prereq是怎么来的的，这个就是我们要将的另外一个函数subdi
+```
 　　mkdir -p $$(dirname $(target/stamp-prereq))
 　　touch $(target/stamp-prereq)
 .PRECIOUS: $(target/stamp-prereq) #防止Makefile只更新文件的时间戳
@@ -123,10 +296,13 @@ target/stamp-prereq/clean: FORCE
 define stampfile
   $(1)/stamp-$(3):=$(if $(6),$(6),$(STAGING_DIR))/stamp/.$(2)_$(3)$(5)
   $$($(1)/stamp-$(3)): $(TMP_DIR)/.build $(4)
-    @+$(SCRIPT_DIR)/timestamp.pl -n $$($(1)/stamp-$(3)) $(1) $(4) ||
-        $(MAKE) $(if $(QUIET),--no-print-directory) $$($(1)/flags-$(3)) $(1)/$(3)
-    @mkdir -p $$$$(dirname $$($(1)/stamp-$(3)))
-    @touch $$($(1)/stamp-$(3))
+
+```text
+@+$(SCRIPT_DIR)/timestamp.pl -n $$($(1)/stamp-$(3)) $(1) $(4) ||
+    $(MAKE) $(if $(QUIET),--no-print-directory) $$($(1)/flags-$(3)) $(1)/$(3)
+@mkdir -p $$$$(dirname $$($(1)/stamp-$(3)))
+@touch $$($(1)/stamp-$(3))
+```
 
   $$(if $(call debug,$(1),v),,.SILENT: $$($(1)/stamp-$(3)))
 
@@ -140,8 +316,65 @@ endef
 $(target/stamp-prereq): tmp/.build .config
 　　make $(target/flags-prereq) target/prereq
 那么make target/prereq是怎么来的的，这个就是我们要将的另外一个函数subdi
+```makefile
+$(eval $(call stampfile,$(curdir),target,prereq,.config))
+根据上面的参数展开
 ```
 
+# stampfile subdir name target depends config-options stampfile location
+$(eval $(call stampfile,target,target,prereq,.config)
+
+在subdir.mk里定义的stampfile如下：
+# Parameters: <subdir> <name> <target> <depends> <config options> <stampfile location>
+# 根据上面的信息，我们将其展开如下：
+# 参数为$(1) target $(2)target $(3)prereq $(4).config $(5)null $(6)null
+# STAGING_DIR在TOPDIR下的rule.mk中定义
+# 一下通过call展开
+target/stamp-prereq:=staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+$(target/stamp-prereq): tmp/.build .config
+　　scripts/timestamp.pl -n $(target/stamp-prereq) target .config || make $(target/flags-prereq) target/prereq
+　　mkdir -p $$(dirname $(target/stamp-prereq))
+　　touch $(target/stamp-prereq)
+.PRECIOUS: $(target/stamp-prereq) #防止Makefile只更新文件的时间戳
+target/clean := target/stamp-prepre/clean
+target/stamp-prereq/clean: FORCE
+　　rm -rf $(target/stamp-prereq)
+
+$(target/stamp-prereq)在主Makefile中有定义如下：
+prereq: $(target/stamp-prereq) tmp/.prereq_packages，在Makefile中也可以知道许目标以来prereq因此prereq会被先执行
+
+#在通过eval展开如下，$(target/flags-prereq)没有定义为空：
+target/stamp-prereq:=staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq: tmp/.build .config
+　　scripts/timestamp.pl -n $(target/stamp-prereq) target .config || make target/prereq
+　　mkdir -p $(dirname staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq)
+　　touch staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+.PRECIOUS: staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq #防止Makefile只更新文件的时间戳
+target/clean := target/stamp-prepre/clean
+target/stamp-prereq/clean: FORCE
+　　rm -rf staging_dir/target-arm_cortex-a7_uClibc-1.0.14_eabi/stamp/.target_prereq
+
+define stampfile
+  $(1)/stamp-$(3):=$(if $(6),$(6),$(STAGING_DIR))/stamp/.$(2)_$(3)$(5)
+  $$($(1)/stamp-$(3)): $(TMP_DIR)/.build $(4)
+    @+$(SCRIPT_DIR)/timestamp.pl -n $$($(1)/stamp-$(3)) $(1) $(4) || \
+        $(MAKE) $(if $(QUIET),--no-print-directory) $$($(1)/flags-$(3)) $(1)/$(3)
+    @mkdir -p $$$$(dirname $$($(1)/stamp-$(3)))
+    @touch $$($(1)/stamp-$(3))
+
+  $$(if $(call debug,$(1),v),,.SILENT: $$($(1)/stamp-$(3)))
+
+  .PRECIOUS: $$($(1)/stamp-$(3)) # work around a make bug
+
+  $(1)//clean:=$(1)/stamp-$(3)/clean
+  $(1)/stamp-$(3)/clean: FORCE
+    @rm -f $$($(1)/stamp-$(3))
+endef
+
+通过以上分析我们知道stampfile产生了这样一个规则
+$(target/stamp-prereq): tmp/.build .config
+　　make $(target/flags-prereq) target/prereq
+那么make target/prereq是怎么来的的，这个就是我们要将的另外一个函数subdi
 # subdir
 
 subdir这个函数比较复杂，我们可以这样做，我们只需知道总结框架，有时候太过深入细节反而让自己迷失
@@ -170,6 +403,8 @@ $(eval $(call subdir,$(curdir)))
 ``` c
 target/linux/clean:  target/stamp-install/clean
     @+ $(SUBMAKE) -r -C target/linux clean BUILD_VARIANT=""
+```
+
 # aliases
 target/linux/download:
     @+ $(SUBMAKE) -r -C target/linux download BUILD_VARIANT=""
@@ -322,11 +557,7 @@ $(target/stamp-prereq): tmp/.build .config
 而target/compile依赖target/linux/compile，我们继续根据发现target/linux/compile执行如下：
 </strong><strong>@+ $(SUBMAKE) -r -C target/linux compile BUILD_VARIANT="" </strong>
 <strong>也就是说切入到target/linux 执行compile目标</strong>
-```
-
-有了以上的结论，我们再反过来分析subdir就简单了，我们把代码贴上来
-
-``` makefile
+```makefile
 define subdir
   $(call warn,$(1),d,D $(1))
   $(foreach bd,$($(1)/builddirs),
@@ -380,7 +611,6 @@ target/linux/compile:
 #aliases
 target/compile: target/linux/compil
 ```
-
 到此就基本分析完成
 
 **本文原创，转载请注明出处！**

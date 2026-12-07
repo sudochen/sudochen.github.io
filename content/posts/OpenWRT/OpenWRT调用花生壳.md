@@ -17,6 +17,67 @@ OpenWrt作为常见路由器系统，提供了较强的`sh`环境，这使得其
 
 ```bash
 #!/bin/sh -
+
+```
+
+# filename:OpenWrtForOray
+
+# USER值为花生壳用户名
+USER=
+"nameid"
+
+# PASS值为花生壳对应登录密码
+PASS=
+"password"
+
+# DOMAIN值为该用户下可使用的域名
+DOMAIN=
+"hostname.vicp.cc"
+
+# IPPORT值是在OpenWrt上配置的可获取公网IP地址的网口，家用一般是 pppoe-wan
+IPPORT=
+"pppoe-wan"
+
+# 下面的代码获取到实际的公网 IP 地址
+IP=$(ifconfig
+${IPPORT} |awk -F
+"[: ]+"
+'/inet addr/{print $4}')
+
+# 下面生成完整的花生壳网页版调用URL地址
+URL=
+"http://
+${USER}:
+${PASS}@ddns.oray.com:80/ph/update?hostname=
+${DOMAIN}&myip=
+${IP}"
+
+# 下面的代码检测是否发生IP地址变化，如果没有变化就不产生实际调用
+
+if [ -f /tmp/oray ];
+then
+        OLD_IP=$(
+cat /tmp/oray | awk
+'{print $2}')
+
+if [
+"
+${OLD_IP}" =
+"
+${IP}" ];
+then
+
+exit
+
+fi
+
+fi
+wget -q -O /tmp/oray -q
+${URL}
+```bash
+#!/bin/sh -
+```
+
 # filename:OpenWrtForOray
 # USER值为花生壳用户名
 USER="nameid"
@@ -28,21 +89,19 @@ DOMAIN="hostname.vicp.cc"
 IPPORT="pppoe-wan"
 
 # 下面的代码获取到实际的公网 IP 地址
-IP=$(ifconfig ${IPPORT} |awk -F "[: ]+" '/inet addr/{print $4}')
+IP=$(ifconfig ${IPPORT} |awk -F "[:]+" '/inet addr/{print $4}')
 
 # 下面生成完整的花生壳网页版调用URL地址
 URL="http://${USER}:${PASS}@ddns.oray.com:80/ph/update?hostname=${DOMAIN}&myip=${IP}"
 
 # 下面的代码检测是否发生IP地址变化，如果没有变化就不产生实际调用
-if [ -f /tmp/oray ];then
+if [-f /tmp/oray];then
         OLD_IP=$(cat /tmp/oray | awk '{print $2}')
-        if [ "${OLD_IP}" = "${IP}" ];then
+        if ["${OLD_IP}"="${IP}"];then
                 exit
         fi
 fi
 wget -q -O /tmp/oray -q ${URL}
-```
-
 ## 脚本的放置与处理
 
 把脚本放置到 `/etc/hotplug.d/iface/` 目录下，执行

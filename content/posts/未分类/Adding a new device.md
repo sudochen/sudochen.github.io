@@ -177,9 +177,19 @@ On [WikiDevi](https://wikidevi.com/wiki/Main_Page) lots of information can be fo
 Typically one can use the following commands:
 
 ```bash
-dmesg # log buffer might be to small, see note 1. cat /proc /cmdline cat /proc /cpuinfo cat /proc /meminfo cat /proc /devices ls /sys /devices /platform cat /proc /mtd cat /sys /class /mtd /mtd */offset # Linux 4.1 and newer, see note 2. ifconfig -a ls /sys /class /net brctl show cat /sys /kernel /debug /gpio # GPIO information
+dmesg                          # log buffer might be to small, see note 1.
+cat /proc/cmdline
+cat /proc/cpuinfo
+cat /proc/meminfo
+cat /proc/devices
+ls /sys/devices/platform
+cat /proc/mtd
+cat /sys/class/mtd/mtd*/offset # Linux 4.1 and newer, see note 2.
+ifconfig -a
+ls /sys/class/net
+brctl show
+cat /sys/kernel/debug/gpio     # GPIO information
 ```
-
 **Note 1:** Often the log buffer is to small and the earliest messages may be missing from the information retrieved with `dmesg`. If one build a stock image from the sources the vendor has published, a larger buffer size can be set within the kernel config.
 
 **Note 2:** <http://lxr.free-electrons.com/source/Documentation/ABI/testing/sysfs-class-mtd>

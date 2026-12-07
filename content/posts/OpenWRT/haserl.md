@@ -176,25 +176,34 @@ Prints the results of the *env* command as a mime-type "text/plain" document. Th
 
 **Looping with dynamic output**
 
-```
+```text
 #!/usr/local/bin/haserl
 Content-type: text/html
 
-<% for a in Red Blue Yellow Cyan; do %>                                                                       
-        "><% echo -n "$a" %>
-```
+<% for a in Red Blue Yellow Cyan; do %>
 
+"><% echo -n "$a" %>
+
+        <% done %>
+```
 **Use Shell defined functions.**
 
-```
+```text
 #!/usr/local/bin/haserl
 content-type: text/html
 
 <% # define a user function
    table_element() {
-       echo "$1
-```
+       echo "
+$1
+"
+    }
+   %>
 
+<% for a in Red Blue Yellow Cyan; do %>
+        <% table_element $a %>
+        <% done %>
+```
 **Self Referencing CGI with a form**
 
 ```
@@ -215,22 +224,28 @@ Prints a form. If the client enters text in the form, the CGI is reloaded (defin
 
 **Uploading a File**
 
-```
-#!/usr/local/bin/haserl --upload-limit=4096 --upload-dir=/tmp 
+```text
+#!/usr/local/bin/haserl --upload-limit=4096 --upload-dir=/tmp
 content-type: text/html
 
 <% if test -n "$HASERL_uploadfile_path"; then %>
 
-        You uploaded a file named <% echo -n $FORM_uploadfile_name %>, and it was
-        temporarily stored on the server as <% echo $HASERL_uploadfile_path %>.  The
+        You uploaded a file named
+<% echo -n $FORM_uploadfile_name %>
+, and it was
+        temporarily stored on the server as
+<% echo $HASERL_uploadfile_path %>
+.  The
         file was <% cat $HASERL_uploadfile_path | wc -c %> bytes long.
-        <% rm -f $HASERL_uploadfile_path %>Don't worry, the file has just been deleted
+
+        <% rm -f $HASERL_uploadfile_path %>
+Don't worry, the file has just been deleted
         from the web server.
+
 <% else %>
         You haven't uploaded a file yet.
 <% fi %>
 ```
-
 Displays a form that allows for file uploading. This is accomplished by using the **--upload-limit** and by setting the form *enctype* to *multipart/form-data.* If the client sends a file, then some information regarding the file is printed, and then deleted. Otherwise, the form states that the client has not uploaded a file.
 
 **RFC-2616 Conformance**

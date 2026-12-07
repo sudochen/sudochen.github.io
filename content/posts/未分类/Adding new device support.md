@@ -37,7 +37,17 @@ If LED is controlled by GPIO, direction has to be set to `out` and we need to kn
 
 A single GPIO can be tested in the following way:
 
-cd /sys/class/gpio GPIO=3 echo $GPIO > export echo "out" > gpio$GPIO/direction echo 0 > gpio$GPIO/value sleep 1s echo 1 > gpio$GPIO/value sleep 1s echo $GPIO > unexport
+```bash
+cd /sys/class/gpio
+GPIO=3
+echo $GPIO > export
+echo "out" > gpio$GPIO/direction
+echo 0 > gpio$GPIO/value
+sleep 1s
+echo 1 > gpio$GPIO/value
+sleep 1s
+echo $GPIO > unexport
+```
 
 Of course every GPIO (starting with 0) has to be tested, not only a GPIO 3 as in the example above.
 

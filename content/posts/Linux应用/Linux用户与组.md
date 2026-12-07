@@ -82,7 +82,13 @@ Linux 是多用户多任务操作系统，也就是说，Linux 系统支持多�
 > 文件“/etc/shadow”与“/etc/passwd”类似，由若干个字段组成，字段之间用“：”分隔开。由于文件“/etc/shadow”中的记录行是由pwconv命令根据“/etc/passwd”中的数据自动产生，因此其记录行与“/etc/passwd”中的记录一 一对应。
 
     [root@izwz91quxhnlkan8kjak5hz ~]# cat /etc/shadow | grep root
-    root:$6$6UV6w/7wtY$Z7Py5UbB/A6bG.4WmPp8cntsqlE4gtz5sOPctGyv8w2cVk8qQ0pHujBFiUfdxW1WI7ZcCCR0DGT8oqpDQzn2U.:18356:0:99999:7:::
+
+```text
+[root@izwz91quxhnlkan8kjak5hz ~]# cat /etc/shadow | grep root
+root:$6$6UV6w/7wtY$Z7Py5UbB/A6bG.4WmPp8cntsqlE4gtz5sOPctGyv8w2cVk8qQ0pHujBFiUfdxW1WI7ZcCCR0DGT8oqpDQzn2U.:18356:0:99999:7:::
+www:!!:17881:0:99999:7:::
+daemon:*:17110:0:99999:7:::
+```
     www:!!:17881:0:99999:7:::
     daemon:*:17110:0:99999:7:::
 

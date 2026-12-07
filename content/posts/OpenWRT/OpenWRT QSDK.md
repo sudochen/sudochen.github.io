@@ -23,6 +23,11 @@ repo sync -j8 --no-tags -qc
 
 以上命令获取QSDK框架，命令执行时间较长，执行完毕后的文件结构如下：
 
-`meta-scripts 存放用于生成高通single和apps镜像的配置和脚本　 qsdk OpenWRT源码 skales 存放一些开源工具和自由工具，make-arm,package等 tools 一些配置和（xml）和相关工具`
+```text
+meta-scripts   存放用于生成高通single和apps镜像的配置和脚本
+qsdk           OpenWRT源码
+skales         存放一些开源工具和自由工具，make-arm,package等
+tools          一些配置和（xml）和相关工具
+```
 
 执行完毕后根据高通的手册进行文件拷贝和编译，首次编译需要时间较长，在双核2.9GHz的CPU上编译5个小时。

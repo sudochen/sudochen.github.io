@@ -140,26 +140,26 @@ clean:
 
 user
 
-``` c
+```c
 /* file : genl_user.c
  * test for genetlink in user space
  * sudochen@163.com
  *
  */
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
-#include 
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
+#include
 
 // copy from kernel module source
 enum {
@@ -185,19 +185,19 @@ static int create_nl_socket(int protocol, int groups)
     socklen_t addr_len;
     int fd;
     struct sockaddr_nl local;
-        
-    fd = socket(AF_NETLINK, SOCK_RAW, protocol);
+
+    fd=socket(AF_NETLINK, SOCK_RAW, protocol);
     if (fd < 0){
-        perror("socket");
+		perror("socket");
         return -1;
     }
 
     memset(&local, 0, sizeof(local));
-    local.nl_family = AF_NETLINK;
-    local.nl_groups = groups;
+    local.nl_family=AF_NETLINK;
+    local.nl_groups=groups;
     if (bind(fd, (struct sockaddr *) &local, sizeof(local)) < 0)
         goto error;
-        
+
     return fd;
  error:
     close(fd);
@@ -211,11 +211,11 @@ int sendto_fd(int s, const char *buf, int bufLen)
 {
     struct sockaddr_nl nladdr;
     int r;
-        
+
     memset(&nladdr, 0, sizeof(nladdr));
-    nladdr.nl_family = AF_NETLINK;
-        
-    while ((r = sendto(s, buf, bufLen, 0, (struct sockaddr *) &nladdr,
+    nladdr.nl_family=AF_NETLINK;
+
+    while ((r=sendto(s, buf, bufLen, 0, (struct sockaddr *) &nladdr,
                 sizeof(nladdr))) < bufLen) {
         if (r > 0) {
             buf += r;
@@ -242,50 +242,50 @@ int get_family_id(int sd, char *family)
     memset(&out, 0x00, sizeof(out));
 
     /* Get family name */
-    msg.n.nlmsg_type = GENL_ID_CTRL;
-    msg.n.nlmsg_flags = NLM_F_REQUEST;
-    msg.n.nlmsg_seq = 0;
-    msg.n.nlmsg_pid = getpid();
-    msg.n.nlmsg_len = NLMSG_LENGTH(GENL_HDRLEN);
-    
-    msg.g.cmd = CTRL_CMD_GETFAMILY;
-    msg.g.version = 0x1;
-        
-    na = (struct nlattr *) GENLMSG_DATA(&msg);
-    na->nla_type = CTRL_ATTR_FAMILY_NAME;
-    na->nla_len = strlen(family) + 1 + NLA_HDRLEN;
+    msg.n.nlmsg_type=GENL_ID_CTRL;
+    msg.n.nlmsg_flags=NLM_F_REQUEST;
+    msg.n.nlmsg_seq=0;
+    msg.n.nlmsg_pid=getpid();
+    msg.n.nlmsg_len=NLMSG_LENGTH(GENL_HDRLEN);
+
+    msg.g.cmd=CTRL_CMD_GETFAMILY;
+    msg.g.version=0x1;
+
+    na=(struct nlattr *) GENLMSG_DATA(&msg);
+    na->nla_type=CTRL_ATTR_FAMILY_NAME;
+    na->nla_len=strlen(family) + 1 + NLA_HDRLEN;
     strcpy((char *)NLA_DATA(na),(const char *)family);
-       
+
     msg.n.nlmsg_len += NLMSG_ALIGN(na->nla_len);
 
     if (sendto_fd(sd, (char *) &msg, msg.n.nlmsg_len) < 0)
-        return -1;
-    
-    rep_len = recv(sd, &out, sizeof(out), 0);
+		return -1;
+
+	rep_len=recv(sd, &out, sizeof(out), 0);
     if (rep_len < 0){
-        perror("recv");
-        return -1;
-    }
+		perror("recv");
+		return -1;
+	}
     printf("recv from netlink socket len is %d\n",rep_len);
 
     /* Validate response message */
     if (!NLMSG_OK((&out.n), rep_len)){
         fprintf(stderr, "invalid reply message\n");
-        return -1;
-    }
+		return -1;
+	}
 
     if (out.n.nlmsg_type == NLMSG_ERROR) { /* error */
         fprintf(stderr, "received error\n");
         return -1;
     }
 
-    na = (struct nlattr *) GENLMSG_DATA(&out);
-    // because the first params is CTRL_ATTR_FAMILY_NAME, 
+    na=(struct nlattr *) GENLMSG_DATA(&out);
+    // because the first params is CTRL_ATTR_FAMILY_NAME,
     // we wanna the CTRL_ATTR_FAMILY_ID,
     // so skip one ATTR
-    na = (struct nlattr *)((char*)na + NLA_ALIGN(na->nla_len));
+    na=(struct nlattr *)((char*)na + NLA_ALIGN(na->nla_len));
     if (na->nla_type == CTRL_ATTR_FAMILY_ID) {
-        id = *(__u16 *) NLA_DATA(na);
+        id=*(__u16 *) NLA_DATA(na);
         printf("get CTRL_ATTR_FAMILY_ID %d\n",id);
     }
     return id;
@@ -293,23 +293,23 @@ int get_family_id(int sd, char *family)
 
 int main(int argc, char **argv)
 {
-    int nl_sd = -1;
-    int id = -1;
+    int nl_sd=-1;
+    int id=-1;
     struct msgtemplate msg;
     struct msgtemplate out;
-    struct nlattr *na = NULL;
-    int rep_len = -1;
+    struct nlattr *na=NULL;
+    int rep_len=-1;
     char *resp;
 
     memset(&out, 0x00, sizeof(out));
     memset(&msg, 0x00, sizeof(msg));
 
-    nl_sd = create_nl_socket(NETLINK_GENERIC,0);
+    nl_sd=create_nl_socket(NETLINK_GENERIC,0);
     if(nl_sd < 0){
         printf("create failure\n");
         return -1;;
     }
-    id = get_family_id(nl_sd,"cmd");
+    id=get_family_id(nl_sd,"cmd");
     if (id < 0) {
         printf("get family id by name error\n");
         close(nl_sd);
@@ -318,34 +318,34 @@ int main(int argc, char **argv)
 
     printf("get family id is %d\n",id);
 
-    msg.n.nlmsg_len = NLMSG_LENGTH(GENL_HDRLEN);
-    msg.n.nlmsg_type = id;
-    msg.n.nlmsg_flags = NLM_F_REQUEST;
-    msg.n.nlmsg_seq = 0;
-    msg.n.nlmsg_pid = getpid();
-    msg.g.cmd = CMD_ECHO;
+    msg.n.nlmsg_len=NLMSG_LENGTH(GENL_HDRLEN);
+    msg.n.nlmsg_type=id;
+    msg.n.nlmsg_flags=NLM_F_REQUEST;
+    msg.n.nlmsg_seq=0;
+    msg.n.nlmsg_pid=getpid();
+    msg.g.cmd=CMD_ECHO;
 
-    na = (struct nlattr*) GENLMSG_DATA(&msg);
-    na->nla_type = CMD_ECHO;
-    na->nla_len = strlen("123") + NLA_HDRLEN + 1;
+    na=(struct nlattr*) GENLMSG_DATA(&msg);
+    na->nla_type=CMD_ECHO;
+    na->nla_len=strlen("123") + NLA_HDRLEN + 1;
     memcpy(NLA_DATA(na), "123", na->nla_len);
-    
+
     msg.n.nlmsg_len += NLMSG_ALIGN(na->nla_len);
 
     if (sendto_fd(nl_sd, (char *) &msg, msg.n.nlmsg_len) < 0) {
-        perror("sendto");
+	    perror("sendto");
         close(nl_sd);
-        return -1;
+    	return -1;
     }
 
-    rep_len = recv(nl_sd, &out, sizeof(out), 0);
+	rep_len=recv(nl_sd, &out, sizeof(out), 0);
     if (rep_len < 0){
-        perror("recv");
+		perror("recv");
         close(nl_sd);
-        return -1;
+		return -1;
     }
     printf("genl rep_len is %d\n",rep_len);
-    
+
     if (!NLMSG_OK((&out.n),rep_len)) {
         perror("recv len");
         close(nl_sd);
@@ -357,15 +357,14 @@ int main(int argc, char **argv)
         close(nl_sd);
         return -1;
     }
-    
-    na = (struct nlattr *) GENLMSG_DATA(&out);
+
+    na=(struct nlattr *) GENLMSG_DATA(&out);
     if (na->nla_type == CMD_ECHO) {
-        resp = NLA_DATA(na);
+        resp=NLA_DATA(na);
         if (resp) {
             printf("kernel : %s\n", resp);
         }
     }
     return 0;
 }
-
 ```

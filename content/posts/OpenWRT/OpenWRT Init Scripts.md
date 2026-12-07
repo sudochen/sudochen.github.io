@@ -37,7 +37,14 @@ This init script is just a shell script. The first line is a <a href="https://en
 
 By this `rc.common` template, the available commands for an init scripts are as follows:
 
-start Start the service stop Stop the service restart Restart the service reload Reload configuration files (or restart if that fails) enable Enable service autostart disable Disable service autostart
+```text
+      start   Start the service
+      stop    Stop the service
+      restart Restart the service
+      reload  Reload configuration files (or restart if that fails)
+      enable  Enable service autostart
+      disable Disable service autostart
+```
 
 All these arguments can be passed to the script when run. For example, to restart the service call it with `restart`:
 
@@ -124,21 +131,27 @@ Available commands:
 If you have multiple custom commands to add, you can add help text for each of them:
 
 ```bash
-Code EXTRA_COMMANDS="custom1 custom2 custom3" EXTRA_HELP=<<EOF custom1 Help for the custom1 command custom2 Help for the custom2 command custom3 Help for the custom3 command EOF custom1 () {
-echo "custom1" #
-do
-the stuff for custom1
-} custom2 () {
-echo "custom2" #
-do
-the stuff for custom2
-} custom3 () {
-echo "custom3" #
-do
-the stuff for custom3
+Code
+EXTRA_COMMANDS="custom1 custom2 custom3"
+EXTRA_HELP=<<EOF
+        custom1 Help for the custom1 command
+        custom2 Help for the custom2 command
+        custom3 Help for the custom3 command
+EOF
+
+custom1 () {
+        echo "custom1"
+        # do the stuff for custom1
+}
+custom2 () {
+        echo "custom2"
+        # do the stuff for custom2
+}
+custom3 () {
+        echo "custom3"
+        # do the stuff for custom3
 }
 ```
-
 </div>
 
 ## Enable and disable

@@ -22,17 +22,26 @@ cnblogsMarkdown: true
 例如将如下程序编译为动态链接库libcaculate.so，程序如下：
 
 ```c
-int add(int a,int b) {
-return (a + b);
-} int sub(int a, int b) {
-return (a - b);
-} int mul(int a, int b) {
-return (a * b);
-} int div(int a, int b) {
-return (a / b);
+int add(int a,int b)
+{
+    return (a + b);
+}
+
+int sub(int a, int b)
+{
+    return (a - b);
+}
+
+int mul(int a, int b)
+{
+    return (a * b);
+}
+
+int div(int a, int b)
+{
+    return (a / b);
 }
 ```
-
 编译如下： **gcc -fPIC -shared caculate.c -o libcaculate.so **
 
 ![](/images/cnblogs/230024317939129-be4fddd1f2.png)

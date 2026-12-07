@@ -285,7 +285,18 @@ The identifier for the switch(es) may be obtained using
 
 With the identifier known, the configuration can be viewed
 
-# swconfig dev switch0 show Global attributes: enable_vlan: 1 enable_mirror_rx: 0 enable_mirror_tx: 0 mirror_monitor_port: 0 mirror_source_port: 0 arl_age_time: 300 arl_table: address resolution table [...]
+```bash
+# swconfig dev switch0 show
+Global attributes:
+	enable_vlan: 1
+	enable_mirror_rx: 0
+	enable_mirror_tx: 0
+	mirror_monitor_port: 0
+	mirror_source_port: 0
+	arl_age_time: 300
+	arl_table: address resolution table
+[...]
+```
 
 There are three types of switch-related configuration stanzas, `switch`, `switch_vlan`, and `switch_port`.
 

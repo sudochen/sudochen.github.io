@@ -1,15 +1,51 @@
-# Hugo
+# ===== Hugo build / cache (not source) =====
 /public/
 /resources/
 .hugo_build.lock
+hugo_stats.json
+.hugo_cache/
 
-# Local import / backups (cnblogs db, etc.)
+# ===== Local import / backups (cnblogs, etc.) =====
 /import/
+*.db
+*.sqlite
+*.sqlite3
 
-# OS / editor
+# ===== Maintenance tooling (not needed to build/serve site) =====
+/scripts/
+/docs/
+
+# ===== Python (import/repair scripts) =====
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env/
+*.egg-info/
+
+# ===== Node (if ever added) =====
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ===== OS / editor =====
 .DS_Store
 Thumbs.db
+Desktop.ini
 .idea/
 .vscode/
 *.swp
 *~
+*.tmp
+*.temp
+*.log
+
+# ===== Misc local clutter =====
+*.exe
+*.out
+.direnv/
+.env
+.env.*
+!.env.example

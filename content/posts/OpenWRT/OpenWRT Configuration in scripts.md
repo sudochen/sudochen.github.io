@@ -93,7 +93,16 @@ The `config_foreach` procedure takes at least one argument:
 
 In the example below, the `handle_interface` procedure is called for each `config interface` section in `/etc/config/network`. The string `test` is passed as second argument on each invocation.
 
-handle_interface() { local config="$1" local custom="$2" # run commands for every interface section } config_load network config_foreach handle_interface interface test
+```bash
+handle_interface() {
+    local config="$1"
+    local custom="$2"
+    # run commands for every interface section
+}
+
+config_load network
+config_foreach handle_interface interface test
+```
 
 It is possible to abort the iteration from within the callback by returning a non-zero value (`return 1`).
 
@@ -111,7 +120,17 @@ The `config_get` procedure takes at least three arguments:
 
 4. Default (optional), value to return instead if option is unset
 
-... # read the value of "option ifname" into the "iface" variable # $config contains the ID of the current section local iface config_get iface "$config" ifname echo "Interface name is $iface" ...
+```bash
+...
+# read the value of "option ifname" into the "iface" variable
+```
+
+# $config contains the ID of the current section
+local iface
+config_get iface "$config" ifname
+echo "Interface name is $iface"
+...
+```
 
 ## Setting options (config_set)
 
@@ -123,13 +142,21 @@ The `config_set` procedure takes three arguments:
 
 3. Value to assign
 
-... # set the value of "option auto" to "0" # $config contains the ID of the current section config_set "$config" auto 0 ...
+```bash
+...
+# set the value of "option auto" to "0"
+# $config contains the ID of the current section
+config_set "$config" auto 0
+...
+```
 
 Note:
 
 - values changed with `config_set` are only kept in memory. Subsequent calls to `config_get` will return the updated values but the underlying configuration files are *not* altered. If you want to alter values, use the uci_* functions from /lib/config/uci.sh which are automatically included by /etc/functions.sh.
 
 - config_set is arcane and buggy (config_get is fine), use “uci set” instead.
+
+```
 
 ## Direct access
 
@@ -165,7 +192,16 @@ The `config_list_foreach` procedure takes at least three arguments:
 
 4. Additional arguments (optional), all following arguments are passed to the callback procedure as-is
 
-# handle list items in a callback # $config contains the ID of the section handle_animal() { local value="$1" # do something with $value } config_list_foreach "$config" animal handle_animal
+```bash
+# handle list items in a callback
+# $config contains the ID of the section
+handle_animal() {
+    local value="$1"
+    # do something with $value
+}
+
+config_list_foreach "$config" animal handle_animal
+```
 
 Note: for editing value, use the [uci](https://openwrt.org/docs/guide-user/base-system/uci) command line tool.
 
@@ -235,7 +271,13 @@ local ip prefix proto p if interface ...
 
 At most one instance of each selector type is allowed in a filter. The UCI configuration looks like this:
 
-config filter option ip '172.22.0.0/15' option local 'true' option type 'redistribute' option action 'metric 128'
+```bash
+config filter
+    option ip '172.22.0.0/15'
+    option local 'true'
+    option type 'redistribute'
+    option action 'metric 128'
+```
 
 The result of this section should be:
 

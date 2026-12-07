@@ -23,6 +23,8 @@ apt-get install vgabios
 
 ``` c
 ###############################################################
+```
+
 # Configuration file for Bochs
 ###############################################################
 
@@ -52,6 +54,8 @@ keyboard_mapping: enabled=1, map=/usr/share/bochs/keymaps/x11-pc-us.map
 ```
 
 配置完成后执行 bochs -f bochsrc即可
+
+```
 
 # qemu
 

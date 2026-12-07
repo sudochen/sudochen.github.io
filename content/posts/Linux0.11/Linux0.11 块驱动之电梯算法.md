@@ -42,24 +42,42 @@ cnblogsMarkdown: true
 # 2， add_request
 
 ```c
-static void add_request(struct blk_dev_struct * dev, struct request * req) {
-struct request * tmp;
-req->next = NULL;
-cli();
-if (req->bh) req->bh->b_dirt = 0;
-/* * 如果dev当前的请求项为空，表示当前设备没有请求项 * 因此将req作为当前请求项，并立即进行request回调 */ if (!(tmp = dev->current_request)) {
-dev->current_request = req;
-sti();
-(dev->request_fn)();
-return;
-} for (;
-tmp->next;
-tmp = tmp->next) {
-/* * 如果tmp的优先级比req高或者tmp比tmp的下一个的优先级高 * 并且req比tmp的下一个优先高 * 这个算法的目的是让磁头尽可能少的移动从而提高性能 * 电梯算法 */ if ((IN_ORDER(tmp, req) || !IN_ORDER(tmp, tmp->next)) && (IN_ORDER(req, tmp->next))) {
-break;
-}
-} /* * 将req插入request链表中 */ req->next=tmp->next;
-tmp->next=req;
-sti();
+static void add_request(struct blk_dev_struct * dev,
+　　struct request * req)
+{
+    struct request * tmp;
+
+    req->next = NULL;
+    cli();
+    if (req->bh)
+        req->bh->b_dirt = 0;
+    /*
+     * 如果dev当前的请求项为空，表示当前设备没有请求项
+     * 因此将req作为当前请求项，并立即进行request回调
+     */
+    if (!(tmp = dev->current_request)) {
+        dev->current_request = req;
+        sti();
+        (dev->request_fn)();
+        return;
+    }
+    for ( ;tmp->next; tmp = tmp->next) {
+        /*
+         * 如果tmp的优先级比req高或者tmp比tmp的下一个的优先级高
+         * 并且req比tmp的下一个优先高
+         * 这个算法的目的是让磁头尽可能少的移动从而提高性能
+         * 电梯算法
+         */
+        if ((IN_ORDER(tmp, req) || !IN_ORDER(tmp, tmp->next)) &&
+            (IN_ORDER(req, tmp->next))) {
+            break;
+            }
+    }
+    /*
+     * 将req插入request链表中
+     */
+    req->next=tmp->next;
+    tmp->next=req;
+    sti();
 }
 ```

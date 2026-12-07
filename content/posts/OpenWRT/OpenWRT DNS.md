@@ -45,7 +45,24 @@ Sections of the type `dnsmasq` specify per dnsmasq instance the values and optio
 These are the default settings for the common options:
 
 ```bash
-# uci -N show dhcp.@dnsmasq[0] dhcp. @dnsmasq [ 0 ]=dnsmasq dhcp. @dnsmasq [ 0 ].domainneeded= '1' dhcp. @dnsmasq [ 0 ].boguspriv= '1' dhcp. @dnsmasq [ 0 ].filterwin2 k= '0' dhcp. @dnsmasq [ 0 ].localise_queries= '1' dhcp. @dnsmasq [ 0 ].rebind_protection= '1' dhcp. @dnsmasq [ 0 ].rebind_localhost= '1' dhcp. @dnsmasq [ 0 ].local= '/lan/' dhcp. @dnsmasq [ 0 ].domain= 'lan' dhcp. @dnsmasq [ 0 ].expandhosts= '1' dhcp. @dnsmasq [ 0 ].nonegcache= '0' dhcp. @dnsmasq [ 0 ].authoritative= '1' dhcp. @dnsmasq [ 0 ].readethers= '1' dhcp. @dnsmasq [ 0 ].leasefile= '/tmp/dhcp.leases' dhcp. @dnsmasq [ 0 ].resolvfile= '/tmp/resolv.conf.auto' dhcp. @dnsmasq [ 0 ].nonwildcard= '1' dhcp. @dnsmasq [ 0 ].localservice= '1'
+# uci -N show dhcp.@dnsmasq[0]
+dhcp.@dnsmasq[0]=dnsmasq
+dhcp.@dnsmasq[0].domainneeded='1'
+dhcp.@dnsmasq[0].boguspriv='1'
+dhcp.@dnsmasq[0].filterwin2k='0'
+dhcp.@dnsmasq[0].localise_queries='1'
+dhcp.@dnsmasq[0].rebind_protection='1'
+dhcp.@dnsmasq[0].rebind_localhost='1'
+dhcp.@dnsmasq[0].local='/lan/'
+dhcp.@dnsmasq[0].domain='lan'
+dhcp.@dnsmasq[0].expandhosts='1'
+dhcp.@dnsmasq[0].nonegcache='0'
+dhcp.@dnsmasq[0].authoritative='1'
+dhcp.@dnsmasq[0].readethers='1'
+dhcp.@dnsmasq[0].leasefile='/tmp/dhcp.leases'
+dhcp.@dnsmasq[0].resolvfile='/tmp/resolv.conf.auto'
+dhcp.@dnsmasq[0].nonwildcard='1'
+dhcp.@dnsmasq[0].localservice='1'
 ```
 
 Options:
@@ -136,7 +153,14 @@ You can disable a lease pool for a specific interface by specifying the `ignore`
 
 A minimal example of a `dhcp` section is listed below:
 
-# uci -N show dhcp.@dhcp[0] dhcp.@dhcp[0]=dhcp dhcp.@dhcp[0].interface='lan' dhcp.@dhcp[0].start='100' dhcp.@dhcp[0].limit='150' dhcp.@dhcp[0].leasetime='12h'
+```bash
+# uci -N show dhcp.@dhcp[0]
+dhcp.@dhcp[0]=dhcp
+dhcp.@dhcp[0].interface='lan'
+dhcp.@dhcp[0].start='100'
+dhcp.@dhcp[0].limit='150'
+dhcp.@dhcp[0].leasetime='12h'
+```
 
 - `lan` specifies the OpenWrt interface that is served by this DHCP pool
 
