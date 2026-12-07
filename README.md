@@ -1,9 +1,8 @@
-# sudochen.github.io
+# 夏天的风
 
-基于 **Hugo** 的个人博客，主题 `cnblogs-lite` 模仿博客园暗色极简风格（黑底蓝字 + 右侧栏）。
+基于 **Hugo** 的个人博客（`sudochen.github.io`），主题为本地 `lxui`。
 
-线上地址：<https://sudochen.github.io>  
-风格参考：<https://www.cnblogs.com/sudochen>
+线上地址：<https://sudochen.github.io>
 
 ## 本地预览
 
@@ -23,7 +22,12 @@ hugo new content/posts/my-post.md
 
 ```text
 hugo.toml                 站点配置
+content/_index.md         首页
+content/about.md          关于
 content/posts/            文章
-themes/cnblogs-lite/      本地主题（博客园风格）
+static/images/            图片
+themes/lxui/              本地主题
 .github/workflows/hugo.yml
 ```
+
+推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。
