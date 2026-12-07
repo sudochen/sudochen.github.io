@@ -1,9 +1,7 @@
 {{ define "main" }}
-<div class="post">
-  <div class="postTitle">
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  </div>
-  <div class="postDesc">
+<article class="post">
+  <h1 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+  <div class="post-meta">
     posted @ {{ .Date.Format "2006-01-02 15:04" }}
     {{ with .Site.Params.author }}{{ . }}{{ end }}
     {{ with .Params.categories }}
@@ -15,17 +13,16 @@
     {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ "/tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}
     {{ end }}
   </div>
-  <div class="postBody">
+  <div class="post-body">
     {{ .Content }}
   </div>
-
-  <div class="postNav">
+  <nav class="post-nav">
     {{ with .PrevInSection }}
     <a class="prev" href="{{ .RelPermalink }}">« {{ .Title }}</a>
     {{ end }}
     {{ with .NextInSection }}
     <a class="next" href="{{ .RelPermalink }}">{{ .Title }} »</a>
     {{ end }}
-  </div>
-</div>
+  </nav>
+</article>
 {{ end }}

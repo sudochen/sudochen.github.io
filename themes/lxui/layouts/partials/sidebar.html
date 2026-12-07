@@ -1,0 +1,38 @@
+{{ $logo := .Site.Params.logo | default "images/logo.jpg" }}
+<a class="sidebar-logo" href="{{ "/" | relURL }}">
+  <img src="{{ $logo | relURL }}" alt="{{ .Site.Params.blogTitle | default .Site.Title }}">
+</a>
+
+<div class="nav-box">
+  <nav class="nav">
+    <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="active"{{ end }}>首页</a>
+    <a href="{{ "/posts/" | relURL }}"{{ if eq .Section "posts" }} class="active"{{ end }}>文章</a>
+    <a href="{{ "/categories/" | relURL }}"{{ if eq .Type "categories" }} class="active"{{ end }}>分类</a>
+    <a href="{{ "/tags/" | relURL }}"{{ if eq .Type "tags" }} class="active"{{ end }}>标签</a>
+    <a href="{{ "/about/" | relURL }}"{{ if eq .Title "关于" }} class="active"{{ end }}>关于</a>
+    {{ with .Site.Params.github }}
+    <a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
+    {{ end }}
+  </nav>
+</div>
+
+{{ $cats := .Site.Taxonomies.categories }}
+{{ if $cats }}
+<section class="side-block">
+  <h3>随笔分类</h3>
+  <ul>
+    {{ range $name, $taxonomy := $cats }}
+    <li><a href="{{ "/categories/" | relURL }}{{ $name | urlize }}/">{{ $name }}({{ len $taxonomy }})</a></li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+<section class="side-block">
+  <h3>随笔档案</h3>
+  <ul>
+    {{ range first 18 (.Site.RegularPages.GroupByDate "2006年1月") }}
+    <li><a href="{{ "/posts/" | relURL }}">{{ .Key }}({{ len .Pages }})</a></li>
+    {{ end }}
+  </ul>
+</section>

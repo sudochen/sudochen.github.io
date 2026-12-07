@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div class="page-head"><h1>{{ .Title }}</h1></div>
+
+{{ $pages := .Pages }}
+{{ if eq .Section "posts" }}
+  {{ $pages = where .Site.RegularPages "Type" "posts" }}
+{{ end }}
+{{ $paginator := .Paginate $pages }}
+
+<ul class="title-list">
+{{ range $paginator.Pages }}
+  <li>
+    <a class="title-list-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Date }}
+    {{ if not .IsZero }}
+    <time class="title-list-date" datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+    {{ end }}
+    {{ end }}
+  </li>
+{{ end }}
+</ul>
+
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">上一页</a>{{ end }}
+  <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

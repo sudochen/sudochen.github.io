@@ -1,7 +1,7 @@
 baseURL = "https://sudochen.github.io/"
 locale = "zh-cn"
 title = "sudochen"
-theme = "cnblogs-lite"
+theme = "lxui"
 
 enableRobotsTXT = true
 hasCJKLanguage = true
@@ -15,10 +15,11 @@ summaryLength = 120
 
 [params]
   blogTitle = "学习记录"
+  subtitle = "本博客的一些文章来源网络，如有侵权，请联系删除。"
   description = "记录学习、思考与实践"
   author = "sudochen"
   github = "https://github.com/sudochen"
-  announcement = "嵌入式 / Linux / 网络 / OpenWRT 学习笔记"
+  logo = "images/logo.jpg"
   mainSections = ["posts"]
 
 [markup]

@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" (.Site.Params.mainSections | default (slice "posts"))) }}
+<ul class="title-list">
+{{ range $paginator.Pages }}
+  <li>
+    <a class="title-list-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time class="title-list-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  </li>
+{{ end }}
+</ul>
+
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+  {{ if $paginator.HasPrev }}<a href="{{ $paginator.Prev.URL }}">上一页</a>{{ end }}
+  <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{ if $paginator.HasNext }}<a href="{{ $paginator.Next.URL }}">下一页</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

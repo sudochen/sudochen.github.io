@@ -13,25 +13,30 @@
   {{ end }}
 </head>
 <body>
-  <div id="home">
-    <div id="header">
-      <h1><a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a></h1>
-    </div>
-
-    <div id="main">
-      <div id="mainContent">
-        {{ block "main" . }}{{ end }}
+  <div id="app">
+    <div class="topbar">
+      <div class="logo">
+        <a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a>
       </div>
-      {{ partial "sidebar.html" . }}
+      {{ with .Site.Params.subtitle }}
+      <div class="topbar-sub">{{ . }}</div>
+      {{ end }}
     </div>
 
-    <div id="footer">
-      <p>
-        © {{ now.Format "2006" }}
-        <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
-        · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
-      </p>
+    <div class="layout-body">
+      <aside class="sidebar">
+        {{ partial "sidebar.html" . }}
+      </aside>
+      <main class="content">
+        {{ block "main" . }}{{ end }}
+      </main>
     </div>
+
+    <footer class="site-footer">
+      © {{ now.Format "2006" }}
+      <a href="{{ "/" | relURL }}">{{ .Site.Params.author | default .Site.Title }}</a>
+      · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+    </footer>
   </div>
 </body>
 </html>
