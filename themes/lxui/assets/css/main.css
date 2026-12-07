@@ -67,8 +67,96 @@ a:hover {
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.topbar-left {
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 10px 16px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.topbar-search {
+  position: relative;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.topbar-search input {
+  width: 180px;
+  max-width: 42vw;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-on-blue);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.topbar-search input::placeholder {
+  color: var(--text-chrome-muted);
+}
+
+.topbar-search input:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.search-results {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  width: min(360px, 80vw);
+  max-height: 320px;
+  overflow: auto;
+  background: #f4f1ea;
+  border: 1px solid #c5c9d0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  z-index: 40;
+}
+
+.search-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 10px;
+  border-bottom: 1px dashed #d9d4c8;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.search-item:last-child {
+  border-bottom: 0;
+}
+
+.search-item:hover {
+  background: #ebe6dc;
+  text-decoration: none;
+}
+
+.search-item-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.search-item-date {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
 }
 
 .logo {
@@ -200,7 +288,7 @@ a:hover {
 
 .content {
   background: var(--bg-content);
-  padding: 8px 12px 14px;
+  padding: 14px 20px 16px;
   min-width: 0;
 }
 
@@ -222,9 +310,9 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   margin: 0;
-  padding: 4px 0;
+  padding: 2px 0;
   border-bottom: 1px dashed #b8b2a6;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .title-list-link {
@@ -232,7 +320,7 @@ a:hover {
   min-width: 0;
   color: var(--accent);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
 }
 

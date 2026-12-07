@@ -15,12 +15,24 @@
 <body>
   <div id="app">
     <div class="topbar">
-      <div class="logo">
-        <a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a>
+      <div class="topbar-left">
+        <div class="logo">
+          <a href="{{ "/" | relURL }}">{{ .Site.Params.blogTitle | default .Site.Title }}</a>
+        </div>
+        {{ with .Site.Params.subtitle }}
+        <div class="topbar-sub">{{ . }}</div>
+        {{ end }}
       </div>
-      {{ with .Site.Params.subtitle }}
-      <div class="topbar-sub">{{ . }}</div>
-      {{ end }}
+      <div class="topbar-search">
+        <input
+          id="site-search-input"
+          type="search"
+          placeholder="搜索文章"
+          autocomplete="off"
+          data-index="{{ "index.json" | relURL }}"
+        >
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
     </div>
 
     <div class="layout-body">
@@ -38,5 +50,6 @@
       · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
     </footer>
   </div>
+  <script src="{{ "js/search.js" | relURL }}" defer></script>
 </body>
 </html>

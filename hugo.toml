@@ -8,10 +8,10 @@ hasCJKLanguage = true
 summaryLength = 120
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 50
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "JSON"]
 
 [params]
   blogTitle = "学习记录"
