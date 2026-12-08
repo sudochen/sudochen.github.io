@@ -1,10 +1,10 @@
 :root {
-  --bg-page: #d7e6f2;
-  --bg-page-2: #c4d7e8;
+  --bg-page: #e4e7e2;
+  --bg-page-2: #d6dbd4;
   --card: #ffffff;
-  --card-soft: #f2f6fa;
-  --brand: #2a5f82;
-  --brand-soft: #3d7aa0;
+  --card-soft: #f8f9f7;
+  --brand: #184860;
+  --brand-soft: #2f6a8c;
   --fg: #2c3540;
   --fg-muted: #6b7684;
   --accent: #2b8fc4;
@@ -28,14 +28,14 @@ html, body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
-  background-color: #cfe0ef;
+  background-color: #dde2da;
   background-image:
-    linear-gradient(rgba(40, 90, 130, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(40, 90, 130, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(70, 140, 190, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(70, 140, 190, 0.05) 1px, transparent 1px),
-    radial-gradient(circle, rgba(40, 90, 130, 0.1) 1px, transparent 1.5px),
-    linear-gradient(#d7e6f2, #d7e6f2);
+    linear-gradient(rgba(70, 80, 65, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 80, 65, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(90, 100, 85, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 100, 85, 0.04) 1px, transparent 1px),
+    radial-gradient(circle, rgba(70, 80, 65, 0.08) 1px, transparent 1.5px),
+    linear-gradient(#e4e7e2, #e4e7e2);
   background-size:
     40px 40px,
     40px 40px,
@@ -87,7 +87,7 @@ a:hover { text-decoration: underline; }
 .side-brand {
   padding: 36px 16px 34px;
   border-radius: var(--radius) var(--radius) 0 0;
-  background: #1e4a68;
+  background: #12364f;
   color: #f4f7fa;
 }
 
@@ -363,7 +363,16 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
   text-align: left;
   color: #f4f7fa;
-  background: linear-gradient(33deg, var(--brand) 0 38.2%, #6a9fbf 38.2% 100%);
+  background-color: var(--brand);
+  background-image:
+    repeating-linear-gradient(
+      33deg,
+      rgba(255, 255, 255, 0.14) 0 1px,
+      transparent 1px 5px,
+      rgba(0, 0, 0, 0.16) 5px 6px,
+      transparent 6px 10px
+    ),
+    linear-gradient(33deg, var(--brand) 0 38.2%, #6a9fbf 38.2% 100%);
 }
 
 .panel-page > .panel-title:first-child,
