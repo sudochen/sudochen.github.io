@@ -16,7 +16,7 @@ summaryLength = 120
     weight = 1
 
 [pagination]
-  pagerSize = 15
+  pagerSize = 20
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
