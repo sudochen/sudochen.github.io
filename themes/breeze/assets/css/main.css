@@ -740,7 +740,11 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
 .home-latest-list li:last-child { border-bottom: 0; }
 
 .home-latest-list a {
+  flex: 1 1 auto;
   min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--fg) !important;
   text-decoration: none !important;
   font-weight: 500;
