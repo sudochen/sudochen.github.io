@@ -1,7 +1,0 @@
-name = "lxui"
-license = "MIT"
-description = "Blog theme styled after LXUI interface"
-min_version = "0.120.0"
-
-[author]
-  name = "sudochen"

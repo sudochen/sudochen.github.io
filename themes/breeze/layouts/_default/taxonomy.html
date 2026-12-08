@@ -1,34 +1,25 @@
 {{ define "main" }}
 {{ $paginator := .Paginate .Pages }}
 
-<article class="panel panel-page panel-heading">
-  <h1 class="panel-title">{{ .Title }}</h1>
-</article>
-
-{{ range $paginator.Pages }}
-<article class="panel post-card">
-  <h2 class="post-card-title">
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  </h2>
-  <div class="post-card-meta">
-    <span>{{ .Site.Params.author | default .Site.Title }}</span>
-    {{ with .Date }}
-    {{ if not .IsZero }}
-    <span>发布于 {{ .Format "2006-01-02" }}</span>
+<section class="panel panel-page home-latest">
+  <h1 class="home-latest-title">{{ .Title }}</h1>
+  {{ if $paginator.Pages }}
+  <ul class="home-latest-list">
+    {{ range $paginator.Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Date }}
+      {{ if not .IsZero }}
+      <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+      {{ end }}
+      {{ end }}
+    </li>
     {{ end }}
-    {{ end }}
-  </div>
-  {{ with .Summary }}
-  <div class="post-card-summary">{{ . | plainify | truncate 160 }}</div>
-  {{ end }}
-  <a class="read-more" href="{{ .RelPermalink }}">阅读全文 »</a>
-</article>
-{{ else }}
-<article class="panel panel-page">
-  <h1 class="panel-title">{{ $.Title }}</h1>
+  </ul>
+  {{ else }}
   <p class="muted">暂无内容。</p>
-</article>
-{{ end }}
+  {{ end }}
+</section>
 
 {{ if gt $paginator.TotalPages 1 }}
 <nav class="pager">

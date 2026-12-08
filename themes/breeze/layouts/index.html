@@ -9,4 +9,27 @@
     {{ .Content }}
   </div>
 </article>
+
+{{ $posts := where .Site.RegularPages "Type" "in" (.Site.Params.mainSections | default (slice "posts")) }}
+{{ $latest := first 10 $posts }}
+{{ if $latest }}
+<section class="panel panel-page home-latest">
+  <h2 class="home-latest-title">最新文章</h2>
+  <ul class="home-latest-list">
+    {{ range $latest }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Date }}
+      {{ if not .IsZero }}
+      <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+      {{ end }}
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  <p class="home-more">
+    <a class="home-more-link" href="{{ "/posts/" | relURL }}">查看全部文章 »</a>
+  </p>
+</section>
+{{ end }}
 {{ end }}

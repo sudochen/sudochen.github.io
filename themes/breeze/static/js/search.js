@@ -35,6 +35,14 @@
     return hay.indexOf(q) !== -1;
   }
 
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function render(results, q) {
     if (!q) {
       panel.innerHTML = "";
@@ -49,9 +57,9 @@
     panel.innerHTML = results
       .slice(0, 12)
       .map(function (item) {
-        const title = item.title || "";
-        const date = item.date || "";
-        const href = item.permalink || "#";
+        const title = escapeHtml(item.title || "");
+        const date = escapeHtml(item.date || "");
+        const href = escapeHtml(item.permalink || "#");
         return (
           '<a class="search-item" href="' +
           href +
@@ -81,12 +89,15 @@
   }
 
   let timer = null;
-  input.addEventListener("input", function () {
+  function scheduleSearch() {
     clearTimeout(timer);
     timer = setTimeout(function () {
       runSearch(input.value);
     }, 120);
-  });
+  }
+
+  input.addEventListener("input", scheduleSearch);
+  input.addEventListener("compositionend", scheduleSearch);
 
   input.addEventListener("focus", function () {
     loadIndex();

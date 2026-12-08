@@ -1,6 +1,6 @@
 name = "breeze"
 license = "MIT"
-description = "夏天的风 — left sidebar cards + content cards, no background image"
+description = "笨拙的海鸥 — left sidebar cards + content cards"
 min_version = "0.120.0"
 
 [author]

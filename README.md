@@ -1,4 +1,4 @@
-# 夏天的风
+# 笨拙的海鸥
 
 基于 **Hugo** 的个人博客（`sudochen.github.io`），当前主题为本地 `breeze`。
 
