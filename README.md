@@ -1,6 +1,6 @@
 # 夏天的风
 
-基于 **Hugo** 的个人博客（`sudochen.github.io`），主题为本地 `lxui`。
+基于 **Hugo** 的个人博客（`sudochen.github.io`），当前主题为本地 `breeze`。
 
 线上地址：<https://sudochen.github.io>
 
@@ -26,8 +26,11 @@ content/_index.md         首页
 content/about.md          关于
 content/posts/            文章
 static/images/            图片
-themes/lxui/              本地主题
+themes/breeze/            当前主题（左侧栏卡片布局）
+themes/lxui/              旧主题（可切换）
 .github/workflows/hugo.yml
 ```
+
+切换主题：在 `hugo.toml` 里改 `theme = "breeze"` 或 `"lxui"`。
 
 推送到 `main` 后由 GitHub Actions 自动构建并发布到 GitHub Pages。

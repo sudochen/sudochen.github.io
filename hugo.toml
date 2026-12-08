@@ -1,7 +1,7 @@
 baseURL = "https://sudochen.github.io/"
 locale = "zh-cn"
 title = "夏天的风"
-theme = "lxui"
+theme = "breeze"
 
 enableRobotsTXT = true
 hasCJKLanguage = true
@@ -15,7 +15,7 @@ summaryLength = 120
 
 [params]
   blogTitle = "夏天的风"
-  subtitle = "本博客的一些文章来源网络，如有侵权，请联系删除。"
+  subtitle = "嵌入式 Linux · 驱动 · 网络笔记"
   description = "嵌入式 Linux、驱动与网络相关的学习笔记"
   author = "sudochen"
   github = "https://github.com/sudochen"

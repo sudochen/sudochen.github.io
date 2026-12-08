@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}zh-CN{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  {{ with resources.Get "css/main.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{ end }}
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+  {{ end }}
+</head>
+<body>
+  <div class="site">
+    <aside class="sidebar">
+      {{ partial "sidebar.html" . }}
+    </aside>
+    <div class="main-wrap">
+      <main class="main">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="site-footer">
+        © {{ now.Format "2006" }}
+        <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+        · Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a>
+      </footer>
+    </div>
+  </div>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单">☰</button>
+  <script src="{{ "js/search.js" | relURL }}" defer></script>
+  <script src="{{ "js/ui.js" | relURL }}" defer></script>
+</body>
+</html>

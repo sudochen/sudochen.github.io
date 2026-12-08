@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ $paginator := .Paginate .Pages }}
+
+<article class="panel panel-page panel-heading">
+  <h1 class="panel-title">{{ .Title }}</h1>
+</article>
+
+{{ range $paginator.Pages }}
+<article class="panel post-card">
+  <h2 class="post-card-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </h2>
+  <div class="post-card-meta">
+    <span>{{ .Site.Params.author | default .Site.Title }}</span>
+    {{ with .Date }}
+    {{ if not .IsZero }}
+    <span>发布于 {{ .Format "2006-01-02" }}</span>
+    {{ end }}
+    {{ end }}
+  </div>
+  {{ with .Summary }}
+  <div class="post-card-summary">{{ . | plainify | truncate 160 }}</div>
+  {{ end }}
+  <a class="read-more" href="{{ .RelPermalink }}">阅读全文 »</a>
+</article>
+{{ else }}
+<article class="panel panel-page">
+  <h1 class="panel-title">{{ $.Title }}</h1>
+  <p class="muted">暂无内容。</p>
+</article>
+{{ end }}
+
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+  {{ if $paginator.HasPrev }}
+  <a href="{{ $paginator.Prev.URL }}">上一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">上一页</span>
+  {{ end }}
+  <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{ if $paginator.HasNext }}
+  <a href="{{ $paginator.Next.URL }}">下一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">下一页</span>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="panel panel-page">
+  {{ if not .Params.hidemeta }}
+  <h1 class="panel-title">{{ .Title }}</h1>
+  <div class="post-card-meta">
+    <span>{{ .Site.Params.author | default .Site.Title }}</span>
+    <span>发布于 {{ .Date.Format "2006-01-02" }}</span>
+    {{ with .GetTerms "categories" }}
+    <span>
+      {{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}
+    </span>
+    {{ end }}
+  </div>
+  {{ end }}
+  <div class="markdown-body">
+    {{ .Content }}
+  </div>
+  {{ if not .Params.hidemeta }}
+  <nav class="post-nav">
+    {{ with .PrevInSection }}
+    <a class="prev" href="{{ .RelPermalink }}">« {{ .Title }}</a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}">{{ .Title }} »</a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

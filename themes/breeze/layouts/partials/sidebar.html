@@ -1,0 +1,66 @@
+{{ $posts := where .Site.RegularPages "Type" "in" (.Site.Params.mainSections | default (slice "posts")) }}
+{{ $author := .Site.Params.author | default .Site.Title }}
+{{ $logo := .Site.Params.logo | default "images/logo.jpg" }}
+
+<div class="side-card side-nav">
+  <div class="side-brand">
+    <a class="side-brand-title" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    <p class="side-brand-sub">{{ .Site.Params.subtitle | default .Site.Params.description }}</p>
+  </div>
+  <nav class="side-menu">
+    <a class="side-link{{ if .IsHome }} is-active{{ end }}" href="{{ "/" | relURL }}">
+      <span class="side-ico" aria-hidden="true">⌂</span>首页
+    </a>
+    <a class="side-link{{ if or (eq .Section "posts") (and (eq .Type "posts") (ne .Kind "taxonomy") (ne .Kind "term")) }} is-active{{ end }}" href="{{ "/posts/" | relURL }}">
+      <span class="side-ico" aria-hidden="true">☰</span>文章
+    </a>
+    <a class="side-link{{ if or (eq .Data.Singular "category") (and (eq .Kind "taxonomy") (eq .Type "categories")) }} is-active{{ end }}" href="{{ "/categories/" | relURL }}">
+      <span class="side-ico" aria-hidden="true">▦</span>分类
+    </a>
+    <a class="side-link{{ if or (eq .Data.Singular "tag") (and (eq .Kind "taxonomy") (eq .Type "tags")) }} is-active{{ end }}" href="{{ "/tags/" | relURL }}">
+      <span class="side-ico" aria-hidden="true">＃</span>标签
+    </a>
+    <a class="side-link{{ if eq .Title "关于" }} is-active{{ end }}" href="{{ "/about/" | relURL }}">
+      <span class="side-ico" aria-hidden="true">☺</span>关于
+    </a>
+  </nav>
+  <div class="side-search">
+    <label class="side-search-label" for="site-search-input">搜索</label>
+    <div class="side-search-box">
+      <input
+        id="site-search-input"
+        type="search"
+        placeholder="搜索文章…"
+        autocomplete="off"
+        data-index="{{ "index.json" | relURL }}"
+        aria-label="搜索"
+      >
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <div id="site-search-results" class="search-results" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="side-card side-profile">
+  <a class="profile-avatar" href="{{ "/about/" | relURL }}">
+    <img src="{{ $logo | relURL }}" alt="{{ $author }}">
+  </a>
+  <div class="profile-name">{{ $author }}</div>
+  <div class="profile-stats">
+    <a href="{{ "/posts/" | relURL }}">
+      <strong>{{ len $posts }}</strong>
+      <span>文章</span>
+    </a>
+    <a href="{{ "/categories/" | relURL }}">
+      <strong>{{ len .Site.Taxonomies.categories }}</strong>
+      <span>分类</span>
+    </a>
+    <a href="{{ "/tags/" | relURL }}">
+      <strong>{{ len .Site.Taxonomies.tags }}</strong>
+      <span>标签</span>
+    </a>
+  </div>
+  {{ with .Site.Params.github }}
+  <a class="profile-github" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>
+  {{ end }}
+</div>

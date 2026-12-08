@@ -1,0 +1,7 @@
+name = "breeze"
+license = "MIT"
+description = "夏天的风 — left sidebar cards + content cards, no background image"
+min_version = "0.120.0"
+
+[author]
+  name = "sudochen"
