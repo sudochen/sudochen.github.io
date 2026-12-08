@@ -20,17 +20,17 @@
         s.src = "https://giscus.app/client.js";
         s.async = true;
         s.crossOrigin = "anonymous";
-        s.setAttribute("data-repo", {{ $g.repo | jsonify }});
-        s.setAttribute("data-repo-id", {{ $g.repoId | jsonify }});
-        s.setAttribute("data-category", {{ $g.category | jsonify }});
-        s.setAttribute("data-category-id", {{ $g.categoryId | jsonify }});
-        s.setAttribute("data-mapping", {{ ($g.mapping | default "pathname") | jsonify }});
-        s.setAttribute("data-strict", {{ ($g.strict | default "0") | jsonify }});
-        s.setAttribute("data-reactions-enabled", {{ ($g.reactionsEnabled | default "1") | jsonify }});
-        s.setAttribute("data-emit-metadata", {{ ($g.emitMetadata | default "0") | jsonify }});
-        s.setAttribute("data-input-position", {{ ($g.inputPosition | default "bottom") | jsonify }});
+        s.setAttribute("data-repo", "{{ $g.repo }}");
+        s.setAttribute("data-repo-id", "{{ $g.repoId }}");
+        s.setAttribute("data-category", "{{ $g.category }}");
+        s.setAttribute("data-category-id", "{{ $g.categoryId }}");
+        s.setAttribute("data-mapping", "{{ $g.mapping | default "pathname" }}");
+        s.setAttribute("data-strict", "{{ $g.strict | default "0" }}");
+        s.setAttribute("data-reactions-enabled", "{{ $g.reactionsEnabled | default "1" }}");
+        s.setAttribute("data-emit-metadata", "{{ $g.emitMetadata | default "0" }}");
+        s.setAttribute("data-input-position", "{{ $g.inputPosition | default "bottom" }}");
         s.setAttribute("data-theme", theme);
-        s.setAttribute("data-lang", {{ ($g.lang | default "zh-CN") | jsonify }});
+        s.setAttribute("data-lang", "zh-CN");
         document.currentScript.parentNode.insertBefore(s, document.currentScript);
       })();
     </script>
