@@ -12,11 +12,21 @@
   {{ with resources.Get "css/main.css" | minify }}
   <style>{{ .Content | safeCSS }}</style>
   {{ end }}
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   {{ range .AlternativeOutputFormats }}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
   {{ end }}
 </head>
 <body>
+  {{ partial "header.html" . }}
   <div class="site">
     <aside class="sidebar">
       {{ partial "sidebar.html" . }}
@@ -34,6 +44,6 @@
   </div>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单">☰</button>
   <script src="{{ "js/search.js" | relURL }}" defer></script>
-  <script src="{{ "js/ui.js" | relURL }}" defer></script>
+  <script src="{{ "js/ui.js" | relURL }}?v=2" defer></script>
 </body>
 </html>
