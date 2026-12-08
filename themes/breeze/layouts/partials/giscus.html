@@ -1,0 +1,31 @@
+{{ $g := .Site.Params.giscus }}
+{{ if and $g $g.enable $g.repoId $g.categoryId }}
+{{ $show := true }}
+{{ if isset .Params "comments" }}
+  {{ $show = .Params.comments }}
+{{ else if ne .Section "posts" }}
+  {{ $show = false }}
+{{ end }}
+{{ if $show }}
+<section class="panel panel-page giscus-wrap" aria-label="评论">
+  <h2 class="panel-title">评论</h2>
+  <div class="giscus-body">
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ $g.repo }}"
+      data-repo-id="{{ $g.repoId }}"
+      data-category="{{ $g.category }}"
+      data-category-id="{{ $g.categoryId }}"
+      data-mapping="{{ $g.mapping | default "pathname" }}"
+      data-strict="{{ $g.strict | default "0" }}"
+      data-reactions-enabled="{{ $g.reactionsEnabled | default "1" }}"
+      data-emit-metadata="{{ $g.emitMetadata | default "0" }}"
+      data-input-position="{{ $g.inputPosition | default "bottom" }}"
+      data-theme="{{ $g.theme | default "preferred_color_scheme" }}"
+      data-lang="{{ $g.lang | default "zh-CN" }}"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </div>
+</section>
+{{ end }}
+{{ end }}
