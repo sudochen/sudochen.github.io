@@ -32,13 +32,13 @@
       <main class="main">
         {{ block "main" . }}{{ end }}
       </main>
-      <footer class="site-footer">
-        © {{ now.Format "2006" }}
-        <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
-        · 由 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 驱动
-      </footer>
     </div>
   </div>
+  <footer class="site-footer">
+    © {{ now.Format "2006" }}
+    <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    · 由 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 驱动
+  </footer>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单">☰</button>
   <script src="{{ "js/search.js" | relURL }}" defer></script>
   <script src="{{ "js/ui.js" | relURL }}?v=4" defer></script>
