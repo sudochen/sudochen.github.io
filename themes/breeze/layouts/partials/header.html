@@ -4,6 +4,7 @@
 {{ $isAbout := or (eq .Title "关于") (in .RelPermalink "/about/") }}
 <header class="site-head">
   <div class="site-head-inner">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-controls="site-sidebar">☰</button>
     <nav class="site-head-nav" aria-label="主导航">
       <a class="site-head-link{{ if .IsHome }} is-active{{ end }}" href="{{ "/" | relURL }}">首页</a>
       <a class="site-head-link{{ if $isPosts }} is-active{{ end }}" href="{{ "/posts/" | relURL }}">文章</a>
