@@ -149,11 +149,12 @@ int __mod_timer(struct timer_list *timer)
 }
 ```
 
-由以上代码我们可以知道，同一个 timer 只能被提交一次。但是同一个 timer 是有可能在不同的 CPU 上同时运行的，我们可以试想这样一个场景：
+由以上代码我们可以知道，同一个 timer 只能被提交一次。**且同一个timer不会并发。**~~但是同一个 timer 是有可能在不同的 CPU 上同时运行的，~~
+我们可以试想这样一个场景：
 
 - CPU0 注册一个 timer，并已经在 CPU0 上运行了
 - CPU1 也注册了这个 timer；因为运行的 timer 已经在链表上删除了且没有获取 `base->lock`，因此 `lock_timer_base` 和 `timer_pending` 都可以向下执行并注册成功（只能在当前 base 上，看上面的注释）
-- 假设此 timer 的时间非常短，CPU1 的 timer 在注册完成后由于系统的一次中断立刻执行，此时同一个 timer 在 CPU0 和 CPU1 并发
+- ~~假设此 timer 的时间非常短，CPU1 的 timer 在注册完成后由于系统的一次中断立刻执行，此时同一个 timer 在 CPU0 和 CPU1 并发~~
 - 如果正在注册的 timer 就是正在运行的 timer，则 base 不变，因此同一个 timer 不可能同时在两个 CPU 上执行
 
 以上是个人的一个理解，如果错误，还请指出。
