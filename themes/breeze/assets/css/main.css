@@ -35,7 +35,7 @@
   --nav-row-hover: linear-gradient(180deg, #f5fafd 0%, #dceef8 45%, #c5e0f2 100%);
   --nav-row-active: linear-gradient(180deg, #d4e8f6 0%, #b4d4ec 45%, #93c2e2 100%);
   /* Padavan-like title bar */
-  --title-bar: linear-gradient(180deg, #52a8e6 0%, #2f86d4 42%, #1c69b0 100%);
+  --title-bar: linear-gradient(180deg, #90c3e7 0%, #306da3 42%, #1c69b0 100%);
   --btn-face: linear-gradient(180deg, #5aa6e8 0%, #2f80d1 60%, #2469b0 100%);
   --btn-face-hover: linear-gradient(180deg, #6bb2ef 0%, #3a8fda 60%, #2a74bc 100%);
   --btn-face-press: linear-gradient(180deg, #2469b0 0%, #2f80d1 100%);
@@ -85,7 +85,7 @@ html[data-theme="dark"] {
   --nav-row: linear-gradient(180deg, #454545 0%, #333 45%, #262626 100%);
   --nav-row-hover: linear-gradient(180deg, #4a5a6a 0%, #354554 45%, #2a3846 100%);
   --nav-row-active: linear-gradient(180deg, #3a5878 0%, #2a4560 48%, #1f354c 100%);
-  --title-bar: linear-gradient(180deg, #52a8e6 0%, #2f86d4 42%, #1c69b0 100%);
+  --title-bar: linear-gradient(180deg, #90c3e7 0%, #306da3 42%, #1c69b0 100%);
   --btn-face: linear-gradient(180deg, #5aa6e8 0%, #2f80d1 60%, #1f5f9e 100%);
   --btn-face-hover: linear-gradient(180deg, #6bb2ef 0%, #3a8fda 60%, #2469b0 100%);
   --btn-face-press: linear-gradient(180deg, #1f5f9e 0%, #2f80d1 100%);
