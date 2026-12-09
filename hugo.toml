@@ -1,6 +1,6 @@
 baseURL = "https://sudochen.github.io/"
 title = "笨拙的海鸥"
-theme = "breeze"
+theme = "gull"
 defaultContentLanguage = "zh-cn"
 defaultContentLanguageInSubdir = false
 
@@ -25,10 +25,40 @@ summaryLength = 120
   blogTitle = "笨拙的海鸥"
   subtitle = "嵌入式 Linux · 驱动 · 网络笔记"
   description = "嵌入式 Linux、驱动与网络相关的学习笔记"
-  author = "sudochen"
   github = "https://github.com/sudochen"
   logo = "images/logo.jpg"
   mainSections = ["posts"]
+
+  # Web App 名称（覆盖主题默认的 My cool site）
+  [params.app]
+    title = "笨拙的海鸥"
+
+  # 顶部标题（覆盖主题默认的 My cool site）
+  [params.header.title]
+    name = "笨拙的海鸥"
+
+  # 首页个人资料区
+  [params.home.profile]
+    title = "笨拙的海鸥"
+    subtitle = "嵌入式 Linux · 驱动 · 网络笔记"
+
+  [params.author]
+    name = "sudochen"
+    email = ""          # 选填
+    link = ""           # 选填，比如你的 GitHub 主页链接
+
+  # 搜索（gull 原生：Fuse + index.json，头部会出现搜索入口）
+  [params.search]
+    enable = true
+    type = "fuse"
+    placeholder = "搜索文章…"
+    maxResultLength = 10
+    snippetLength = 30
+    highlightTag = "em"
+
+  # 主页不显示文章列表
+  [params.home.posts]
+    enable = false
 
   [params.giscus]
     enable = true
@@ -45,6 +75,9 @@ summaryLength = 120
     lang = "zh-CN"
 
 [markup]
+  [markup.goldmark]
+    [markup.goldmark.renderHooks.link]
+      useEmbedded = "always"
   [markup.goldmark.renderer]
     unsafe = true
   [markup.highlight]
@@ -56,3 +89,31 @@ summaryLength = 120
 [taxonomies]
   category = "categories"
   tag = "tags"
+
+# 顶部导航菜单
+[menu]
+  [[menu.main]]
+    weight = 1
+    identifier = "home"
+    name = "首页"
+    url = "/"
+  [[menu.main]]
+    weight = 2
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+  [[menu.main]]
+    weight = 3
+    identifier = "categories"
+    name = "分类"
+    url = "/categories/"
+  [[menu.main]]
+    weight = 4
+    identifier = "tags"
+    name = "标记"
+    url = "/tags/"
+  [[menu.main]]
+    weight = 5
+    identifier = "about"
+    name = "关于"
+    url = "/about/"

@@ -1,5 +1,5 @@
 {{ $posts := where .Site.RegularPages "Type" "in" (.Site.Params.mainSections | default (slice "posts")) }}
-{{ $author := .Site.Params.author | default .Site.Title }}
+{{ $author := partial "function/author-name.html" . }}
 {{ $logo := .Site.Params.logo | default "images/logo.jpg" }}
 
 <div class="side-card side-nav">

@@ -1,4 +1,4 @@
-name = "breeze"
+name = "lxui"
 license = "MIT"
 description = "笨拙的海鸥 — left sidebar cards + content cards"
 min_version = "0.120.0"

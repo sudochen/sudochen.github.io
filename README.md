@@ -1,6 +1,6 @@
 # 笨拙的海鸥
 
-基于 **Hugo** 的个人博客（`sudochen.github.io`），主题为本地 `breeze`。
+基于 **Hugo** 的个人博客（`sudochen.github.io`），主题为本地 `lxui`。
 
 线上地址：<https://sudochen.github.io>
 
@@ -22,11 +22,13 @@ hugo new content/posts/my-post.md
 
 ```text
 hugo.toml                 站点配置
-content/_index.md         首页
+content/_index.md         首页（gull）
+content/lxui-home.md      首页（lxui）
 content/about.md          关于
 content/posts/            文章
 static/images/            图片
-themes/breeze/            主题（左侧栏卡片布局）
+themes/gull/              主题（LoveIt 风格，头部无标题）
+themes/lxui/              主题（左侧栏卡片布局）
 .github/workflows/hugo.yml
 ```
 

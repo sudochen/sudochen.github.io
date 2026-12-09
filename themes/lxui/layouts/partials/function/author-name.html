@@ -1,0 +1,13 @@
+{{- /* 解析作者名，兼容两种配置：
+       author = "sudochen"                (字符串)
+       [params.author]                    (表格)
+         name = "sudochen"
+*/ -}}
+{{- $author := site.Params.author -}}
+{{- $name := "" -}}
+{{- if reflect.IsMap $author -}}
+  {{- $name = $author.name -}}
+{{- else -}}
+  {{- $name = $author -}}
+{{- end -}}
+{{- return ($name | default site.Title) -}}

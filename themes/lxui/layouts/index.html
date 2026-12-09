@@ -1,12 +1,15 @@
 {{ define "main" }}
+{{/* lxui 首页内容独立：读取 content/lxui-home.md，不与其他主题共用 content/_index.md */}}
+{{ $home := . }}
+{{ with site.GetPage "/lxui-home" }}{{ $home = . }}{{ end }}
 <article class="panel panel-page">
-  {{ if not .Params.hidemeta }}
-  <h1 class="panel-title">{{ .Title | default "首页" }}</h1>
+  {{ if not $home.Params.hidemeta }}
+  <h1 class="panel-title">{{ $home.Title | default "首页" }}</h1>
   {{ else }}
   <h1 class="panel-title brand-title">{{ .Site.Title }}</h1>
   {{ end }}
   <div class="markdown-body home-markdown">
-    {{ .Content }}
+    {{ $home.Content }}
   </div>
 </article>
 
