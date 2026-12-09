@@ -143,6 +143,7 @@ html[data-theme="dark"] .brand-title {
 html, body {
   margin: 0;
   padding: 0;
+  min-width: 360px;
   min-height: 100%;
   color: var(--fg);
   font-family: var(--font-sans);
@@ -176,6 +177,7 @@ a:hover { text-decoration: underline; }
   right: 0;
   z-index: 50;
   width: 100%;
+  min-width: 360px;
   height: var(--site-head);
   background: #111;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -1021,36 +1023,14 @@ html[data-theme="dark"] .site-footer a:hover {
 }
 
 @media (max-width: 900px) {
-  :root {
-    --site-head-row: 40px;
-    --site-head: 84px;
-  }
-
   .site {
     grid-template-columns: 1fr;
     width: min(720px, calc(100% - 32px));
     margin: 10px auto;
   }
 
-  .site-head-inner {
-    flex-wrap: wrap;
-    align-content: stretch;
-  }
-
-  .site-head-nav {
-    flex: 1 1 100%;
-    width: 100%;
-  }
-
-  .site-head-tools {
-    flex: 1 1 100%;
-    width: 100%;
-    margin-left: 0;
-    padding: 0 0 6px;
-  }
-
   .site-head-link { padding: 0 10px; }
-  .head-search { max-width: none; flex: 1 1 auto; }
+  .head-search { display: none; }
 
   .sidebar {
     position: fixed;
