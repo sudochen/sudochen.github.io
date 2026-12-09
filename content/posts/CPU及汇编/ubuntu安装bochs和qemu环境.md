@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15994418.html"
 cnblogsMarkdown: true
 ---
 
-# bochs
+## bochs
 
 我使用的是ubuntu16.04
 
@@ -18,11 +18,11 @@ apt-get install xorg-dev
 apt-get install bochs-x
 apt-get install vgabios
 ```
+
 如下是一个可以用的bochs配置文件，我主要用于学习linux0.11的源码
 
-```c
+```text
 ###############################################################
-```
 # Configuration file for Bochs
 ###############################################################
 
@@ -49,14 +49,14 @@ mouse: enabled=0
 
 # enable key mapping, using US layout as default.
 keyboard_mapping: enabled=1, map=/usr/share/bochs/keymaps/x11-pc-us.map
-```text
-
-配置完成后执行 bochs -f bochsrc即可
 ```
-# qemu
 
-apt安装qemu后，使用软盘启动盘 Image，外加一个硬盘. rootfs/hdc-0.11.img
+配置完成后执行 `bochs -f bochsrc` 即可
 
-```c
+## qemu
+
+apt安装qemu后，使用软盘启动盘 Image，外加一个硬盘 `rootfs/hdc-0.11.img`
+
+```bash
 qemu-system-i386 -m 64M -boot a -fda Image -hda ./rootfs/hdc-0.11.img
 ```

@@ -9,17 +9,17 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15930225.html"
 cnblogsMarkdown: true
 ---
 
-**本文为网上转载，出处已经找不到了，如果侵权，请联系删除**
+本文为网上转载，出处已经找不到了，如果侵权，请联系删除。
 
-**1、前言**
+## 1、前言
 
-　　为了使程序方便扩展，具备通用性，可以采用插件形式。采用异步事件驱动模型，保证主程序逻辑不变，将各个业务已动态链接库的形式加载进来，这就是所谓的插件。linux提供了加载和处理动态链接库的系统调用，非常方便。本文先从使用上进行总结，涉及到基本的操作方法，关于动态链接库的本质及如何加载进来，需要进一步学习，后续继续补充。如何将程序设计为插件形式，挖掘出主题和业务之间的关系，需要进一步去学习。
+为了使程序方便扩展，具备通用性，可以采用插件形式。采用异步事件驱动模型，保证主程序逻辑不变，将各个业务已动态链接库的形式加载进来，这就是所谓的插件。linux 提供了加载和处理动态链接库的系统调用，非常方便。本文先从使用上进行总结，涉及到基本的操作方法，关于动态链接库的本质及如何加载进来，需要进一步学习，后续继续补充。如何将程序设计为插件形式，挖掘出主题和业务之间的关系，需要进一步去学习。
 
-**2、生产动态链接库**
+## 2、生产动态链接库
 
-编译参数 **gcc -fPIC -shared **
+编译参数：`gcc -fPIC -shared`
 
-例如将如下程序编译为动态链接库libcaculate.so，程序如下：
+例如将如下程序编译为动态链接库 `libcaculate.so`，程序如下：
 
 ```c
 int add(int a,int b)
@@ -42,13 +42,18 @@ int div(int a, int b)
     return (a / b);
 }
 ```
-编译如下： **gcc -fPIC -shared caculate.c -o libcaculate.so **
+
+编译如下：
+
+```bash
+gcc -fPIC -shared caculate.c -o libcaculate.so
+```
 
 ![](/images/linking-dlopen-dlsym-dlclose-buildru-xia-gcc-fpic-shared-caculate-c-o-libcac-01.png)
 
-**3、dlopen、dlsym函数介绍**
+## 3、dlopen、dlsym 函数介绍
 
-      在linux上man dlopen可以看到使用说明，函数声明如下：
+在 linux 上 `man dlopen` 可以看到使用说明，函数声明如下：
 
 ```c
 #include <dlfcn.h>
@@ -57,12 +62,13 @@ char *dlerror(void);
 void *dlsym(void *handle, const char *symbol);
 int dlclose(void *handle);
 ```
-　　dlopen以指定模式打开指定的动态连接库文件，并返回一个句柄给调用进程，dlerror返回出现的错误，dlsym通过句柄和连接符名称获取函数名或者变量名，dlclose来卸载打开的库。 dlopen打开模式如下：
 
-　　**RTLD_LAZY 暂缓决定，等有需要时再解出符号
-　　RTLD_NOW 立即决定，返回前解除所有未决定的符号。**
+`dlopen` 以指定模式打开指定的动态连接库文件，并返回一个句柄给调用进程，`dlerror` 返回出现的错误，`dlsym` 通过句柄和连接符名称获取函数名或者变量名，`dlclose` 来卸载打开的库。`dlopen` 打开模式如下：
 
-采用上面生成的libcaculate.so，写个测试程序如下：
+- `RTLD_LAZY`：暂缓决定，等有需要时再解出符号
+- `RTLD_NOW`：立即决定，返回前解除所有未决定的符号
+
+采用上面生成的 `libcaculate.so`，写个测试程序如下：
 
 ```c
 #include <stdio.h>
@@ -113,14 +119,18 @@ int main()
     exit(EXIT_SUCCESS);
 }
 ```
-编译选项如下：**gcc -rdynamic -o main main.c -ldl**
+
+编译选项如下：
+
+```bash
+gcc -rdynamic -o main main.c -ldl
+```
 
 测试结果如下所示：
 
- ![](/images/linking-dlopen-dlsym-dlclose-ce-shi-jie-guo-ru-xia-suo-shi-02.png)
+![](/images/linking-dlopen-dlsym-dlclose-ce-shi-jie-guo-ru-xia-suo-shi-02.png)
 
-**参考资料：**
+## 参考资料
 
-<http://blog.chinaunix.net/uid-26285146-id-3262288.html>
-
-<http://www.360doc.com/content/10/1213/22/4947005_77867631.shtml>
+- <http://blog.chinaunix.net/uid-26285146-id-3262288.html>
+- <http://www.360doc.com/content/10/1213/22/4947005_77867631.shtml>

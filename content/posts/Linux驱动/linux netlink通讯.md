@@ -9,62 +9,35 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/15930505.html"
 cnblogsMarkdown: true
 ---
 
-<div id="home">
+本文转载至 [https://www.cnblogs.com/wenqiang/p/6306727.html](https://www.cnblogs.com/wenqiang/p/6306727.html)，仅用于学习记录，如有侵权，请联系删除。
 
-<div id="main">
+## 一、什么是 Netlink 通信机制
 
-<div id="mainContent">
+Netlink 套接字是用以实现**用户进程与内核进程**通信的一种特殊的进程间通信 (IPC)，也是网络应用程序与内核通信的最常用的接口。
 
-<div class="forFlow">
+Netlink 是一种特殊的 socket，它是 Linux 所特有的，类似于 BSD 中的 `AF_ROUTE` 但又远比它的功能强大。目前在 Linux 内核中使用 netlink 进行应用与内核通信的应用很多，包括：路由 daemon（`NETLINK_ROUTE`），用户态 socket 协议（`NETLINK_USERSOCK`），防火墙（`NETLINK_FIREWALL`），netfilter 子系统（`NETLINK_NETFILTER`），内核事件向用户态通知（`NETLINK_KOBJECT_UEVENT`），通用 netlink（`NETLINK_GENERIC`）等。
 
-<div id="post_detail">
+Netlink 是一种在内核与用户应用间进行双向数据传输的非常好的方式，用户态应用使用标准的 socket API 就可以使用 netlink 提供的强大功能，内核态需要使用专门的内核 API 来使用 netlink。
 
-<div id="topics">
+Netlink 相对于**系统调用**、**ioctl** 以及 **/proc 文件系统**而言具有以下优点：
 
-<div class="post">
+1. netlink 使用简单，只需要在 `include/linux/netlink.h` 中增加一个新类型的 netlink 协议定义即可（如 `#define NETLINK_TEST 20`），然后内核和用户态应用就可以立即通过 socket API 使用该 netlink 协议类型进行数据交换；
+2. netlink 是一种异步通信机制，在内核与用户态应用之间传递的消息保存在 socket 缓存队列中，发送消息只是把消息保存在接收者的 socket 的接收队列，而不需要等待接收者收到消息；
+3. 使用 netlink 的内核部分可以采用模块的方式实现，使用 netlink 的应用部分和内核部分没有编译时依赖；
+4. netlink 支持多播，内核模块或应用可以把消息多播给一个 netlink 组，属于该 netlink 组的任何内核模块或应用都能接收到该消息，内核事件向用户态的通知机制就使用了这一特性；
+5. 内核可以使用 netlink 首先发起会话。
 
-# <a href="https://www.cnblogs.com/wenqiang/p/6306727.html" id="cb_post_title_url" class="postTitle2">linux netlink通信机制</a>
+## 二、Netlink 常用数据结构及函数
 
-<div class="clear">
+用户态应用使用标准的 socket API 有：`sendto()`、`recvfrom()`、`sendmsg()`、`recvmsg()`。
 
- 本文转载至https://www.cnblogs.com/wenqiang/p/6306727.html，仅用于学习记录，如有侵权，请联系删除
+下面简单介绍几种 NETLINK 用户态通信的常用数据结构。
 
-</div>
+### 1、用户态数据结构
 
-<div class="postBody">
+Netlink 通信跟常用 UDP Socket 通信类似：`struct sockaddr_nl` 是 netlink 通信地址，跟普通 socket 的 `struct sockaddr_in` 类似。
 
-<div id="cnblogs_post_body" class="blogpost-body">
-
-**一、什么是Netlink通信机制**
-
-　 Netlink套接字是用以实现**用户进程与内核进程**通信的一种特殊的进程间通信(IPC) ,也是网络应用程序与内核通信的最常用的接口。
-
-```text
-Netlink 是一种特殊的 socket，它是 Linux 所特有的，类似于 BSD 中的AF_ROUTE 但又远比它的功能强大，目前在Linux 内核中
-使用netlink 进行应用与内核通信的应用很多; 包括：路由 daemon（NETLINK_ROUTE），用户态 socket 协议（NETLINK_USERSOCK），
-防火墙（NETLINK_FIREWALL），netfilter 子系统（NETLINK_NETFILTER），内核事件向用户态通知（NETLINK_KOBJECT_UEVENT），
-通用 netlink（NETLINK_GENERIC）等。
-
-Netlink 是一种在内核与用户应用间进行双向数据传输的非常好的方式，用户态应用使用标准的 socket API 就可以使用 netlink 提供的强大功能，
-内核态需要使用专门的内核 API 来使用 netlink。
-Netlink 相对于**系统调用**，**ioctl** 以及 **/proc文件系统**而言具有以下优点：
-1，netlink使用简单，只需要在include/linux/netlink.h中增加一个新类型的 netlink 协议定义即可,(如 **#define NETLINK_TEST 20** 然后，内核和用户态应用就可以立即通过 socket API 使用该 netlink 协议类型进行数据交换);
-2. netlink是一种异步通信机制，在内核与用户态应用之间传递的消息保存在socket缓存队列中，发送消息只是把消息保存在接收者的socket的接收队列，而不需要等待接收者收到消息；
-3．使用 netlink 的内核部分可以采用模块的方式实现，使用 netlink 的应用部分和内核部分没有编译时依赖;
-4．netlink 支持多播，内核模块或应用可以把消息多播给一个netlink组，属于该neilink 组的任何内核模块或应用都能接收到该消息，内核事件向用户态的通知机制就使用了这一特性；
-5．内核可以使用 netlink 首先发起会话;
-```
-**二、Netlink常用数据结构及函数**
-
-**　用户态应用使用标准的 socket API有（sendto()），recvfrom()； sendmsg(), recvmsg()）**
-
-**　下面简单介绍几种NETLINK用户态通信的常用数据结构**
-
-**　1、用户态数据结构**
-
-   Netlink通信跟常用UDP Socket通信类似：
-　struct sockaddr_nl 是netlink通信地址跟普通socket struct sockaddr_in类似
-  **struct sockaddr_nl**结构：　
+`struct sockaddr_nl` 结构：
 
 ```c
 struct sockaddr_nl {
@@ -74,10 +47,11 @@ struct sockaddr_nl {
     __u32       nl_groups;  /* multicast groups mask */
 };
 ```
-**struct nlmsghd** 结构：
+
+`struct nlmsghdr` 结构：
 
 ```c
-/* struct nlmsghd 是netlink消息头*/
+/* struct nlmsghdr 是netlink消息头*/
 struct nlmsghdr {
     __u32       nlmsg_len;  /* Length of message including header */
     __u16       nlmsg_type; /* Message content */
@@ -86,8 +60,9 @@ struct nlmsghdr {
     __u32       nlmsg_pid;  /* Sending process port ID */
 };
 ```
-（1）nlmsg_len：整个netlink消息的长度（包含消息头）；
-（2）nlmsg_type：消息状态，内核在include/uapi/linux/netlink.h中定义了以下4种通用的消息类型，它们分别是：
+
+1. `nlmsg_len`：整个 netlink 消息的长度（包含消息头）；
+2. `nlmsg_type`：消息状态，内核在 `include/uapi/linux/netlink.h` 中定义了以下 4 种通用的消息类型，它们分别是：
 
 ```c
 #define NLMSG_NOOP      0x1 /* Nothing.     */
@@ -101,9 +76,10 @@ struct nlmsghdr {
 NLMSG_ERROR：消息发生错误；
 NLMSG_DONE：标识分组消息的末尾；
 NLMSG_OVERRUN：缓冲区溢出，表示某些消息已经丢失。
-NLMSG_MIN_TYPEK：预留 */
+NLMSG_MIN_TYPE：预留 */
 ```
-（3）nlmsg_flags：消息标记，它们用以表示消息的类型，如下
+
+3. `nlmsg_flags`：消息标记，它们用以表示消息的类型，如下：
 
 ```c
 /* Flags values */
@@ -126,10 +102,11 @@ NLMSG_MIN_TYPEK：预留 */
 #define NLM_F_CREATE    0x400   /* Create, if it does not exist */
 #define NLM_F_APPEND    0x800   /* Add to end of list       */
 ```
-（4）nlmsg_seq：消息序列号，用以将消息排队，有些类似TCP协议中的序号（不完全一样），但是netlink的这个字段是可选的，不强制使用；
-（5）nlmsg_pid：发送端口的ID号，对于内核来说该值就是0，对于用户进程来说就是其socket所绑定的ID号。
 
-**struct msghdr 结构体**
+4. `nlmsg_seq`：消息序列号，用以将消息排队，有些类似 TCP 协议中的序号（不完全一样），但是 netlink 的这个字段是可选的，不强制使用；
+5. `nlmsg_pid`：发送端口的 ID 号，对于内核来说该值就是 0，对于用户进程来说就是其 socket 所绑定的 ID 号。
+
+`struct msghdr` 结构体：
 
 ```c
 struct iovec {                    /* Scatter/gather array items */
@@ -157,9 +134,10 @@ msg_controllen: 辅助信息长度
 msg_flags: 消息标识
 */
 ```
-** 2. netlink 内核数据结构、常用宏及函数：**
 
-**netlink消息类型：**
+### 2、netlink 内核数据结构、常用宏及函数
+
+netlink 消息类型：
 
 ```c
 #define NETLINK_ROUTE       0   /* Routing/device hook              */
@@ -189,7 +167,8 @@ msg_flags: 消息标识
 
 #define MAX_LINKS 32
 ```
-**netlink常用宏**：
+
+netlink 常用宏：
 
 ```c
 #define NLMSG_ALIGNTO   4U
@@ -209,20 +188,21 @@ msg_flags: 消息标识
 #define NLMSG_DATA(nlh)  ((void*)(((char*)nlh) + NLMSG_LENGTH(0)))
 
 /* 宏NLMSG_NEXT(nlh,len)用于得到下一个消息的首地址, 同时len 变为剩余消息的长度 */
-#define NLMSG_NEXT(nlh,len)  ((len) -= NLMSG_ALIGN((nlh)->nlmsg_len),
-(struct nlmsghdr*)(((char*)(nlh)) + NLMSG_ALIGN((nlh)->nlmsg_len)))
+#define NLMSG_NEXT(nlh,len)  ((len) -= NLMSG_ALIGN((nlh)->nlmsg_len), \
+                      (struct nlmsghdr*)(((char*)(nlh)) + NLMSG_ALIGN((nlh)->nlmsg_len)))
 
 /* 判断消息是否 >len */
-#define NLMSG_OK(nlh,len) ((len) >= (int)sizeof(struct nlmsghdr) &&
-(nlh)->nlmsg_len >= sizeof(struct nlmsghdr) &&
-(nlh)->nlmsg_len <= (len))
+#define NLMSG_OK(nlh,len) ((len) >= (int)sizeof(struct nlmsghdr) && \
+                   (nlh)->nlmsg_len >= sizeof(struct nlmsghdr) && \
+                   (nlh)->nlmsg_len <= (len))
 
 /* NLMSG_PAYLOAD(nlh,len) 用于返回payload的长度*/
 #define NLMSG_PAYLOAD(nlh,len) ((nlh)->nlmsg_len - NLMSG_SPACE((len)))
 ```
-**netlink 内核常用函数：**
 
-**netlink_kernel_create**内核函数用于创建 内核socket用用户态通信 
+netlink 内核常用函数：
+
+`netlink_kernel_create` 内核函数用于创建内核 socket，与用户态通信：
 
 ```c
 static inline struct sock *
@@ -242,7 +222,8 @@ struct netlink_kernel_cfg {
     bool        (*compare)(struct net *net, struct sock *sk);
 };
 ```
- 单播**netlink_unicast()** 和 多播**netlink_broadcast()**
+
+单播 `netlink_unicast()` 和多播 `netlink_broadcast()`：
 
 ```c
 /* 来发送单播消息 */
@@ -264,8 +245,10 @@ extern int netlink_broadcast(struct sock *ssk, struct sk_buff *skb, __u32 portid
                 这个参数的存在是因为该API可能需要分配一个或多个缓冲区来对多播消息进行clone
 */
 ```
-** 三、netlink实例**
-**（1）用户态程序 （sendto()， recvfrom()）**
+
+## 三、netlink 实例
+
+### （1）用户态程序（`sendto()`，`recvfrom()`）
 
 ```c
 #include <stdio.h>
@@ -300,7 +283,7 @@ int main(int argc, char **argv)
     /* 创建NETLINK socket */
     skfd = socket(AF_NETLINK, SOCK_RAW, NETLINK_TEST);
     if(skfd == -1)
-        {
+    {
         perror("create socket error\n");
         return -1;
     }
@@ -310,7 +293,7 @@ int main(int argc, char **argv)
     saddr.nl_pid = 100;  //端口号(port ID)
     saddr.nl_groups = 0;
     if(bind(skfd, (struct sockaddr *)&saddr, sizeof(saddr)) != 0)
-        {
+    {
         perror("bind() error\n");
         close(skfd);
         return -1;
@@ -332,7 +315,7 @@ int main(int argc, char **argv)
     memcpy(NLMSG_DATA(nlh), umsg, strlen(umsg));
     ret = sendto(skfd, nlh, nlh->nlmsg_len, 0, (struct sockaddr *)&daddr, sizeof(struct sockaddr_nl));
     if(!ret)
-        {
+    {
         perror("sendto error\n");
         close(skfd);
         exit(-1);
@@ -343,7 +326,7 @@ int main(int argc, char **argv)
     len = sizeof(struct sockaddr_nl);
     ret = recvfrom(skfd, &u_info, sizeof(user_msg_info), 0, (struct sockaddr *)&daddr, &len);
     if(!ret)
-        {
+    {
         perror("recv form kernel error\n");
         close(skfd);
         exit(-1);
@@ -356,7 +339,8 @@ int main(int argc, char **argv)
     return 0;
 }
 ```
-**Netlink 内核模块代码：**
+
+### Netlink 内核模块代码
 
 ```c
 /****************************************
@@ -395,7 +379,7 @@ int send_usrmsg(char *pbuf, uint16_t len)
     /* 创建sk_buff 空间 */
     nl_skb = nlmsg_new(len, GFP_ATOMIC);
     if(!nl_skb)
-        {
+    {
         printk("netlink alloc failure\n");
         return -1;
     }
@@ -403,7 +387,7 @@ int send_usrmsg(char *pbuf, uint16_t len)
     /* 设置netlink消息头部 */
     nlh = nlmsg_put(nl_skb, 0, 0, NETLINK_TEST, len, 0);
     if(nlh == NULL)
-        {
+    {
         printk("nlmsg_put failaure \n");
         nlmsg_free(nl_skb);
         return -1;
@@ -423,11 +407,11 @@ static void netlink_rcv_msg(struct sk_buff *skb)
     char *kmsg = "hello users!!!";
 
     if(skb->len >= nlmsg_total_size(0))
-        {
+    {
         nlh = nlmsg_hdr(skb);
         umsg = NLMSG_DATA(nlh);
         if(umsg)
-            {
+        {
             printk("kernel recv from user: %s\n", umsg);
             send_usrmsg(kmsg, strlen(kmsg));
         }
@@ -443,7 +427,7 @@ int test_netlink_init(void)
     /* create netlink socket */
     nlsk = (struct sock *)netlink_kernel_create(&init_net, NETLINK_TEST, &cfg);
     if(nlsk == NULL)
-        {
+    {
         printk("netlink_kernel_create error !\n");
         return -1;
     }
@@ -464,7 +448,8 @@ void test_netlink_exit(void)
 module_init(test_netlink_init);
 module_exit(test_netlink_exit);
 ```
-**Makeflie：**
+
+### Makefile
 
 ```makefile
 #
@@ -478,23 +463,25 @@ KERNELDIR ?= /lib/modules/$(shell uname -r)/build
 PWD := $(shell pwd)
 
 all:
-    $(MAKE) -C $(KERNELDIR) M=$(PWD)
+	$(MAKE) -C $(KERNELDIR) M=$(PWD)
 
 clean:
-    $(MAKE) -C $(KERNELDIR) M=$(PWD) clean
+	$(MAKE) -C $(KERNELDIR) M=$(PWD) clean
 ```
-运行结果：
 
-首先将编译出来的Netlink内核模块插入到系统当中（insmod netlink_test.ko）可以看到如下：
+### 运行结果
 
-```c
+首先将编译出来的 Netlink 内核模块插入到系统当中（`insmod netlink_test.ko`）可以看到如下：
+
+```text
 [root@localhost nt_2nd]# insmod netlink_test.ko
 [root@localhost nt_2nd]# dmesg
 [25024.276345] test_netlink_init
 ```
-接着运行应用程序：./a.out
 
-```c
+接着运行应用程序：`./a.out`
+
+```text
 [root@localhost nt_2nd]# ./a.out
 send kernel:hello netlink!!
 from kernel:hello users!!!
@@ -503,20 +490,3 @@ from kernel:hello users!!!
 [25117.548350] kernel recv from user: hello netlink!!
 [root@localhost nt_2nd]#
 ```
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>

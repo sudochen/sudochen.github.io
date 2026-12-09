@@ -9,7 +9,7 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/16824623.html"
 cnblogsMarkdown: true
 ---
 
-# 帧格式
+## 帧格式
 
 ![](/images/wlan-wlan-frame-zhenformat-01.png)
 
@@ -23,7 +23,7 @@ FrameControl如下图所示
 
 FrameControl的第一个字段是Protocal目前为0，其次是Type【bit3，bit2】与Subtype位【bit7，bit6，bit5，bit4】，在射频发送的时候的先发送bit0后发送bit7，发送时最高bit最后出现，在下面的描述中为了方便阅读，我们将最高位放在左边。
 
-Subtype
+### Subtype
 
 管理帧类型type为00
 
@@ -43,40 +43,38 @@ Subtype
 
 ![](/images/wlan-wlan-frame-framecontrol-03.png)
 
-FrameControl一共包含两个字节，在Linux中一般表示为 __le16 fc，__le表示小端模式，也就是说低字节保存在低地址，这样做的原因是在硬件发送时一般只给寄存器写一个开始地址由硬件自动发送，接收也是一样总是先接收到低地址的数据然后将数据保存在一段内存当中，程序在处理的时候直接将这段内存在进行拷贝和强制转换，如在Linux中的如下定义
+FrameControl一共包含两个字节，在Linux中一般表示为 `__le16 fc`，`__le`表示小端模式，也就是说低字节保存在低地址，这样做的原因是在硬件发送时一般只给寄存器写一个开始地址由硬件自动发送，接收也是一样总是先接收到低地址的数据然后将数据保存在一段内存当中，程序在处理的时候直接将这段内存在进行拷贝和强制转换，如在Linux中的如下定义
 
-> struct ieee80211_hdr {
->
->     __le16 frame_control;
->
->     __le16 duration_id;
->
->     u8 addr1[ETH_ALEN];
->
->     u8 addr2[ETH_ALEN];
->
->     u8 addr3[ETH_ALEN];
->
->     __le16 seq_ctrl;
->
->     u8 addr4[ETH_ALEN];
->
-> }
+```c
+struct ieee80211_hdr {
+    __le16 frame_control;
+    __le16 duration_id;
+    u8 addr1[ETH_ALEN];
+    u8 addr2[ETH_ALEN];
+    u8 addr3[ETH_ALEN];
+    __le16 seq_ctrl;
+    u8 addr4[ETH_ALEN];
+};
+```
 
 处理无线数据时直接进行强制转换如下，假设接收数据内存为buffer
 
-> struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)buffer
+```c
+struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)buffer;
+```
 
-这样就可以通过hdr操作接收的数据，hdr->frame_control表示帧控制字段，在不同的架构上处理时需要将数据使用cpu_to_le16进行转化，如果获取FrameType
+这样就可以通过hdr操作接收的数据，`hdr->frame_control`表示帧控制字段，在不同的架构上处理时需要将数据使用`cpu_to_le16`进行转化，如果获取FrameType
 
-> hdr->frame_countrol & cpu_to_le16(IEEE80211_FCTL_FTYPE) 、
->
-> 将IEEE80211_FCTL_FTYPE转换为小端，之所以这样做，是因为IEEE80211_FCTL_FTYPE这个值0x000c在不同的架构内存分布是不一样的
->
-> - 小端下0x000c = 低地址0x0c 高地址0x00
-> - 大端下0x000c = 低地址0x00 高地址0x00
->
-> 这样的话程序处理起来就会很方便，而且在使用硬件DMA发送时传递地址即可
+```c
+hdr->frame_control & cpu_to_le16(IEEE80211_FCTL_FTYPE)
+```
+
+将`IEEE80211_FCTL_FTYPE`转换为小端，之所以这样做，是因为`IEEE80211_FCTL_FTYPE`这个值`0x000c`在不同的架构内存分布是不一样的
+
+- 小端下`0x000c` = 低地址`0x0c` 高地址`0x00`
+- 大端下`0x000c` = 低地址`0x00` 高地址`0x0c`
+
+这样的话程序处理起来就会很方便，而且在使用硬件DMA发送时传递地址即可
 
 同样的我们可以知道控制帧type为01，并有如下类型
 
@@ -108,4 +106,4 @@ FrameControl一共包含两个字节，在Linux中一般表示为 __le16 fc，__
 - 1110 QoS CF-Poll (未发送数据)
 - 1111 QoS CF-Ack+CF-Poll （未发送数据)
 
-> 我们可以看到QoS数据的高位为1，因此也把第一个bit称为QoSbit
+我们可以看到QoS数据的高位为1，因此也把第一个bit称为QoSbit

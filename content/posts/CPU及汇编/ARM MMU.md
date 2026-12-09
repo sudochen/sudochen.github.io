@@ -21,6 +21,7 @@ unsigned int MMU_ReadID(void)
     return id;
 }
 ```
+
 Register 0, cache type register：
 
 ```c
@@ -31,6 +32,7 @@ unsigned int MMU_ReadCacheType(void)
     return type;
 }
 ```
+
 Register 1, control register：
 
 ```c
@@ -145,6 +147,7 @@ void MMU_Disable(void)
     }
 }
 ```
+
 Register 2, translation table base (TTB) register：
 
 ```c
@@ -154,6 +157,7 @@ void MMU_SetTTB(void)
     __asm("mcr p15, 0, r0, c2, c0, 0");
 }
 ```
+
 Register 3, domain access control register：
 
 ```c
@@ -162,40 +166,81 @@ void MMU_SetDomain(unsigned int domain)
     __asm("mcr p15, 0, domain, c3, c0, 0");
 }
 ```
+
 Register 7, cache operations register：
 
 ```c
-void MMU_InvalidICacheDCache(void) {
+void MMU_InvalidICacheDCache(void)
+{
     unsigned int r0 = 0;
+
     __asm("mcr p15, 0, r0, c7, c7, 0");
-} void MMU_InvalidICache(void) {
+}
+
+void MMU_InvalidICache(void)
+{
     unsigned int r0 = 0;
+
     __asm("mcr p15, 0, r0, c7, c5, 0");
-} void MMU_InvalidICacheSingleEntry(unsigned int MVA) {
+}
+
+void MMU_InvalidICacheSingleEntry(unsigned int MVA)
+{
     __asm("mcr p15, 0, MVA, c7, c5, 1");
-} void MMU_PrefechICacheLine(unsigned int MVA) {
+}
+
+void MMU_PrefechICacheLine(unsigned int MVA)
+{
     __asm("mcr p15, 0, MVA, c7, c13, 1");
-} void MMU_InvalidDCache(void) {
+}
+
+void MMU_InvalidDCache(void)
+{
     unsigned int r0 = 0;
+
     __asm("mcr p15, 0, r0, c7, c6, 0");
-} void MMU_InvalidDCacheSingleEntry(unsigned int MVA) {
+}
+
+void MMU_InvalidDCacheSingleEntry(unsigned int MVA)
+{
     __asm("mcr p15, 0, MVA, c7, c6, 1");
-} void MMU_CleanDCacheSingleEntry(unsigned int MVA) {
+}
+
+void MMU_CleanDCacheSingleEntry(unsigned int MVA)
+{
     __asm("mcr p15, 0, MVA, c7, c10, 1");
-} void MMU_CleanInvalidDCacheEntry(unsigned int MVA) {
+}
+
+void MMU_CleanInvalidDCacheEntry(unsigned int MVA)
+{
     __asm("mcr p15, 0, MVA, c7, c14, 1");
-} void MMU_CleanDCacheSingleEntry2(unsigned int index) {
+}
+
+void MMU_CleanDCacheSingleEntry2(unsigned int index)
+{
     __asm("mcr p15, 0, index, c7, c10, 2");
-} void MMU_CleanInvalidDCacheEntry2(unsigned int index) {
+}
+
+void MMU_CleanInvalidDCacheEntry2(unsigned int index)
+{
     __asm("mcr p15, 0, index, c7, c14, 2");
-} void MMU_DrainWriteBuffer(void) {
+}
+
+void MMU_DrainWriteBuffer(void)
+{
     unsigned int r0 = 0;
+
     __asm("mcr p15, 0, r0, c7, c10, 4");
-} void MMU_WaitForInterrupt(void) {
+}
+
+void MMU_WaitForInterrupt(void)
+{
     unsigned int r0 = 0;
+
     __asm("mcr p15, 0, r0, c7, c0, 4");
 }
 ```
+
 Register 8, TLB operations register：
 
 ```c
@@ -230,6 +275,7 @@ void MMU_InvalidDTLBSingleEntry(unsigned int MVA)
     __asm("mcr p15, 0, MVA, c8, c6, 1");
 }
 ```
+
 Register 9, cache lockdown register：
 
 ```c
@@ -265,6 +311,7 @@ void MMU_WriteICacheLockdownBase(unsigned int index)
     __asm("mcr p15, 0, index, c9, c0, 1");
 }
 ```
+
 Register 13, FCSE PID register：
 
 ```c
@@ -283,6 +330,7 @@ void MMU_WritePID(unsigned int pid)
     __asm("mcr p15, 0, pid, c13, c0, 0");
 }
 ```
+
 设置Memory Translation Table：
 
 ```c
@@ -293,13 +341,14 @@ void MMU_SetMTT(unsigned int vStart, unsigned int vEnd, unsigned int pStart, uns
     vaddr = vStart;
     paddr = pStart;
     while(vaddr != (vEnd + 1))
-        {
+    {
         TTB[vaddr >> 20] = (paddr & 0xFFF00000) | attr;
         vaddr += 0x100000;
         paddr += 0x100000;
     }
 }
 ```
+
 MMU初始化：
 
 ```c
@@ -323,9 +372,10 @@ void MMU_Init(void)
     MMU_Enable();
 }
 ```
+
 在本代码中需要注意的是，如果直接使用S3C2440.s的话，在C代码中调用上述代码会导致Undefine异常。因为进入main()之前，启动代码已经将处理器模式设置为USER模式了，而在USER模式下是无法操作CP15处理器的，所以产生异常。如果要在C中正常调用上述嵌入汇编，则需要将启动代码S3C2440.s中处理器模式设置为USER模式的那段代码注释掉，直接以SVC模式运行，就能正常执行，如下：
 
-```c
+```asm
 ; Enter Supervisor Mode and set its Stack Pointer
 MSR CPSR_c, #Mode_SVC:OR:I_Bit:OR:F_Bit
 MOV SP, R0
@@ -349,9 +399,10 @@ SUB R0, R0, #SVC_Stack_Size
 
 ; ENDIF
 ```
+
 或者不修改处理器模式，而直接将以下汇编插入到S3C2440.s中Clock设置代码的后面，一样能运行：
 
-```c
+```asm
 mrc p15, 0, r0, c1, c0, 0
 orr r0, r0, #0xc0000000
 mcr p15, 0, r0, c1, c0, 0

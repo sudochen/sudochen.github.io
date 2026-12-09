@@ -9,8 +9,9 @@ cnblogsUrl: "https://www.cnblogs.com/sudochen/p/16731563.html"
 cnblogsMarkdown: true
 ---
 
-> 以下方法在ubuntu16.04实测通过，需安装如下软件包
+以下方法在ubuntu16.04实测通过，需安装如下软件包
 
+```bash
 apt-get install libc6:i386
 apt-get install lib32stdc++6:i386
 apt-get install libstdc++6:i386
@@ -18,3 +19,4 @@ apt-get install libncurses5:i386
 apt-get install libgpm2:i386
 apt-get install zlib1g:i386
 apt-get install libmpc-dev:i386
+```

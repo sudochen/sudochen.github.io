@@ -1014,8 +1014,10 @@ html[data-theme="dark"] .site-footer a:hover {
 }
 
 .markdown-body img {
+  display: block;
   max-width: 100%;
   height: auto;
+  margin: 0.75em auto 1em;
   border-radius: var(--radius);
 }
 
