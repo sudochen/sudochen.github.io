@@ -24,8 +24,27 @@
 </head>
 <body>
   {{ partial "header.html" . }}
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-controls="site-sidebar">☰</button>
+      <div class="mobile-search">
+        <div class="head-search-box">
+          <input
+            id="mobile-search-input"
+            class="js-site-search"
+            type="search"
+            placeholder="搜索文章…"
+            autocomplete="off"
+            data-index="{{ "index.json" | relURL }}"
+            aria-label="搜索"
+          >
+          <div id="mobile-search-results" class="search-results" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="site">
-    <aside class="sidebar">
+    <aside class="sidebar" id="site-sidebar">
       {{ partial "sidebar.html" . }}
     </aside>
     <div class="main-wrap">
@@ -39,8 +58,7 @@
     <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
     · 由 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 驱动
   </footer>
-  <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单">☰</button>
-  <script src="{{ "js/search.js" | relURL }}" defer></script>
-  <script src="{{ "js/ui.js" | relURL }}?v=4" defer></script>
+  <script src="{{ "js/search.js" | relURL }}?v=5" defer></script>
+  <script src="{{ "js/ui.js" | relURL }}?v=5" defer></script>
 </body>
 </html>

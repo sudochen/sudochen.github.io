@@ -1,9 +1,8 @@
 (function () {
-  const input = document.getElementById("site-search-input");
-  const panel = document.getElementById("site-search-results");
-  if (!input || !panel) return;
+  const inputs = Array.prototype.slice.call(document.querySelectorAll(".js-site-search"));
+  if (!inputs.length) return;
 
-  const indexURL = input.getAttribute("data-index") || "/index.json";
+  const indexURL = inputs[0].getAttribute("data-index") || "/index.json";
   let items = null;
   let loading = null;
 
@@ -43,7 +42,22 @@
       .replace(/"/g, "&quot;");
   }
 
-  function render(results, q) {
+  function getPanel(input) {
+    const box = input.closest(".head-search-box");
+    return box ? box.querySelector(".search-results") : null;
+  }
+
+  function hideAllPanels(except) {
+    document.querySelectorAll(".search-results").forEach(function (panel) {
+      if (panel !== except) {
+        panel.innerHTML = "";
+        panel.hidden = true;
+      }
+    });
+  }
+
+  function render(panel, results, q) {
+    if (!panel) return;
     if (!q) {
       panel.innerHTML = "";
       panel.hidden = true;
@@ -74,47 +88,51 @@
     panel.hidden = false;
   }
 
-  function runSearch(raw) {
+  function runSearch(input, raw) {
+    const panel = getPanel(input);
     const q = normalize(raw.trim());
     if (!q) {
-      render([], "");
+      render(panel, [], "");
       return;
     }
     loadIndex().then(function (list) {
       const results = list.filter(function (item) {
         return matchItem(item, q);
       });
-      render(results, q);
+      hideAllPanels(panel);
+      render(panel, results, q);
     });
   }
 
-  let timer = null;
-  function scheduleSearch() {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      runSearch(input.value);
-    }, 120);
+  function bindInput(input) {
+    let timer = null;
+    function scheduleSearch() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        runSearch(input, input.value);
+      }, 120);
+    }
+
+    input.addEventListener("input", scheduleSearch);
+    input.addEventListener("compositionend", scheduleSearch);
+    input.addEventListener("focus", function () {
+      loadIndex();
+      if (input.value.trim()) runSearch(input, input.value);
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const panel = getPanel(input);
+        if (panel) panel.hidden = true;
+        input.blur();
+      }
+    });
   }
 
-  input.addEventListener("input", scheduleSearch);
-  input.addEventListener("compositionend", scheduleSearch);
-
-  input.addEventListener("focus", function () {
-    loadIndex();
-    if (input.value.trim()) runSearch(input.value);
-  });
+  inputs.forEach(bindInput);
 
   document.addEventListener("click", function (e) {
-    if (!panel.contains(e.target) && e.target !== input) {
-      panel.hidden = true;
-    }
-  });
-
-  input.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      panel.hidden = true;
-      input.blur();
-    }
+    const inSearch = e.target.closest && e.target.closest(".head-search-box");
+    if (!inSearch) hideAllPanels(null);
   });
 
   document.addEventListener("keydown", function (e) {
@@ -124,8 +142,11 @@
       return;
     }
     e.preventDefault();
-    document.body.classList.add("nav-open");
-    input.focus();
-    input.select();
+    const visible = inputs.find(function (el) {
+      return el.offsetParent !== null;
+    }) || inputs[0];
+    if (!visible) return;
+    visible.focus();
+    visible.select();
   });
 })();
