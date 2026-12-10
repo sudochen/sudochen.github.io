@@ -54,27 +54,17 @@
   --book-edge: #d6cfbc;
   --book-shadow:
     0 0 0 1px var(--book-edge),
-    inset 0 1px 0 rgba(255, 255, 255, .75),
-    inset 0 0 70px rgba(120, 95, 45, .085),
-    inset 0 -28px 36px -24px rgba(90, 68, 28, .16),
+    inset 0 0 56px rgba(120, 95, 45, .06),
     1px 1px 0 0 var(--paper-2),
     2px 2px 0 0 var(--paper-3),
     3px 3px 0 0 var(--paper-2),
     4px 4px 0 0 var(--paper-4),
-    5px 5px 0 0 var(--paper-2),
-    6px 6px 0 0 var(--paper-4),
-    7px 7px 0 0 var(--paper-3),
+    6px 6px 0 0 var(--paper-3),
     8px 8px 0 0 var(--paper-5),
-    9px 9px 0 0 var(--paper-4),
-    11px 11px 0 0 var(--paper-5),
-    13px 13px 0 0 var(--paper-6),
-    15px 16px 0 0 var(--paper-3),
-    17px 18px 0 0 var(--paper-5),
-    20px 21px 0 -1px rgba(70, 52, 20, .22),
-    0 2px 3px rgba(50, 38, 12, .18),
-    0 14px 28px -12px rgba(50, 38, 12, .28),
-    0 36px 64px -20px rgba(50, 38, 12, .55),
-    0 68px 110px -46px rgba(50, 38, 12, .34);
+    11px 11px 0 0 var(--paper-6),
+    14px 15px 0 -1px rgba(70, 52, 20, .16),
+    0 3px 6px -2px rgba(50, 38, 12, .14),
+    0 14px 28px -14px rgba(50, 38, 12, .30);
   --site-head: 48px;
   --head-slot: 48px;
   --page-gutter: 16px;
@@ -135,27 +125,17 @@ html[data-theme="dark"] {
   --book-edge: #46403a;
   --book-shadow:
     0 0 0 1px var(--book-edge),
-    inset 0 1px 0 rgba(255, 255, 255, .06),
-    inset 0 0 76px rgba(0, 0, 0, .58),
-    inset 0 -28px 36px -24px rgba(0, 0, 0, .55),
+    inset 0 0 64px rgba(0, 0, 0, .48),
     1px 1px 0 0 var(--paper-2),
     2px 2px 0 0 var(--paper-3),
     3px 3px 0 0 var(--paper-2),
     4px 4px 0 0 var(--paper-4),
-    5px 5px 0 0 var(--paper-2),
-    6px 6px 0 0 var(--paper-4),
-    7px 7px 0 0 var(--paper-3),
+    6px 6px 0 0 var(--paper-3),
     8px 8px 0 0 var(--paper-5),
-    9px 9px 0 0 var(--paper-4),
-    11px 11px 0 0 var(--paper-5),
-    13px 13px 0 0 var(--paper-6),
-    15px 16px 0 0 var(--paper-3),
-    17px 18px 0 0 var(--paper-5),
-    20px 21px 0 -1px rgba(0, 0, 0, .8),
-    0 2px 3px rgba(0, 0, 0, .9),
-    0 16px 30px -12px rgba(0, 0, 0, .95),
-    0 38px 70px -18px rgba(0, 0, 0, 1),
-    0 70px 115px -46px rgba(0, 0, 0, .9);
+    11px 11px 0 0 var(--paper-6),
+    14px 15px 0 -1px rgba(0, 0, 0, .60),
+    0 3px 8px -2px rgba(0, 0, 0, .70),
+    0 16px 32px -16px rgba(0, 0, 0, .85);
 }
 
 * { box-sizing: border-box; }
@@ -422,9 +402,9 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
     rgba(0, 0, 0, 0) 66px
   );
   box-shadow:
-    inset 3px 0 6px rgba(60, 45, 18, .30),
+    inset 2px 0 5px rgba(60, 45, 18, .20),
     inset 1px 0 0 var(--spine-hi),
-    inset -4px 0 10px rgba(90, 70, 30, .16);
+    inset -3px 0 9px rgba(90, 70, 30, .11);
   pointer-events: none;
 }
 
@@ -438,7 +418,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   height: 64px;
   background: linear-gradient(90deg, var(--ribbon-a) 0, var(--ribbon-b) 45%, var(--ribbon-a) 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .30));
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .18));
   pointer-events: none;
 }
 
@@ -452,7 +432,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   height: 34px;
   background: linear-gradient(135deg, var(--paper-3) 0%, var(--paper-6) 58%, var(--paper-5) 100%);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  filter: drop-shadow(-2px -2px 3px rgba(70, 52, 20, .32));
+  filter: drop-shadow(-2px -2px 3px rgba(70, 52, 20, .20));
   pointer-events: none;
 }
 
@@ -869,27 +849,27 @@ html[data-theme="dark"] .chroma .o, html[data-theme="dark"] .chroma .ow { color:
 /* ---------- 移动端 ---------- */
 @media (max-width: 900px) {
   .site {
-    width: calc(100% - 16px);
-    margin: 10px auto 30px;
-    padding: 18px 14px 24px 28px;
+    width: calc(100% - 24px);
+    margin: 10px 16px 30px 8px;
+    padding: 18px 12px 24px 22px;
   }
 
   /* 移动端保留书脊，但收窄成一道细棱 */
   .site::before {
-    width: 28px;
+    width: 22px;
     background: linear-gradient(
       90deg,
       var(--spine-a) 0,
-      var(--spine-b) 5px,
-      var(--spine-a) 10px,
-      var(--spine-dark) 14px,
-      var(--book-gutter) 16px,
-      rgba(0, 0, 0, 0) 28px
+      var(--spine-b) 4px,
+      var(--spine-a) 8px,
+      var(--spine-dark) 11px,
+      var(--book-gutter) 13px,
+      rgba(0, 0, 0, 0) 22px
     );
     box-shadow:
-      inset 2px 0 4px rgba(60, 45, 18, .22),
+      inset 2px 0 4px rgba(60, 45, 18, .18),
       inset 1px 0 0 var(--spine-hi),
-      inset -3px 0 8px rgba(90, 70, 30, .12);
+      inset -3px 0 8px rgba(90, 70, 30, .10);
   }
 
   .site::after { right: 9px; bottom: 9px; width: 24px; height: 24px; }
