@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}zh-CN{{ end }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ with resources.Get "css/main.css" | minify }}
+  <style>{{ .Content | safeCSS }}</style>
+  {{ end }}
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") !== "light") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+  {{ end }}
+</head>
+<body>
+  {{ partial "header.html" . }}
+  <div class="site">
+    <div class="main-wrap">
+      <main class="main">
+        {{ block "main" . }}{{ end }}
+      </main>
+    </div>
+  </div>
+  <footer class="site-footer">
+    © {{ now.Format "2006" }}
+    <a href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    · 由 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 驱动
+  </footer>
+  <script src="{{ "js/search.js" | relURL }}?v=6" defer></script>
+  <script src="{{ "js/ui.js" | relURL }}?v=6" defer></script>
+</body>
+</html>

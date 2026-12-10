@@ -1,0 +1,7 @@
+name = "book"
+license = "MIT"
+description = "笨拙的海鸥 — 书本风格扁平主题"
+min_version = "0.120.0"
+
+[author]
+  name = "sudochen"

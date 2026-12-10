@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{ $pages := .Pages }}
+{{ if eq .Section "posts" }}
+  {{ $pages = where .Site.RegularPages "Type" "posts" }}
+{{ end }}
+{{ $paginator := .Paginate $pages }}
+
+<section class="panel panel-page home-latest">
+  {{ with .Title }}
+  <h1 class="home-latest-title">{{ . }}</h1>
+  {{ end }}
+  {{ if $paginator.Pages }}
+  <ul class="home-latest-list">
+    {{ range $paginator.Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Date }}
+      {{ if not .IsZero }}
+      <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>
+      {{ end }}
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p class="muted">暂无内容。</p>
+  {{ end }}
+</section>
+
+{{ if gt $paginator.TotalPages 1 }}
+<nav class="pager">
+  {{ if $paginator.HasPrev }}
+  <a href="{{ $paginator.Prev.URL }}">上一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">上一页</span>
+  {{ end }}
+  <span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+  {{ if $paginator.HasNext }}
+  <a href="{{ $paginator.Next.URL }}">下一页</a>
+  {{ else }}
+  <span class="pager-disabled" aria-disabled="true">下一页</span>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

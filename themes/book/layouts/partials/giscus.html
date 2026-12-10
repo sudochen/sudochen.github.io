@@ -1,0 +1,40 @@
+{{ $g := .Site.Params.giscus }}
+{{ if and $g $g.enable $g.repoId $g.categoryId }}
+{{ $show := true }}
+{{ if isset .Params "comments" }}
+  {{ $show = .Params.comments }}
+{{ else if ne .Section "posts" }}
+  {{ $show = false }}
+{{ end }}
+{{ if $show }}
+<section class="panel panel-page giscus-wrap" aria-label="评论">
+  <h2 class="panel-title">评论</h2>
+  <div class="giscus-body">
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          if (localStorage.getItem("theme") === "dark") theme = "dark";
+        } catch (e) {}
+        var s = document.createElement("script");
+        s.src = "https://giscus.app/client.js";
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.setAttribute("data-repo", "{{ $g.repo }}");
+        s.setAttribute("data-repo-id", "{{ $g.repoId }}");
+        s.setAttribute("data-category", "{{ $g.category }}");
+        s.setAttribute("data-category-id", "{{ $g.categoryId }}");
+        s.setAttribute("data-mapping", "{{ $g.mapping | default "pathname" }}");
+        s.setAttribute("data-strict", "{{ $g.strict | default "0" }}");
+        s.setAttribute("data-reactions-enabled", "{{ $g.reactionsEnabled | default "1" }}");
+        s.setAttribute("data-emit-metadata", "{{ $g.emitMetadata | default "0" }}");
+        s.setAttribute("data-input-position", "{{ $g.inputPosition | default "bottom" }}");
+        s.setAttribute("data-theme", theme);
+        s.setAttribute("data-lang", "zh-CN");
+        document.currentScript.parentNode.insertBefore(s, document.currentScript);
+      })();
+    </script>
+  </div>
+</section>
+{{ end }}
+{{ end }}

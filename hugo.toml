@@ -1,6 +1,6 @@
 baseURL = "https://sudochen.github.io/"
 title = "笨拙的海鸥"
-theme = "gull"
+theme = "book"
 defaultContentLanguage = "zh-cn"
 defaultContentLanguageInSubdir = false
 
@@ -47,7 +47,7 @@ summaryLength = 120
     email = ""          # 选填
     link = ""           # 选填，比如你的 GitHub 主页链接
 
-  # 搜索（gull 原生：Fuse + index.json，头部会出现搜索入口）
+  # 搜索（book 原生：Fuse + index.json，头部会出现搜索入口）
   [params.search]
     enable = true
     type = "fuse"
