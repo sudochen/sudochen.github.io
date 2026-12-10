@@ -507,7 +507,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   padding: 8px 14px;
   background: var(--bar-bg);
   color: var(--bar-fg);
-  font-size: 14px;
+  font-size: 1.6em;
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
