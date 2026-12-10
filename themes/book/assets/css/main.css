@@ -849,9 +849,9 @@ html[data-theme="dark"] .chroma .o, html[data-theme="dark"] .chroma .ow { color:
 /* ---------- 移动端 ---------- */
 @media (max-width: 900px) {
   .site {
-    width: calc(100% - 24px);
-    margin: 10px 16px 30px 8px;
-    padding: 18px 12px 24px 22px;
+    width: calc(100% - 40px);
+    margin: 10px 32px 34px 8px;
+    padding: 18px 10px 22px 22px;
   }
 
   /* 移动端保留书脊，但收窄成一道细棱 */
