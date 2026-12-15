@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{/* book 首页内容独立：读取 content/book-home.md，不与其他主题共用 content/_index.md */}}
+{{/* book 首页：优先 page-home，否则 book-home */}}
 {{ $home := . }}
-{{ with site.GetPage "/book-home" }}{{ $home = . }}{{ end }}
+{{ with site.GetPage "/page-home" }}{{ $home = . }}{{ else }}{{ with site.GetPage "/book-home" }}{{ $home = . }}{{ end }}{{ end }}
 <article class="panel panel-page">
   <div class="markdown-body home-markdown">
     {{ $home.Content }}

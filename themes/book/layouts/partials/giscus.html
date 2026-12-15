@@ -12,10 +12,6 @@
   <div class="giscus-body">
     <script>
       (function () {
-        var theme = "light";
-        try {
-          if (localStorage.getItem("theme") === "dark") theme = "dark";
-        } catch (e) {}
         var s = document.createElement("script");
         s.src = "https://giscus.app/client.js";
         s.async = true;
@@ -29,7 +25,7 @@
         s.setAttribute("data-reactions-enabled", "{{ $g.reactionsEnabled | default "1" }}");
         s.setAttribute("data-emit-metadata", "{{ $g.emitMetadata | default "0" }}");
         s.setAttribute("data-input-position", "{{ $g.inputPosition | default "bottom" }}");
-        s.setAttribute("data-theme", theme);
+        s.setAttribute("data-theme", "light");
         s.setAttribute("data-lang", "zh-CN");
         document.currentScript.parentNode.insertBefore(s, document.currentScript);
       })();

@@ -11,11 +11,8 @@
   {{ end }}
   <script>
     (function () {
-      try {
-        if (localStorage.getItem("theme") !== "light") {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      } catch (e) {}
+      try { localStorage.setItem("theme", "light"); } catch (e) {}
+      document.documentElement.removeAttribute("data-theme");
     })();
   </script>
   {{ range .AlternativeOutputFormats }}
@@ -37,6 +34,6 @@
     · 由 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 驱动
   </footer>
   <script src="{{ "js/search.js" | relURL }}?v=6" defer></script>
-  <script src="{{ "js/ui.js" | relURL }}?v=6" defer></script>
+  <script src="{{ "js/ui.js" | relURL }}?v=7" defer></script>
 </body>
 </html>
